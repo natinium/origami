@@ -45,3 +45,6 @@ report/
 test-results/
 playwright-report/
 .cache/
+
+# wrangler local state
+.wrangler/
