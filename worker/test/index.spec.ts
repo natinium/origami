@@ -68,7 +68,7 @@ describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
 describe("pro registry gate — zero redirects, strict JSON", () => {
 	/** public-repo CI builds an EMPTY pro bundle (sources are private); the gate
 	 *  must then serve honest 404s — locally (private sources present) it serves 200 */
-	const _bundleHasItems = Object.keys(PRO_ITEMS_BASE).length > 0
+	const bundleHasItems = Object.keys(PRO_ITEMS_BASE).length > 0
 
 	test("no auth → 401 JSON, no redirect, worker-owned", async () => {
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json")
@@ -90,12 +90,19 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 		expect(body.detail).toBe("polar_not_configured")
 	})
 
-	test("cached license → 200 item (auth path proven without live Polar)", async () => {
+	test("cached license → item served (auth path proven without live Polar)", async () => {
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
+		if (!bundleHasItems) {
+			// public CI: empty pro bundle → authenticated 404, never a leak, never a redirect
+			expect(res.status).toBe(404)
+			expect(res.headers.get("location")).toBeNull()
+			expect(await res.json()).toHaveProperty("error")
+			return
+		}
 		expect(res.status).toBe(200)
 		const item = (await res.json()) as { name?: string; files?: unknown[] }
 		expect(item.files?.length).toBeGreaterThan(0)
@@ -107,20 +114,21 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
-		expect(res.status).toBe(200)
+		expect(res.status).toBe(bundleHasItems ? 200 : 404)
 	})
 
 	test("styles/{style}/ mapping: new-york → radix, orgami-base → base", async () => {
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
+		const expected = bundleHasItems ? 200 : 404
 		const radix = await SELF.fetch("http://example.com/r/pro/styles/new-york/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
-		expect(radix.status).toBe(200)
+		expect(radix.status).toBe(expected)
 		const base = await SELF.fetch("http://example.com/r/pro/styles/orgami-base/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
-		expect(base.status).toBe(200)
+		expect(base.status).toBe(expected)
 	})
 
 	test("malformed + trailing-slash /r/pro paths → worker 404 JSON, never assets redirect", async () => {
