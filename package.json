@@ -1,0 +1,42 @@
+{
+	"name": "orgami",
+	"private": true,
+	"packageManager": "pnpm@12.31.0",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"prepare": "husky",
+		"dev": "pnpm --filter @orgami/web dev",
+		"build": "pnpm --filter @orgami/web build",
+		"lint": "pnpm exec biome ci .",
+		"format": "pnpm exec biome format --write .",
+		"typecheck": "pnpm -r --if-present typecheck",
+		"test": "pnpm -r --if-present test",
+		"test:unit": "pnpm --filter @orgami/registry-tools test",
+		"test:worker": "pnpm --filter @orgami/worker test",
+		"registry:build": "node tools/scripts/build-registry.mts",
+		"registry:validate": "node tools/scripts/validate-registry.mts",
+		"license:check": "node tools/scripts/license-check.mts",
+		"leak:check": "node tools/scripts/leak-check.mts",
+		"smoke": "bash tools/smoke-test/run.sh",
+		"worker:dev": "pnpm --filter @orgami/worker dev",
+		"kv:push:pro": "bash tools/scripts/kv-push-pro.sh"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@commitlint/cli": "21.3.0",
+		"@commitlint/config-conventional": "21.3.0",
+		"husky": "9.1.7",
+		"lint-staged": "17.7.1",
+		"typescript": "5.9.3"
+	},
+	"lint-staged": {
+		"*.{ts,tsx,js,mjs,cjs,json,jsonc,css}": [
+			"biome check --write --no-errors-on-unmatched"
+		],
+		"registry/**/*.{ts,tsx}": [
+			"node tools/scripts/license-check.mts"
+		]
+	}
+}

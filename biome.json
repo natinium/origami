@@ -1,0 +1,33 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/.next",
+			"!**/out",
+			"!**/dist",
+			"!**/build",
+			"!**/.wrangler",
+			"!**/pnpm-lock.yaml",
+			"!**/apps/web/src/generated"
+		]
+	},
+	"css": {
+		"parser": { "tailwindDirectives": true },
+		"linter": { "enabled": true }
+	},
+	"tailwind": { "stylesheet": "./apps/web/src/app/globals.css" },
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"correctness": {
+				"noUnknownFunction": { "level": "error", "options": { "ignore": ["theme"] } }
+			},
+			"nursery": { "useTailwindSortedClasses": "warn" }
+		}
+	},
+	"formatter": { "indentStyle": "tab", "lineWidth": 120 },
+	"javascript": { "formatter": { "semicolons": "asNeeded", "quoteStyle": "double" } }
+}

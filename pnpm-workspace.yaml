@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - worker
+  - tools/*
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.97.0
+  - "@cloudflare/workers-types@5.20261227.1"
