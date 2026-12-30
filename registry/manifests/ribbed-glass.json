@@ -1,0 +1,20 @@
+{
+	"name": "ribbed-glass",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Ribbed Glass",
+	"description": "SharedStudioEngine ribbed-refraction panel — one shared 2D canvas loop (30fps, IO-gated) compositing vertical glass ribs with pointer-driven specular light. Zero WebGL. Token-aware, reduced-motion renders a static frame.",
+	"category": "shaders",
+	"dependencies": [],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/shared/ribbed-glass.tsx", "type": "registry:component", "target": "" }],
+	"cssVars": { "theme": { "ribbed-glass-sheen": "oklch(0.92 0.02 250 / 0.5)" } },
+	"demoPath": "registry/demos/ribbed-glass.demo.tsx",
+	"controls": [
+		{ "key": "ribCount", "label": "ribCount", "kind": "range", "min": 8, "max": 48, "step": 1, "default": 24 },
+		{ "key": "refract", "label": "refract", "kind": "range", "min": 0, "max": 1, "step": 0.05, "default": 0.6 }
+	],
+	"aiPrompt": "Render <RibbedGlass ribCount={24} refract={0.6} className=\"h-64 rounded-xl\" /> for a fluted-glass panel drawn on one shared 2D canvas (no WebGL context). Tune ribCount for rib density and refract for the pointer-driven light bend."
+}

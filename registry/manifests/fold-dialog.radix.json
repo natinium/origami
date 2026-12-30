@@ -1,0 +1,15 @@
+{
+	"name": "fold-dialog",
+	"tier": "free",
+	"class": 2,
+	"variant": "radix",
+	"type": "registry:component",
+	"title": "Fold Dialog (Radix)",
+	"description": "Radix UI variant of the fold-in dialog. Identical exported signature to the Base UI variant, verified against registry/contracts/fold-dialog-contract.ts. Focus trap, escape and overlay close come from radix-ui Dialog.",
+	"category": "primitives",
+	"dependencies": ["radix-ui@1.10.1"],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/primitives/radix/fold-dialog.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/fold-dialog.demo.tsx",
+	"aiPrompt": "Render <FoldDialog trigger={<>Open</>} title=\"…\" description=\"…\">content</FoldDialog>. This is the Radix variant — the exported signature is identical to the Base UI variant (see the contract), so swapping styles never changes call sites."
+}

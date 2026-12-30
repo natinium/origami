@@ -1,0 +1,26 @@
+{
+	"name": "hold-confirm",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Hold to Confirm",
+	"description": "Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.",
+	"category": "primitives",
+	"dependencies": [],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/shared/hold-confirm.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/hold-confirm.demo.tsx",
+	"controls": [
+		{
+			"key": "duration",
+			"label": "duration (ms)",
+			"kind": "range",
+			"min": 500,
+			"max": 3000,
+			"step": 100,
+			"default": 1200
+		}
+	],
+	"aiPrompt": "Render <HoldConfirm duration={1200} onConfirm={() => {}} label=\"Hold to ship\" /> for an accessible press-and-hold button: pointer and keyboard hold both drive the progress ring, releasing cancels, completion fires onConfirm once."
+}

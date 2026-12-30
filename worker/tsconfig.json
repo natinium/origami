@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"target": "ES2023",
+		"module": "ES2022",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"lib": ["ES2023"],
+		"types": ["@cloudflare/workers-types", "vitest", "@cloudflare/vitest-plugin/types"],
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"isolatedModules": true,
+		"forceConsistentCasingInFileNames": true
+	},
+	"include": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts", "../../dist/r-pro/pro-only/*.json"]
+}

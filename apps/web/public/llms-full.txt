@@ -1,0 +1,65 @@
+# Orgami — full catalog
+
+## Bayer Dither (free, class 1)
+8x8 ordered-dither Canvas 2D panel quantizing a pointer-and-time-driven wave into crisp monochrome cells. Token-aware foreground/background, IO-gated 30fps loop, static frame under reduced-motion.
+Install: `npx shadcn@latest add @orgami/bayer-dither` (radix variant: `…/r/free/radix/bayer-dither.json`)
+AI prompt: Render <BayerDither scale={6} speed={1} className="h-64 rounded-xl" /> for an 8x8 Bayer-ordered dither wave on a single 2D canvas. scale sets the cell size, speed the wave tempo.
+Docs: https://orgami.paragon.et/docs/bayer-dither
+## Fold Card (free, class 1)
+Paper-fold card with a pointer-tracking specular spotlight. motion/react LazyMotion (domAnimation) 3D fold on hover/focus, bone-on-obsidian surfaces, static opacity fallback under reduced-motion.
+Install: `npx shadcn@latest add @orgami/fold-card` (radix variant: `…/r/free/radix/fold-card.json`)
+Dependencies: motion@15.0.3
+AI prompt: Render <FoldCard title="…" body="…" /> for a paper-fold hover card. It uses motion/react LazyMotion, folds two halves in 3D toward the pointer and sweeps a specular spotlight; foldDepth controls the fold angle in degrees.
+Docs: https://orgami.paragon.et/docs/fold-card
+## Fold Dialog (Base UI) (free, class 2, base)
+Base UI variant of the fold-in dialog. Identical exported signature to the radix variant, verified against registry/contracts/fold-dialog-contract.ts. Focus management, escape and backdrop close come from @base-ui/react/dialog.
+Install: `npx shadcn@latest add @orgami/fold-dialog` (radix variant: `…/r/free/radix/fold-dialog.json`)
+Dependencies: @base-ui/react@1.10.0
+AI prompt: Render <FoldDialog trigger={<>Open</>} title="…" description="…">content</FoldDialog>. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/fold-dialog
+## Fold Dialog (Radix) (free, class 2, radix)
+Radix UI variant of the fold-in dialog. Identical exported signature to the Base UI variant, verified against registry/contracts/fold-dialog-contract.ts. Focus trap, escape and overlay close come from radix-ui Dialog.
+Install: `npx shadcn@latest add @orgami/fold-dialog` (radix variant: `…/r/free/radix/fold-dialog.json`)
+Dependencies: radix-ui@1.10.1
+AI prompt: Render <FoldDialog trigger={<>Open</>} title="…" description="…">content</FoldDialog>. This is the Radix variant — the exported signature is identical to the Base UI variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/fold-dialog
+## Fold Starter — Landing Page (free, class 3)
+Complete production landing page (Class 3): masked-fold hero, three fold feature cards using @orgami/fold-card, hold-to-ship CTA using @orgami/hold-confirm, pricing teaser and footer. Authored with final install paths (@/components/...).
+Install: `npx shadcn@latest add @orgami/fold-starter` (radix variant: `…/r/free/radix/fold-starter.json`)
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/fold-card, @orgami/hold-confirm
+AI prompt: Render <FoldStarterPage /> as a complete starter landing page. It composes @orgami/fold-card feature cards and the @orgami/hold-confirm CTA; swap copy and tokens to brand it. Preview it live at /preview/fold-starter.
+Docs: https://orgami.paragon.et/docs/fold-starter
+## Hold to Confirm (free, class 1)
+Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.
+Install: `npx shadcn@latest add @orgami/hold-confirm` (radix variant: `…/r/free/radix/hold-confirm.json`)
+AI prompt: Render <HoldConfirm duration={1200} onConfirm={() => {}} label="Hold to ship" /> for an accessible press-and-hold button: pointer and keyboard hold both drive the progress ring, releasing cancels, completion fires onConfirm once.
+Docs: https://orgami.paragon.et/docs/hold-confirm
+## Kinetic Scroll Story (pro, class 1)
+GSAP + @gsap/react + lenis scroll choreography: pinned chapters scrubbed by a smoothed lenis scroller with progress rail and reduced-motion fallback. Pro-only (GSAP licensing: installed by consumers from npm, never vendored).
+Install (requires license): `shadcn add @orgami-pro/kinetic-scroll-story` with Authorization: Bearer <ORGAMI-…>
+Dependencies: gsap@3.15.1, @gsap/react@2.1.2, lenis@1.3.32
+Docs: https://orgami.paragon.et/docs/kinetic-scroll-story
+## Paper Aurora (free, class 1)
+@paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
+Install: `npx shadcn@latest add @orgami/paper-aurora` (radix variant: `…/r/free/radix/paper-aurora.json`)
+Dependencies: @paper-design/shaders-react@0.0.84
+Registry dependencies: @orgami/shader-stage
+AI prompt: Render <PaperAurora speed={1} className="h-64 rounded-xl" /> for a token-aware aurora shader. It mounts @paper-design/shaders-react MeshGradient inside Orgami's <ShaderStage> pool, so the WebGL context only exists while visible; a CSS poster renders otherwise.
+Docs: https://orgami.paragon.et/docs/paper-aurora
+## Refraction Hero (pro, class 1)
+Optical refraction hero: an ogl WebGL displacement stage bending the page gradient behind oversized display type, mounted inside <ShaderStage> with poster fallback. Pro-only (delivered via the Bearer-gated registry).
+Install (requires license): `shadcn add @orgami-pro/refraction-hero` with Authorization: Bearer <ORGAMI-…>
+Dependencies: ogl@1.0.11
+Registry dependencies: @orgami/shader-stage
+Docs: https://orgami.paragon.et/docs/refraction-hero
+## Ribbed Glass (free, class 1)
+SharedStudioEngine ribbed-refraction panel — one shared 2D canvas loop (30fps, IO-gated) compositing vertical glass ribs with pointer-driven specular light. Zero WebGL. Token-aware, reduced-motion renders a static frame.
+Install: `npx shadcn@latest add @orgami/ribbed-glass` (radix variant: `…/r/free/radix/ribbed-glass.json`)
+AI prompt: Render <RibbedGlass ribCount={24} refract={0.6} className="h-64 rounded-xl" /> for a fluted-glass panel drawn on one shared 2D canvas (no WebGL context). Tune ribCount for rib density and refract for the pointer-driven light bend.
+Docs: https://orgami.paragon.et/docs/ribbed-glass
+## Shader Stage (free, class 1)
+WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts with IntersectionObserver gating, hard dispose() on exit, FIFO queue, reduced-motion posters and context-loss recovery. Chromium evicts the oldest context past 16 live contexts — never mount unwrapped shaders.
+Install: `npx shadcn@latest add @orgami/shader-stage` (radix variant: `…/r/free/radix/shader-stage.json`)
+AI prompt: Use Orgami's <ShaderStage> around every live WebGL shader. Children receive ({ active }) — render the real shader when active, a static CSS poster otherwise. It pools contexts globally (≤6 desktop / 3 mobile), mounts only within 250px of the viewport, disposes on exit, queues fairly (FIFO), and swaps to a poster under prefers-reduced-motion.
+Docs: https://orgami.paragon.et/docs/shader-stage
