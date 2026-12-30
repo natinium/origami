@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "orgami",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-29",
+	"workers_dev": true,
+	"assets": {
+		"directory": "../apps/web/out",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash",
+		"run_worker_first": ["/api/*", "/r/pro/*", "/r/theme.json"]
+	},
+	"vars": {
+		"ORGAMI_FREE_BASE_URL": "https://orgami.paragon.et/r/free"
+	},
+	// KV upgrade path (current launch token has NO Workers KV permission — verified 10000 on
+	// /storage/kv/namespaces). The Worker runs in BUNDLE mode: Pro items are imported at build
+	// time from ../../dist/r-pro/pro-only/*.json and license results are cached in-isolate.
+	// To enable KV mode: create REGISTRY_KV (dashboard or a KV-scoped token), then re-add:
+	//   "kv_namespaces": [{ "binding": "REGISTRY_KV", "id": "<ns-id>" }]
+	// The Worker auto-detects the binding at runtime (env.REGISTRY_KV) — no code change needed.
+	"observability": {
+		"enabled": true
+	}
+}
