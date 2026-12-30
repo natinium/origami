@@ -10,12 +10,12 @@ Polar org. Exact steps:
 The token used for this launch (`cfat_…80626`) can read zones and scripts but
 **cannot deploy**. Verified against the API:
 
-| Attempt | Endpoint | Result |
-|---|---|---|
-| Deploy worker | `PUT /accounts/…/workers/scripts/orgami` | `403 No access to the specified resource` |
-| workers.dev subdomain | `GET /accounts/…/workers/subdomain` | `403` |
-| KV namespaces | `POST /accounts/…/storage/kv/namespaces` | `403 Authentication error` |
-| Custom domains | `GET /accounts/…/workers/domains` | `403` |
+| Attempt               | Endpoint                                 | Result                                    |
+| --------------------- | ---------------------------------------- | ----------------------------------------- |
+| Deploy worker         | `PUT /accounts/…/workers/scripts/orgami` | `403 No access to the specified resource` |
+| workers.dev subdomain | `GET /accounts/…/workers/subdomain`      | `403`                                     |
+| KV namespaces         | `POST /accounts/…/storage/kv/namespaces` | `403 Authentication error`                |
+| Custom domains        | `GET /accounts/…/workers/domains`        | `403`                                     |
 
 Fix (dashboard → My Profile → API Tokens → edit the token → add permissions):
 
