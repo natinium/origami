@@ -1,0 +1,217 @@
+import { env, SELF } from "cloudflare:test"
+import { describe, expect, test } from "vitest"
+import { checkLicense, proItemKey } from "../src/index"
+
+const SECRET = "whsec_b3JnYW1pLXRlc3Qtc2VjcmV0LTMyLWJ5dGVzLXg="
+
+/** Standard Webhooks signature (Spike 4 format): sig = v1,base64(HMAC(secret, id.ts.body)) */
+async function sign(
+	payload: string,
+	secret: string,
+	timestamp: number,
+	id = "msg_test_1",
+): Promise<Record<string, string>> {
+	const enc = new TextEncoder()
+	const secretBytes = secret.startsWith("whsec_") ? base64Decode(secret.slice(6)) : enc.encode(secret)
+	const msg = `${id}.${timestamp}.${payload}`
+	const key = await crypto.subtle.importKey("raw", secretBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+	const sig = await crypto.subtle.sign("HMAC", key, enc.encode(msg))
+	const b64 = btoa(String.fromCharCode(...new Uint8Array(sig)))
+	return { "webhook-id": id, "webhook-timestamp": String(timestamp), "webhook-signature": `v1,${b64}` }
+}
+
+function base64Decode(s: string): Uint8Array {
+	return Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
+}
+
+async function sha256Hex(input: string): Promise<string> {
+	const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input))
+	return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")
+}
+
+describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
+	test("health returns ok + bundle storage + awaiting polar", async () => {
+		const res = await SELF.fetch("http://example.com/api/health")
+		expect(res.status).toBe(200)
+		const data = (await res.json()) as Record<string, unknown>
+		expect(data.ok).toBe(true)
+		expect(data.storage).toBe("kv") // KV binding present in tests → auto-detected
+		expect(data.polar).toBe("awaiting-founder-keys")
+	})
+
+	test("static asset responses carry no worker header (assets serve first)", async () => {
+		const res = await SELF.fetch("http://example.com/404.html")
+		expect(res.headers.get("x-orgami-worker")).toBeNull()
+	})
+
+	test("theme.json emits a registry:theme item honoring query params", async () => {
+		const res = await SELF.fetch("http://example.com/r/theme.json?preset=sapphire&accent=vermilion&radius=0.5")
+		expect(res.status).toBe(200)
+		const item = (await res.json()) as { type: string; cssVars: { theme: Record<string, string> } }
+		expect(item.type).toBe("registry:theme")
+		expect(item.cssVars.theme.radius).toBe("0.5rem")
+		expect(item.cssVars.theme["orgami-accent"]).toBe("#E84D24")
+	})
+
+	test("theme.json defaults are obsidian/sapphire/0.625", async () => {
+		const res = await SELF.fetch("http://example.com/r/theme.json")
+		const item = (await res.json()) as { cssVars: { theme: Record<string, string> } }
+		expect(item.cssVars.theme.radius).toBe("0.625rem")
+	})
+})
+
+describe("pro registry gate — zero redirects, strict JSON", () => {
+	test("no auth → 401 JSON, no redirect, worker-owned", async () => {
+		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json")
+		expect(res.status).toBe(401)
+		expect(res.headers.get("x-orgami-worker")).toBe("hit")
+		expect(res.headers.get("location")).toBeNull()
+		const body = (await res.json()) as Record<string, unknown>
+		expect(body.error).toBe("unauthorized")
+	})
+
+	test("unknown key without polar org → 401 with polar_not_configured detail (never fake-grant)", async () => {
+		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST" },
+		})
+		// HTTP surface normalizes the internal 503 into 401 — never leaks config state
+		expect(res.status).toBe(401)
+		expect(res.headers.get("location")).toBeNull()
+		const body = (await res.json()) as Record<string, unknown>
+		expect(body.detail).toBe("polar_not_configured")
+	})
+
+	test("cached license → 200 item (auth path proven without live Polar)", async () => {
+		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		expect(res.status).toBe(200)
+		const item = (await res.json()) as { name?: string; files?: unknown[] }
+		expect(item.files?.length).toBeGreaterThan(0)
+	})
+
+	test("flat URL form serves base style (components.json default)", async () => {
+		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		expect(res.status).toBe(200)
+	})
+
+	test("styles/{style}/ mapping: new-york → radix, orgami-base → base", async () => {
+		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		const radix = await SELF.fetch("http://example.com/r/pro/styles/new-york/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		expect(radix.status).toBe(200)
+		const base = await SELF.fetch("http://example.com/r/pro/styles/orgami-base/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		expect(base.status).toBe(200)
+	})
+
+	test("malformed + trailing-slash /r/pro paths → worker 404 JSON, never assets redirect", async () => {
+		for (const path of [
+			"/r/pro/base/refraction-hero",
+			"/r/pro/base/refraction-hero.json/",
+			"/r/pro/styles/weird/name/",
+			"/r/pro/",
+		]) {
+			const res = await SELF.fetch(`http://example.com${path}`)
+			expect(res.status).toBe(404)
+			expect(res.headers.get("x-orgami-worker")).toBe("hit")
+			expect(res.headers.get("location")).toBeNull()
+			expect(await res.json()).toHaveProperty("error")
+		}
+	})
+})
+
+describe("unit — proItemKey mapping", () => {
+	test("maps every canonical form", () => {
+		expect(proItemKey("/r/pro/refraction-hero.json")).toEqual({ style: "base", name: "refraction-hero" })
+		expect(proItemKey("/r/pro/base/refraction-hero.json")).toEqual({ style: "base", name: "refraction-hero" })
+		expect(proItemKey("/r/pro/radix/refraction-hero.json")).toEqual({ style: "radix", name: "refraction-hero" })
+		expect(proItemKey("/r/pro/styles/new-york/refraction-hero.json")).toEqual({
+			style: "radix",
+			name: "refraction-hero",
+		})
+		expect(proItemKey("/r/pro/styles/orgami-base/refraction-hero.json")).toEqual({
+			style: "base",
+			name: "refraction-hero",
+		})
+		expect(proItemKey("/r/pro/depth/extra/name.json")).toBeNull()
+	})
+})
+
+describe("unit — checkLicense", () => {
+	const fetchOk = (async () =>
+		new Response(JSON.stringify({ status: "granted" }), { status: 200 })) as unknown as typeof fetch
+	const fetch404 = (async () => new Response("{}", { status: 404 })) as unknown as typeof fetch
+
+	test("valid polar response → ok and cached (memory)", async () => {
+		const envMock = { POLAR_ORG_ID: "org_test" }
+		const r1 = await checkLicense("ORGAMI-GOOD", envMock, fetchOk)
+		expect(r1.ok).toBe(true)
+		const r2 = await checkLicense("ORGAMI-GOOD", envMock, (async () => {
+			throw new Error("should not be called")
+		}) as unknown as typeof fetch)
+		expect(r2.ok).toBe(true)
+		expect(r2.detail).toBe("memory cache")
+	})
+
+	test("404 from polar → 401 invalid", async () => {
+		const r = await checkLicense("ORGAMI-REVOKED", { POLAR_ORG_ID: "org_test" }, fetch404)
+		expect(r.ok).toBe(false)
+		expect(r.status).toBe(401)
+	})
+
+	test("missing POLAR_ORG_ID → 503 polar_not_configured (never fake-grant)", async () => {
+		const r = await checkLicense("ORGAMI-ANY", { POLAR_ORG_ID: undefined }, fetchOk)
+		expect(r.ok).toBe(false)
+		expect(r.status).toBe(503)
+		expect(r.detail).toBe("polar_not_configured")
+	})
+})
+
+describe("polar webhook — SDK validateEvent inside workerd", () => {
+	test("valid signature → 200 received", async () => {
+		const payload = JSON.stringify({ type: "order.paid", data: { orderId: "ord_test" } })
+		const headers = await sign(payload, SECRET, Math.floor(Date.now() / 1000))
+		const res = await SELF.fetch("http://example.com/api/polar/webhook", {
+			method: "POST",
+			headers: { "content-type": "application/json", ...headers },
+			body: payload,
+		})
+		expect(res.status).toBe(200)
+		const data = (await res.json()) as { received: boolean; type: string }
+		expect(data.received).toBe(true)
+		expect(data.type).toBe("order.paid")
+	})
+
+	test("tampered body → 400 invalid_signature", async () => {
+		const payload = JSON.stringify({ type: "order.paid", data: { orderId: "ord_test" } })
+		const headers = await sign(payload, SECRET, Math.floor(Date.now() / 1000))
+		const res = await SELF.fetch("http://example.com/api/polar/webhook", {
+			method: "POST",
+			headers: { "content-type": "application/json", ...headers },
+			body: payload.replace("ord_test", "tampered"),
+		})
+		expect(res.status).toBe(400)
+		expect(((await res.json()) as Record<string, unknown>).error).toBe("invalid_signature")
+	})
+
+	test("stale timestamp (>300s) → 400", async () => {
+		const payload = JSON.stringify({ type: "order.paid", data: {} })
+		const headers = await sign(payload, SECRET, Math.floor(Date.now() / 1000) - 400)
+		const res = await SELF.fetch("http://example.com/api/polar/webhook", {
+			method: "POST",
+			headers: { "content-type": "application/json", ...headers },
+			body: payload,
+		})
+		expect(res.status).toBe(400)
+	})
+})

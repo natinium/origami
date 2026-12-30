@@ -84,6 +84,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
       - run: pnpm test:worker
 
   e2e:

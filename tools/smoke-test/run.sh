@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Clean-room registry smoke test (Spike 1 + Spike 3 parity).
+# 1. serves the exported static registry (apps/web/out)
+# 2. runs `shadcn add @orgami/...` inside a disposable consumer
+# 3. verifies installed files byte-exist and the gated pro namespace FAILS cleanly
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+command -v pnpm >/dev/null 2>&1 || export PATH="$HOME/.npm-global/bin:$PATH"
+
+PORT="${ORGAMI_SMOKE_PORT:-8791}"
+SHADCN="${ORGAMI_SHADCN_VERSION:-4.24.1}"
+OUT_DIR="apps/web/out"
+
+if [ ! -f "$OUT_DIR/r/free/ribbed-glass.json" ]; then
+  echo "smoke: registry not built — run pnpm registry:build && pnpm --filter @orgami/web build first"
+  exit 1
+fi
+
+node apps/web/scripts/serve.mjs "$OUT_DIR" "$PORT" > /dev/null 2>&1 &
+SERVER_PID=$!
+trap 'kill $SERVER_PID 2>/dev/null' EXIT
+sleep 1
+curl -sf "http://127.0.0.1:$PORT/r/free/ribbed-glass.json" > /dev/null || { echo "smoke: server not serving registry"; exit 1; }
+
+CONSUMER="$(mktemp -d)"
+trap '[ "${ORGAMI_SMOKE_KEEP:-0}" = "1" ] || rm -rf "$CONSUMER"' EXIT
+mkdir -p "$CONSUMER/src"
+cat > "$CONSUMER/src/app.css" <<'CSSEOF'
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+}
+:root {
+	--background: #06070A;
+	--foreground: #FAFAFA;
+	--border: rgba(255, 255, 255, 0.08);
+	--radius: 0.625rem;
+}
+CSSEOF
+
+cat > "$CONSUMER/package.json" <<EOF
+{ "name": "smoke-consumer", "private": true, "type": "module" }
+EOF
+
+cat > "$CONSUMER/tsconfig.json" <<'EOF'
+{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true } }
+EOF
+
+cat > "$CONSUMER/components.json" <<EOF
+{
+  "\$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": { "config": "", "css": "src/app.css", "baseColor": "neutral", "cssVariables": true, "prefix": "" },
+  "iconLibrary": "lucide",
+  "aliases": { "components": "components", "utils": "lib/utils", "ui": "components/ui", "lib": "lib", "hooks": "hooks" },
+  "registries": {
+    "@orgami": { "url": "http://127.0.0.1:$PORT/r/free/{name}.json" },
+    "@orgami-pro": { "url": "http://127.0.0.1:$PORT/r/pro/{name}.json", "headers": { "Authorization": "Bearer ORGAMI-SMOKE-INVALID" } }
+  }
+}
+EOF
+
+echo "== smoke: shadcn add @orgami (free) =="
+cd "$CONSUMER"
+pnpm dlx shadcn@$SHADCN add @orgami/ribbed-glass @orgami/fold-dialog --yes --overwrite > "$CONSUMER/add.log" 2>&1
+ADD_EXIT=$?
+tail -4 "$CONSUMER/add.log"
+[ "${ORGAMI_SMOKE_KEEP:-0}" = "1" ] && echo "consumer kept at: $CONSUMER"
+
+pass=0; fail=0
+check() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1"; fail=$((fail+1)); fi; }
+
+check "free add exit 0" "[ $ADD_EXIT -eq 0 ]"
+check "ribbed-glass installed" "[ -f components/ribbed-glass.tsx ]"
+check "fold-dialog installed" "[ -f components/fold-dialog.tsx ]"
+check "installed component export present" "grep -q 'export function RibbedGlass' components/ribbed-glass.tsx"
+
+echo "== smoke: gated pro namespace must fail cleanly =="
+pnpm dlx shadcn@$SHADCN add @orgami-pro/refraction-hero --yes --overwrite > "$CONSUMER/pro.log" 2>&1
+PRO_EXIT=$?
+check "pro add exit non-zero" "[ $PRO_EXIT -ne 0 ]"
+check "no pro file written" "[ ! -f components/refraction-hero.tsx ]"
+
+echo "clean-room smoke: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]
