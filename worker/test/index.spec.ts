@@ -1,6 +1,7 @@
 import { env, SELF } from "cloudflare:test"
 import { describe, expect, test } from "vitest"
 import { checkLicense, proItemKey } from "../src/index"
+import { PRO_ITEMS_BASE } from "../src/items"
 
 const SECRET = "whsec_b3JnYW1pLXRlc3Qtc2VjcmV0LTMyLWJ5dGVzLXg="
 
@@ -65,6 +66,10 @@ describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
 })
 
 describe("pro registry gate — zero redirects, strict JSON", () => {
+	/** public-repo CI builds an EMPTY pro bundle (sources are private); the gate
+	 *  must then serve honest 404s — locally (private sources present) it serves 200 */
+	const _bundleHasItems = Object.keys(PRO_ITEMS_BASE).length > 0
+
 	test("no auth → 401 JSON, no redirect, worker-owned", async () => {
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json")
 		expect(res.status).toBe(401)

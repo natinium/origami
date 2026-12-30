@@ -99,7 +99,7 @@ export function UnlockModal({
 			data-testid="unlock-modal"
 		>
 			<button type="button" aria-label="Close" className="absolute inset-0 cursor-default" onClick={onClose} />
-			<div className="relative border-specular w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl">
+			<div className="border-specular relative w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl">
 				<h3 className="text-lg font-semibold tracking-tight">Unlock Pro docs</h3>
 				<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
 					Paste your <code className="font-mono">ORGAMI-…</code> license key from the Polar customer portal. It is
