@@ -105,6 +105,6 @@ jobs:
       - run: pnpm --filter @orgami/web exec playwright install chromium --with-deps
       - name: Serve static export
         run: |
-          python3 -m http.server 4173 --directory apps/web/out &
+          node apps/web/scripts/serve.mjs apps/web/out 4173 &
           sleep 1
       - run: pnpm --filter @orgami/web exec playwright test
