@@ -11,7 +11,7 @@
 		"build": "pnpm --filter @orgami/web build",
 		"lint": "pnpm exec biome ci .",
 		"format": "pnpm exec biome format --write .",
-		"typecheck": "pnpm -r --if-present typecheck",
+		"typecheck": "pnpm -r --if-present typecheck && pnpm exec tsc -p registry/tsconfig.contract.json --noEmit",
 		"test": "pnpm -r --if-present test",
 		"test:unit": "pnpm --filter @orgami/registry-tools test",
 		"test:worker": "pnpm --filter @orgami/worker test",
@@ -21,7 +21,8 @@
 		"leak:check": "node tools/scripts/leak-check.mts",
 		"smoke": "bash tools/smoke-test/run.sh",
 		"worker:dev": "pnpm --filter @orgami/worker dev",
-		"kv:push:pro": "bash tools/scripts/kv-push-pro.sh"
+		"kv:push:pro": "bash tools/scripts/kv-push-pro.sh",
+		"registry:contract": "pnpm exec tsc -p registry/tsconfig.contract.json --noEmit"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",

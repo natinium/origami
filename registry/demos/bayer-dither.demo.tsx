@@ -1,0 +1,35 @@
+/**
+ * Orgami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
+ */
+"use client"
+
+import { BayerDither } from "@/components/bayer-dither"
+
+export default function BayerDitherDemo({ scale = 6, speed = 1 }: { scale?: number; speed?: number }) {
+	return (
+		<div style={{ padding: 24 }}>
+			<div
+				style={{
+					height: 280,
+					borderRadius: 16,
+					overflow: "hidden",
+					border: "1px solid var(--border, rgba(255,255,255,0.08))",
+				}}
+			>
+				<BayerDither scale={scale} speed={speed} data-testid="demo-bayer-dither" />
+			</div>
+			<p
+				style={{
+					margin: "12px 4px 0",
+					fontSize: 12,
+					color: "var(--muted-foreground, #8E95A5)",
+					fontFamily: "var(--font-mono, monospace)",
+				}}
+			>
+				8×8 ordered dither · canvas 2d · pointer-reactive wave
+			</p>
+		</div>
+	)
+}

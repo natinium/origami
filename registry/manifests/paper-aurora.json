@@ -1,0 +1,16 @@
+{
+	"name": "paper-aurora",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Paper Aurora",
+	"description": "@paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).",
+	"category": "shaders",
+	"dependencies": ["@paper-design/shaders-react@0.0.84"],
+	"registryDependencies": ["@orgami/shader-stage"],
+	"files": [{ "path": "registry/shared/paper-aurora.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/paper-aurora.demo.tsx",
+	"controls": [{ "key": "speed", "label": "speed", "kind": "range", "min": 0, "max": 2, "step": 0.1, "default": 1 }],
+	"aiPrompt": "Render <PaperAurora speed={1} className=\"h-64 rounded-xl\" /> for a token-aware aurora shader. It mounts @paper-design/shaders-react MeshGradient inside Orgami's <ShaderStage> pool, so the WebGL context only exists while visible; a CSS poster renders otherwise."
+}

@@ -1,0 +1,21 @@
+{
+	"name": "fold-card",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Fold Card",
+	"description": "Paper-fold card with a pointer-tracking specular spotlight. motion/react LazyMotion (domAnimation) 3D fold on hover/focus, bone-on-obsidian surfaces, static opacity fallback under reduced-motion.",
+	"category": "motion",
+	"dependencies": ["motion@15.0.3"],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/shared/fold-card.tsx", "type": "registry:block", "target": "" }],
+	"cssVars": {
+		"theme": { "fold-surface": "oklch(0.96 0.02 85)" }
+	},
+	"demoPath": "registry/demos/fold-card.demo.tsx",
+	"controls": [
+		{ "key": "foldDepth", "label": "foldDepth", "kind": "range", "min": 0, "max": 60, "step": 5, "default": 30 }
+	],
+	"aiPrompt": "Render <FoldCard title=\"…\" body=\"…\" /> for a paper-fold hover card. It uses motion/react LazyMotion, folds two halves in 3D toward the pointer and sweeps a specular spotlight; foldDepth controls the fold angle in degrees."
+}

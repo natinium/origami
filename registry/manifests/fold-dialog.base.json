@@ -1,0 +1,15 @@
+{
+	"name": "fold-dialog",
+	"tier": "free",
+	"class": 2,
+	"variant": "base",
+	"type": "registry:component",
+	"title": "Fold Dialog (Base UI)",
+	"description": "Base UI variant of the fold-in dialog. Identical exported signature to the radix variant, verified against registry/contracts/fold-dialog-contract.ts. Focus management, escape and backdrop close come from @base-ui/react/dialog.",
+	"category": "primitives",
+	"dependencies": ["@base-ui/react@1.10.0"],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/primitives/base/fold-dialog.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/fold-dialog.demo.tsx",
+	"aiPrompt": "Render <FoldDialog trigger={<>Open</>} title=\"…\" description=\"…\">content</FoldDialog>. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
+}

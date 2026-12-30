@@ -1,0 +1,15 @@
+{
+	"name": "shader-stage",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Shader Stage",
+	"description": "WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts with IntersectionObserver gating, hard dispose() on exit, FIFO queue, reduced-motion posters and context-loss recovery. Chromium evicts the oldest context past 16 live contexts — never mount unwrapped shaders.",
+	"category": "infrastructure",
+	"dependencies": [],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/shared/shader-stage.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/shader-stage.demo.tsx",
+	"aiPrompt": "Use Orgami's <ShaderStage> around every live WebGL shader. Children receive ({ active }) — render the real shader when active, a static CSS poster otherwise. It pools contexts globally (≤6 desktop / 3 mobile), mounts only within 250px of the viewport, disposes on exit, queues fairly (FIFO), and swaps to a poster under prefers-reduced-motion."
+}

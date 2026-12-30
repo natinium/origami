@@ -1,0 +1,19 @@
+{
+	"name": "bayer-dither",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Bayer Dither",
+	"description": "8x8 ordered-dither Canvas 2D panel quantizing a pointer-and-time-driven wave into crisp monochrome cells. Token-aware foreground/background, IO-gated 30fps loop, static frame under reduced-motion.",
+	"category": "shaders",
+	"dependencies": [],
+	"registryDependencies": [],
+	"files": [{ "path": "registry/shared/bayer-dither.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/bayer-dither.demo.tsx",
+	"controls": [
+		{ "key": "scale", "label": "scale", "kind": "range", "min": 4, "max": 16, "step": 1, "default": 6 },
+		{ "key": "speed", "label": "speed", "kind": "range", "min": 0, "max": 2, "step": 0.1, "default": 1 }
+	],
+	"aiPrompt": "Render <BayerDither scale={6} speed={1} className=\"h-64 rounded-xl\" /> for an 8x8 Bayer-ordered dither wave on a single 2D canvas. scale sets the cell size, speed the wave tempo."
+}

@@ -1,0 +1,28 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ES2022",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		"forceConsistentCasingInFileNames": true,
+		"baseUrl": ".",
+		"paths": {
+			"react": ["../apps/web/node_modules/@types/react", "../apps/web/node_modules/react"],
+			"react/jsx-runtime": [
+				"../apps/web/node_modules/@types/react/jsx-runtime",
+				"../apps/web/node_modules/react/jsx-runtime"
+			],
+			"motion": ["../apps/web/node_modules/motion"],
+			"motion/react": ["../apps/web/node_modules/motion/react"],
+			"@base-ui/react/*": ["../apps/web/node_modules/@base-ui/react/*"],
+			"radix-ui": ["../apps/web/node_modules/radix-ui"],
+			"@paper-design/shaders-react": ["../apps/web/node_modules/@paper-design/shaders-react"]
+		}
+	},
+	"include": ["contracts/**/*.ts", "shared/**/*.tsx", "primitives/**/*.tsx"]
+}
