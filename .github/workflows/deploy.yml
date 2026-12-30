@@ -63,8 +63,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Deploy
+      - name: Deploy (skips with a notice until founder adds CLOUDFLARE_API_TOKEN secret)
+        if: ${{ env.CF_TOKEN != '' }}
         run: pnpm --filter @orgami/worker exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy skipped - founder checklist
+        if: ${{ env.CF_TOKEN == '' }}
+        run: |
+          echo "CLOUDFLARE_API_TOKEN secret is not set on this repo yet."
+          echo "The production Worker is deployed from the founder's machine (bundle mode with private pro sources)."
+          echo "After adding secrets (Settings > Secrets and variables > Actions), re-run this workflow (workflow_dispatch)."
