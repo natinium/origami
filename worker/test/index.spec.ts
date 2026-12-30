@@ -24,6 +24,10 @@ function base64Decode(s: string): Uint8Array {
 	return Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 }
 
+/* cloudflare:test env derives bindings from wrangler.jsonc (no KV in bundle mode);
+   the test harness adds REGISTRY_KV via miniflare overrides — cast for typecheck */
+const kv = () => (env as unknown as { REGISTRY_KV: KVNamespace }).REGISTRY_KV
+
 async function sha256Hex(input: string): Promise<string> {
 	const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input))
 	return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")
@@ -83,7 +87,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 
 	test("cached license → 200 item (auth path proven without live Polar)", async () => {
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
-		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		await kv().put(`lic:${hash}`, "1")
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
@@ -94,7 +98,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 
 	test("flat URL form serves base style (components.json default)", async () => {
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
-		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		await kv().put(`lic:${hash}`, "1")
 		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
@@ -103,7 +107,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 
 	test("styles/{style}/ mapping: new-york → radix, orgami-base → base", async () => {
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
-		await env.REGISTRY_KV.put(`lic:${hash}`, "1")
+		await kv().put(`lic:${hash}`, "1")
 		const radix = await SELF.fetch("http://example.com/r/pro/styles/new-york/refraction-hero.json", {
 			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 		})
