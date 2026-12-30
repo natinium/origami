@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# env & secrets — NEVER commit
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# generated registry artifacts (built by tools/scripts/build-registry.mts)
+apps/web/public/r/
+apps/web/src/generated/
+apps/web/src/components/demos/
+# registry item copies synced into the web app by the builder
+apps/web/src/components/ribbed-glass.tsx
+apps/web/src/components/bayer-dither.tsx
+apps/web/src/components/fold-card.tsx
+apps/web/src/components/hold-confirm.tsx
+apps/web/src/components/paper-aurora.tsx
+apps/web/src/components/fold-dialog.tsx
+apps/web/src/components/fold-starter/
+
+# PRO item sources — commercial code, must NEVER be public
+registry/pro/
+registry/contracts/pro-*
+
+# misc
+.DS_Store
+*.log
+nohup.out
+report/
+test-results/
+playwright-report/
+.cache/
