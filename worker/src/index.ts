@@ -207,5 +207,3 @@ export default {
 		return env.ASSETS.fetch(request)
 	},
 } satisfies ExportedHandler<Env>
-
-export { workerHits as __workerHits }
