@@ -48,3 +48,13 @@ playwright-report/
 
 # wrangler local state
 .wrangler/
+# registry item copies synced into the web app by the builder (phase 3A items)
+apps/web/src/components/counter-roll.tsx
+apps/web/src/components/platinum-mesh.tsx
+apps/web/src/components/paper-grain.tsx
+apps/web/src/components/spotlight-card.tsx
+apps/web/src/components/split-compare.tsx
+apps/web/src/components/masked-reveal.tsx
+apps/web/src/components/magnification-dock.tsx
+apps/web/src/components/fold-tabs.tsx
+apps/web/src/pro-preview/
