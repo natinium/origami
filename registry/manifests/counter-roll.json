@@ -1,0 +1,18 @@
+{
+	"name": "counter-roll",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Counter Roll",
+	"description": "Tabular-nums metric counter that rolls 0 → value on first viewport entry (once), tweened by motion/react animate() through a single text node. Digits stay monospaced so metric rows never jitter. prefix/suffix/decimals props; reduced-motion renders the final value instantly.",
+	"category": "typography",
+	"dependencies": ["motion@15.0.3"],
+	"files": [{ "path": "registry/shared/counter-roll.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/counter-roll.demo.tsx",
+	"controls": [
+		{ "key": "value", "label": "value", "kind": "range", "min": 0, "max": 20000, "step": 50, "default": 9862 },
+		{ "key": "decimals", "label": "decimals", "kind": "range", "min": 0, "max": 2, "step": 1, "default": 0 }
+	],
+	"aiPrompt": "Render <CounterRoll value={9862} suffix=\"+\" /> for in-view metric roll-ups. Uses motion/react animate() with one text node (no re-render storm), fontVariantNumeric tabular-nums, IntersectionObserver fires once, reduced-motion renders the final number."
+}

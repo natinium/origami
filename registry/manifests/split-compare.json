@@ -1,0 +1,18 @@
+{
+	"name": "split-compare",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Split Compare",
+	"description": "Accessible before/after comparison frame: pointer-draggable divider AND a keyboard-operable role=\"slider\" handle (Left/Right in 2% steps, Home/End, aria-valuenow/valuetext). Both panes are arbitrary React subtrees stacked full-bleed — shaders, UI states, dark/light themes.",
+	"category": "surfaces",
+	"dependencies": [],
+	"files": [{ "path": "registry/shared/split-compare.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/split-compare.demo.tsx",
+	"controls": [
+		{ "key": "initialPercent", "label": "initial %", "kind": "range", "min": 10, "max": 90, "step": 5, "default": 50 },
+		{ "key": "step", "label": "key step", "kind": "range", "min": 1, "max": 10, "step": 1, "default": 2 }
+	],
+	"aiPrompt": "Render <SplitCompare before={a} after={b} /> for an accessible before/after frame. The divider is a role=\"slider\" (aria-valuenow, arrow keys, Home/End) and also drags with the pointer via setPointerCapture; the after pane clips with clip-path inset."
+}

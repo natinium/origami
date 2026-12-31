@@ -31,6 +31,7 @@ import { execSync } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
 import ts from "typescript"
+import { readConsumerSource } from "../registry-tools/src/consumer-source.ts"
 import { checkLicense } from "../registry-tools/src/licenses.ts"
 import { assertManifest, type Manifest } from "../registry-tools/src/manifests.ts"
 
@@ -157,6 +158,47 @@ const readBuilt = (dir: string, name: string): string | null => {
 	return existsSync(p) ? readFileSync(p, "utf8") : null
 }
 
+/**
+ * Class 2 consumer self-containment: the registry source imports its contract
+ * relatively ("../../contracts/<name>-contract") which resolves inside the
+ * monorepo but NOT on a consumer machine. shadcn build keeps the import verbatim
+ * (and shadcn install treats extra files[] entries as registry deps), so we
+ * inline the contract body into the component file at distribution time.
+ */
+const inlineContract = (name: string, builtJson: string): string => {
+	try {
+		const item = JSON.parse(builtJson) as { files?: Array<{ path: string; content: string }> }
+		const contractSrc = join(ROOT, `registry/contracts/${name}-contract.ts`)
+		if (!item.files?.length || !existsSync(contractSrc)) return builtJson
+		const contract = readFileSync(contractSrc, "utf8")
+		// strip the license header (already on the component) — keep imports + interfaces
+		const body = contract.replace(/^\/\*\*[\s\S]*?\*\/\s*/, "").trim()
+		let content = item.files[0].content.replace(
+			new RegExp(`import type \\{[^}]*\\} from ["'][^"']*${name}-contract["'];?`),
+			body,
+		)
+		// the component re-exported the contract types — now declared locally, so
+		// the bare re-export line would collide (TS2484)
+		const contractNames = [...body.matchAll(/export interface (\w+)/g)].map((mm) => mm[1])
+		if (contractNames.length > 0) {
+			content = content.replace(/export type \{[^}]*\};?\n/, (line) => {
+				const names = [...line.matchAll(/\w+/g)].map((mm) => mm[0]).filter((w) => w !== "export" && w !== "type")
+				return names.every((n) => contractNames.includes(n)) ? "" : line
+			})
+		}
+		item.files[0].content = content
+		return JSON.stringify(item, null, "\t")
+	} catch {
+		return builtJson
+	}
+}
+
+const readBuiltItem = (dir: string, name: string, m: Manifest): string | null => {
+	const raw = readBuilt(dir, name)
+	if (raw === null) return null
+	return m.class === 2 ? inlineContract(name, raw) : raw
+}
+
 const writeOut = (path: string, content: string) => {
 	mkdirSync(join(ROOT, path, ".."), { recursive: true })
 	writeFileSync(join(ROOT, path), content)
@@ -166,8 +208,8 @@ const _proNames = pro.map((m) => m.name)
 
 // FREE static registry
 for (const m of free) {
-	const baseJson = readBuilt("build/out-free-base", m.name)
-	const radixJson = m.class === 2 ? readBuilt("build/out-free-radix", m.name) : baseJson
+	const baseJson = readBuiltItem("build/out-free-base", m.name, m)
+	const radixJson = m.class === 2 ? readBuiltItem("build/out-free-radix", m.name, m) : baseJson
 	if (!baseJson || !radixJson) {
 		console.error(`missing built output for free item ${m.name}`)
 		process.exit(1)
@@ -190,8 +232,8 @@ note("== FREE registry written to apps/web/public/r/free ==")
 // PRO distribution (base + radix + flat alias)
 let proBuiltCount = 0
 for (const m of pro) {
-	const baseJson = m.class === 2 ? readBuilt("build/out-pro-base", m.name) : readBuilt("build/out-pro-base", m.name)
-	const radixJson = m.class === 2 ? readBuilt("build/out-pro-radix", m.name) : readBuilt("build/out-pro-radix", m.name)
+	const baseJson = readBuiltItem("build/out-pro-base", m.name, m)
+	const radixJson = readBuiltItem("build/out-pro-radix", m.name, m)
 	if (!baseJson || !radixJson) {
 		note(`!! skipping pro distribution for ${m.name} (source absent)`)
 		continue
@@ -384,27 +426,180 @@ const llmsFull = [
 ].join("\n")
 writeFileSync(join(ROOT, "apps/web/public/llms-full.txt"), llmsFull)
 
+// ---------- f3. pro page preview sync (gitignored pro-preview tree) ----------
+// The isolated /preview/<slug> route renders the compiled demo. Pro PAGE
+// sources live in registry/pro/ (gitignored) and are synced into
+// apps/web/src/pro-preview/ (ALSO gitignored — the public repo never sees
+// them). Public-repo CI (no private sources) emits an empty map file so the
+// committed demo-loader import always resolves.
+const proPreviewDir = join(ROOT, "apps/web/src/pro-preview")
+rmSync(proPreviewDir, { recursive: true, force: true })
+mkdirSync(join(proPreviewDir, "demos"), { recursive: true })
+
+// free shared sources are the relative siblings pro pages import ("./paper-aurora")
+const sharedDir = join(ROOT, "registry/shared")
+for (const f of existsSync(sharedDir) ? readdirSync(sharedDir).filter((x) => x.endsWith(".tsx")) : []) {
+	cpSync(join(sharedDir, f), join(proPreviewDir, f))
+}
+
+const proPageDemos: string[] = []
+for (const m of pro) {
+	if (!m.demoPath || !sourceFor(m)) continue
+	const pageSrc = join(ROOT, m.files[0].path)
+	const demoSrc = join(ROOT, m.demoPath)
+	if (!existsSync(pageSrc) || !existsSync(demoSrc)) continue
+	// free registryDependencies are ALSO siblings of the page at consumer install
+	// time — copy them into pro-preview so the relative imports resolve.
+	// readConsumerSource inlines Class 2 contracts (primitives) so the copy
+	// compiles standalone in the flat preview tree.
+	for (const dep of m.registryDependencies ?? []) {
+		const depName = dep.split("/")[1]
+		if (!free.some((f) => f.name === depName)) continue
+		const consumer = readConsumerSource(ROOT, depName)
+		if (consumer) writeFileSync(join(proPreviewDir, `${depName}.tsx`), consumer)
+	}
+	writeFileSync(join(proPreviewDir, `${m.name}.tsx`), readFileSync(pageSrc, "utf8"))
+	// demo wrapper: rewrite "../pages/<name>" → "./<name>" (flat pro-preview layout)
+	const demoContent = readFileSync(demoSrc, "utf8").replace(/(["'])\.\.\/pages\//g, "$1../")
+	writeFileSync(join(proPreviewDir, "demos", `${m.name}.demo.tsx`), demoContent)
+	proPageDemos.push(m.name)
+}
+const proPageLines = [
+	"// AUTO-GENERATED by build-registry.mts — pro landing page demo map (gitignored).",
+	"// Non-empty only in checkouts with private pro sources; CI emits an empty map",
+	"// so the committed demo-loader import always resolves.",
+	'import type { ComponentType } from "react"',
+	...(proPageDemos.length === 0
+		? []
+		: [""].concat(proPageDemos.map((n) => `import ${pascal(n)}PageDemo from "@/pro-preview/demos/${n}.demo"`))),
+	"",
+	"export type DemoProps = Record<string, number | string | boolean | undefined>",
+	"",
+	"export const PRO_PAGE_DEMOS: Record<string, ComponentType<DemoProps> | null> = {",
+	...(proPageDemos.length === 0
+		? ["    /* no private pro sources in this checkout — /preview/<slug> renders posters */"]
+		: proPageDemos.map((n) => `     "${n}": ${pascal(n)}PageDemo,`)),
+	"}",
+	"",
+]
+writeFileSync(join(proPreviewDir, "pro-pages.ts"), proPageLines.join("\n"))
+note(`== pro-preview sync: ${proPageDemos.length}/${pro.length} pro page demo(s) wired into /preview/* ==`)
+
+// ---------- f4. AI agent skill file ----------
+const skillDir = join(ROOT, "skills/orgami")
+mkdirSync(skillDir, { recursive: true })
+const skillMd = [
+	"---",
+	'name: "orgami"',
+	'description: "Compose Orgami motion components, WebGL shaders and dual-variant primitives — including Pro landing pages — following the ShaderStage pool, reduced-motion and license rules."',
+	"---",
+	"",
+	"# Orgami Agent Skill",
+	"",
+	"Orgami is a shadcn-native registry of studio-grade React motion components, WebGL shader wrappers and accessible primitives (Base UI + Radix dual variants). Free tier is MIT; Pro ($149 lifetime) is Bearer-gated.",
+	"",
+	"## Catalog",
+	"",
+	"| Item | Tier | Class | Install |",
+	"| --- | --- | --- | --- |",
+	...manifests.map((m) => {
+		const install =
+			m.tier === "free" ? `npx shadcn@latest add @orgami/${m.name}` : `npx shadcn@latest add @orgami-pro/${m.name}`
+		return `| ${m.title} | ${m.tier} | ${m.class} | \`${install}\` |`
+	}),
+	"",
+	"## Motion & shader rules (non-negotiable)",
+	"",
+	"1. Free tier imports: motion/react (LazyMotion) ONLY — zero GSAP, zero lenis.",
+	"2. GSAP appears only in Pro items, always inside useGSAP() with gsap.context revert.",
+	"3. Lenis MUST be created with autoRaf:false and driven by gsap.ticker.add (single loop).",
+	"4. Every live WebGL shader mounts inside <ShaderStage> (pool: ≤6 desktop / ≤3 mobile).",
+	"5. speed={0} freezes a shader frame; prefers-reduced-motion renders posters/statics.",
+	"6. Colors read CSS theme tokens (var(--card), var(--orgami-accent)…) — never hardcoded hex for surfaces.",
+	"7. Class 2 items exist as base (@base-ui/react) and radix (radix-ui) variants with IDENTICAL exported signatures, gated by registry/contracts/*-contract.ts.",
+	"8. Pro landing pages: self-contained blocks, 5–7 sections, zero horizontal overflow at 390/768/1440, light+dark polarity, installable via @orgami-pro/<slug> and standalone templates.",
+	"",
+	"## Theme engine",
+	"",
+	"Presets: obsidian (dark default), paper (light), sapphire (dark), glacier (light). Accents: sapphire #818CF8, vermilion #E84D24, platinum. Live command:",
+	"",
+	`npx shadcn@latest add "https://orgami.paragon.et/r/theme.json?preset=sapphire&accent=vermilion&radius=0.5"`,
+	"",
+	"## Previewing",
+	"",
+	"- Free docs: https://orgami.paragon.et/docs/<slug>",
+	"- Isolated compiled previews (incl. Pro landing pages): https://orgami.paragon.et/preview/<slug>",
+].join("\n")
+writeFileSync(join(skillDir, "SKILL.md"), skillMd)
+// biome-format generated markdown so  stays green after every rebuild
+try {
+	execSync("./node_modules/.bin/biome format --write skills/orgami/SKILL.md", { stdio: "ignore" })
+} catch {
+	/* formatter unavailable — file stays generator-formatted */
+}
+note("== skills/orgami/SKILL.md written ==")
+
 // ---------- g. leak check ----------
 // Pro NAMES are public marketing metadata (docs catalog, llms.txt). What must
 // never leak is Pro SOURCE: its license header text and exported symbols.
 mkdirSync(join(ROOT, "apps/web/public"), { recursive: true })
+const PRO_SIGS = [
+	"Orgami Pro — Commercial License",
+	"RefractionHero",
+	"KineticScrollStory",
+	"RefractionCanvas",
+	"KansoDevPage",
+	"LuminaAiPage",
+	"AtelierStudioPage",
+	"MeridianFintechPage",
+	"PulseLaunchPage",
+	"SableCommercePage",
+	"OrbitChangelogPage",
+	"VeritasTrustPage",
+	"TerraTopographyPage",
+	"FoundryCliPage",
+	"refraction-hero.tsx",
+	"kinetic-scroll-story.tsx",
+	"kanso-dev.tsx",
+	"lumina-ai.tsx",
+	"atelier-studio.tsx",
+	"meridian-fintech.tsx",
+	"pulse-launch.tsx",
+	"sable-commerce.tsx",
+	"orbit-changelog.tsx",
+	"veritas-trust.tsx",
+	"terra-topography.tsx",
+	"foundry-cli.tsx",
+]
 let leak = ""
 try {
-	leak = execSync(
-		`grep -rl "Orgami Pro — Commercial License|RefractionHero|KineticScrollStory|RefractionCanvas|refraction-hero.tsx|kinetic-scroll-story.tsx" apps/web/public/ apps/web/src/ || true`,
-		{
-			cwd: ROOT,
-			encoding: "utf8",
-		},
-	)
+	const pattern = PRO_SIGS.join("|")
+	leak = execSync(`grep -rl "${pattern}" apps/web/public/ apps/web/src/ || true`, {
+		cwd: ROOT,
+		encoding: "utf8",
+	})
 } catch {
 	leak = ""
 }
-if (leak.trim()) {
-	console.error(`LEAK CHECK FAILED — pro source signatures found under: ${leak.trim()}`)
+// git-aware zero-leak: gitignored files (pro-preview, generated) can never be
+// committed to the public repo — only TRACKED hits are real leaks
+const leakHits = leak
+	.trim()
+	.split("\n")
+	.filter(Boolean)
+	.filter((f) => {
+		try {
+			execSync(`git check-ignore -q "${f}"`, { cwd: ROOT, stdio: "ignore" })
+			return false // ignored → cannot leak into the public repo
+		} catch {
+			return true // tracked → real leak
+		}
+	})
+if (leakHits.length > 0) {
+	console.error(`LEAK CHECK FAILED — pro source signatures in TRACKED files: ${leakHits.join(", ")}`)
 	process.exit(1)
 }
-note("== leak check: NO-LEAK (no pro source signatures under apps/web/public|src) ==")
+note("== leak check: NO-LEAK (no pro signatures in tracked files under apps/web/public|src) ==")
 
 // class 1 byte-identity across free styles
 for (const m of free.filter((x) => x.class !== 2)) {

@@ -66,7 +66,7 @@ EOF
 
 echo "== smoke: shadcn add @orgami (free) =="
 cd "$CONSUMER"
-pnpm dlx shadcn@$SHADCN add @orgami/ribbed-glass @orgami/fold-dialog --yes --overwrite > "$CONSUMER/add.log" 2>&1
+pnpm dlx shadcn@$SHADCN add @orgami/ribbed-glass @orgami/fold-dialog @orgami/magnification-dock @orgami/fold-tabs @orgami/split-compare @orgami/platinum-mesh @orgami/counter-roll @orgami/masked-reveal @orgami/spotlight-card @orgami/paper-grain --yes --overwrite > "$CONSUMER/add.log" 2>&1
 ADD_EXIT=$?
 tail -4 "$CONSUMER/add.log"
 [ "${ORGAMI_SMOKE_KEEP:-0}" = "1" ] && echo "consumer kept at: $CONSUMER"
@@ -77,6 +77,14 @@ check() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $
 check "free add exit 0" "[ $ADD_EXIT -eq 0 ]"
 check "ribbed-glass installed" "[ -f components/ribbed-glass.tsx ]"
 check "fold-dialog installed" "[ -f components/fold-dialog.tsx ]"
+check "magnification-dock installed" "[ -f components/magnification-dock.tsx ]"
+check "fold-tabs installed" "[ -f components/fold-tabs.tsx ]"
+check "split-compare installed" "[ -f components/split-compare.tsx ]"
+check "platinum-mesh installed" "[ -f components/platinum-mesh.tsx ]"
+check "counter-roll installed" "[ -f components/counter-roll.tsx ]"
+check "masked-reveal installed" "[ -f components/masked-reveal.tsx ]"
+check "spotlight-card installed" "[ -f components/spotlight-card.tsx ]"
+check "paper-grain installed" "[ -f components/paper-grain.tsx ]"
 check "installed component export present" "grep -q 'export function RibbedGlass' components/ribbed-glass.tsx"
 
 echo "== smoke: gated pro namespace must fail cleanly =="

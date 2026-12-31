@@ -4,6 +4,7 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-29",
 	"workers_dev": true,
+	"routes": [{ "pattern": "orgami.paragon.et", "custom_domain": true }],
 	"assets": {
 		"directory": "../apps/web/out",
 		"binding": "ASSETS",
@@ -14,12 +15,18 @@
 	"vars": {
 		"ORGAMI_FREE_BASE_URL": "https://orgami.paragon.et/r/free"
 	},
-	// KV upgrade path (current launch token has NO Workers KV permission — verified 10000 on
-	// /storage/kv/namespaces). The Worker runs in BUNDLE mode: Pro items are imported at build
-	// time from ../../dist/r-pro/pro-only/*.json and license results are cached in-isolate.
-	// To enable KV mode: create REGISTRY_KV (dashboard or a KV-scoped token), then re-add:
-	//   "kv_namespaces": [{ "binding": "REGISTRY_KV", "id": "<ns-id>" }]
-	// The Worker auto-detects the binding at runtime (env.REGISTRY_KV) — no code change needed.
+	// KV mode (live since Phase 2.5): Pro items are served KV-first from
+	// REGISTRY_KV (base/ + radix/ + flat aliases, pushed by
+	// tools/scripts/kv-push-pro.sh --cf), with the build-time bundle as
+	// fallback. The Worker auto-detects the binding at runtime
+	// (env.REGISTRY_KV) — /api/health reports storage: "kv".
+	"kv_namespaces": [
+		{
+			"binding": "REGISTRY_KV",
+			"id": "f92fa18d8d994dcca437aac85391bcc0",
+			"preview_id": "0214347e5b6c42b1bca2ad6d0cce1b24"
+		}
+	],
 	"observability": {
 		"enabled": true
 	}

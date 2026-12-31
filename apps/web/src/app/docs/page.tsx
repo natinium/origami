@@ -18,7 +18,7 @@ export default function DocsPage() {
 					<header className="grid gap-3 pb-10">
 						<h1 className="text-4xl font-bold tracking-tight md:text-5xl">
 							The{" "}
-							<span className="font-display" style={{ color: "var(--orgami-accent)" }}>
+							<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
 								catalog
 							</span>
 						</h1>

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { notFound } from "next/navigation"
 import { useMemo, useState } from "react"
 import { DemoRenderer } from "@/components/docs/demo-loader"
 import { UnlockModal, useLicense } from "@/components/docs/unlock"
@@ -18,23 +19,27 @@ const VIEWPORT_WIDTHS: Record<Viewport, string> = {
 }
 
 export function DocDetail({ slug }: { slug: string }) {
-	const item = getItem(slug)!
+	const item = getItem(slug)
 	const [tab, setTab] = useState<Tab>("preview")
 	const [viewport, setViewport] = useState<Viewport>("desktop")
 	const [pm, setPm] = useState<Pm>("pnpm")
 	const [unlockOpen, setUnlockOpen] = useState(false)
 	const license = useLicense()
 
-	const unlocked = item.tier === "free" || Boolean(license.key)
-	const props = PROPS_TABLE[item.name] ?? []
-
 	/* live playground state — manifest controls */
 	const initialControls = useMemo(() => {
 		const s: Record<string, number | string> = {}
-		for (const c of item.controls) s[c.key] = c.default
+		if (item) for (const c of item.controls) s[c.key] = c.default
 		return s
 	}, [item])
 	const [controls, setControls] = useState(initialControls)
+
+	// the server page statically guards unknown slugs via notFound(); this client
+	// guard mirrors it so runtime callers can never render a missing item
+	if (!item) notFound()
+
+	const unlocked = item.tier === "free" || Boolean(license.key)
+	const props = PROPS_TABLE[item.name] ?? []
 
 	const demoProps: Record<string, number | string | boolean> = { ...controls }
 	const demo = item.hasDemo ? <DemoRenderer name={item.name} props={demoProps} /> : <PosterPreview name={item.name} />
@@ -55,7 +60,7 @@ export function DocDetail({ slug }: { slug: string }) {
 						<h1 className="text-3xl font-bold tracking-tight">{item.title}</h1>
 						<span
 							className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] uppercase"
-							style={{ color: item.tier === "pro" ? "var(--orgami-accent)" : "var(--muted-foreground)" }}
+							style={{ color: item.tier === "pro" ? "var(--orgami-accent-ink)" : "var(--muted-foreground)" }}
 						>
 							{item.tier}
 						</span>
@@ -217,7 +222,13 @@ export function DocDetail({ slug }: { slug: string }) {
 				{props.length ? (
 					<div className="grid gap-3" data-testid="props-table">
 						<h2 className="text-xl font-semibold tracking-tight">API — props</h2>
-						<div className="border-specular overflow-x-auto rounded-xl">
+						{/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: generic container gets an accessible name as a scrollable region (WCAG 2.1.1) */}
+						<div
+							className="border-specular overflow-x-auto rounded-xl"
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard access to the scrollable table region (WCAG 2.1.1)
+							tabIndex={0}
+							aria-label="API props table, horizontally scrollable"
+						>
 							<table className="w-full border-collapse text-sm">
 								<thead>
 									<tr className="bg-accent text-left">
@@ -361,7 +372,7 @@ function CopyBlock({
 			className="border-specular tabular w-full rounded-xl bg-card px-4 py-3 text-left font-mono text-xs transition-colors hover:bg-accent"
 			data-testid={testid}
 		>
-			<span className="select-none" style={{ color: "var(--orgami-accent)" }}>
+			<span className="select-none" style={{ color: "var(--orgami-accent-ink)" }}>
 				${" "}
 			</span>
 			{content}
@@ -411,7 +422,7 @@ function Sidebar({ slug }: { slug: string }) {
 					<span className="truncate">{i.title}</span>
 					<span
 						className="ml-2 shrink-0 font-mono text-[10px]"
-						style={{ color: i.tier === "pro" ? "var(--orgami-accent)" : "var(--muted-foreground)" }}
+						style={{ color: i.tier === "pro" ? "var(--orgami-accent-ink)" : "var(--muted-foreground)" }}
 					>
 						{i.tier}
 					</span>

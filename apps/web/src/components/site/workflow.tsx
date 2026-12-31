@@ -75,7 +75,7 @@ function Step({ n, title, body }: { n: string; title: string; body: string }) {
 			className="grid gap-2 border-l-2 border-border pl-5"
 			style={{ borderLeftColor: "color-mix(in oklab, var(--orgami-accent) 40%, var(--border))" }}
 		>
-			<span className="tabular font-mono text-xs" style={{ color: "var(--orgami-accent)" }}>
+			<span className="tabular font-mono text-xs" style={{ color: "var(--orgami-accent-ink)" }}>
 				{n}
 			</span>
 			<h3 className="text-lg font-semibold tracking-tight">{title}</h3>

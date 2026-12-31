@@ -9,8 +9,12 @@ export const metadata: Metadata = {
 
 function Code({ children }: { children: string }) {
 	return (
+		// biome-ignore lint/a11y/useAriaPropsSupportedByRole: pre gets an accessible name as a scrollable code region (WCAG 2.1.1)
 		<pre
-			className="border-specular tabular overflow-x-auto rounded-xl bg-card p-4 font-mono text-xs leading-relaxed"
+			className="border-specular tabular overflow-x-auto rounded-xl bg-card p-4 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--orgami-accent-ink)]"
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard access to the scrollable code region (WCAG 2.1.1)
+			tabIndex={0}
+			aria-label="Install command, horizontally scrollable"
 			data-code
 		>
 			{children}
@@ -22,7 +26,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
 	return (
 		<section className="border-specular grid gap-3 rounded-2xl bg-card p-6" data-testid={`setup-step-${n}`}>
 			<h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
-				<span className="tabular font-mono text-xs" style={{ color: "var(--orgami-accent)" }}>
+				<span className="tabular font-mono text-xs" style={{ color: "var(--orgami-accent-ink)" }}>
 					{n}
 				</span>
 				{title}
@@ -40,7 +44,7 @@ export default function SetupPage() {
 				<div className="mx-auto grid w-full max-w-3xl gap-6 px-5 pt-14 pb-24">
 					<header className="grid gap-3 pb-4">
 						<h1 className="text-4xl font-bold tracking-tight">
-							<span className="font-display" style={{ color: "var(--orgami-accent)" }}>
+							<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
 								Setup
 							</span>{" "}
 							in five steps

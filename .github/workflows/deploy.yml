@@ -45,6 +45,8 @@ jobs:
     environment: production
     env:
       CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -60,17 +62,11 @@ jobs:
       - name: Upload Pro registry items to KV (only when CF_KV_NAMESPACE_ID secret is set)
         if: ${{ env.CF_KV_NAMESPACE_ID != '' }}
         run: bash tools/scripts/kv-push-pro.sh --remote
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Deploy (skips with a notice until founder adds CLOUDFLARE_API_TOKEN secret)
-        if: ${{ env.CF_TOKEN != '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         run: pnpm --filter @orgami/worker exec wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Deploy skipped - founder checklist
-        if: ${{ env.CF_TOKEN == '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
         run: |
           echo "CLOUDFLARE_API_TOKEN secret is not set on this repo yet."
           echo "The production Worker is deployed from the founder's machine (bundle mode with private pro sources)."

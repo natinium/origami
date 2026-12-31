@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { PRESET_META, type PresetId, presetPreviewVars } from "../../lib/theme-presets"
 
 const SITE = "https://orgami.paragon.et"
@@ -9,12 +9,25 @@ const SITE = "https://orgami.paragon.et"
  * Tweakcn-style Theme & Shader Customizer bar — drives live preview CSS vars
  * and emits a real `shadcn add` command against the Worker's dynamic
  * registry:theme route.
+ *
+ * Phase 3A wiring: the embedded /preview iframe (fold-starter playground AND
+ * compiled Pro landing pages) receives every change via postMessage({type:
+ * "orgami-theme"}) and re-tokens instantly; the standalone link carries the
+ * same theme as query params for /preview/<any-slug>.
  */
 export function CustomizerBar() {
 	const [preset, setPreset] = useState<PresetId>("obsidian")
 	const [accent, setAccent] = useState<"sapphire" | "vermilion" | "platinum">("sapphire")
 	const [radius, setRadius] = useState(0.75)
 	const [copied, setCopied] = useState(false)
+	const iframeRef = useRef<HTMLIFrameElement>(null)
+
+	const pushTheme = () => {
+		iframeRef.current?.contentWindow?.postMessage({ type: "orgami-theme", preset, accent, radius }, "*")
+	}
+	useEffect(() => {
+		pushTheme()
+	}, [preset, accent, radius])
 
 	const accents: Record<string, string> = {
 		sapphire: "#818CF8",
@@ -49,10 +62,10 @@ export function CustomizerBar() {
 
 				<div
 					className="border-specular grid gap-5 rounded-2xl bg-card p-5"
-					style={presetPreviewVars(preset) as React.CSSProperties}
+					style={{ ...(presetPreviewVars(preset) as React.CSSProperties), color: "var(--foreground)" }}
 				>
 					<div className="flex flex-wrap items-center gap-4">
-						<div className="flex flex-wrap gap-1.5">
+						<div className="flex max-w-full min-w-0 flex-wrap gap-1.5">
 							{(Object.keys(PRESET_META) as PresetId[]).map((id) => (
 								<button
 									key={id}
@@ -65,7 +78,7 @@ export function CustomizerBar() {
 								</button>
 							))}
 						</div>
-						<div className="flex gap-1.5">
+						<div className="flex shrink-0 gap-1.5">
 							{Object.entries(accents).map(([id, hex]) => (
 								<button
 									key={id}
@@ -84,7 +97,7 @@ export function CustomizerBar() {
 								</button>
 							))}
 						</div>
-						<label className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+						<label className="flex max-w-full min-w-0 items-center gap-3 font-mono text-xs text-muted-foreground">
 							<span className="tabular">radius {radius.toFixed(2)}rem</span>
 							<input
 								type="range"
@@ -94,6 +107,7 @@ export function CustomizerBar() {
 								value={radius}
 								onChange={(e) => setRadius(Number(e.target.value))}
 								data-testid="customizer-radius"
+								className="w-28 max-w-full"
 								style={{ accentColor: "var(--orgami-accent)" }}
 							/>
 						</label>
@@ -113,7 +127,7 @@ export function CustomizerBar() {
 							bone-on-obsidian · radius {radius.toFixed(2)}rem
 						</span>
 						<code
-							className="tabular ml-auto rounded-lg border px-3 py-2 font-mono text-[11px]"
+							className="tabular ml-auto max-w-full min-w-0 rounded-lg border px-3 py-2 font-mono text-[11px] [overflow-wrap:anywhere]"
 							style={{
 								borderColor: "var(--border)",
 								color: "var(--muted-foreground)",
@@ -132,6 +146,28 @@ export function CustomizerBar() {
 						>
 							Copy
 						</button>
+					</div>
+
+					{/* live preview iframe — retokens via postMessage (see preview-client.tsx) */}
+					<div className="grid gap-2" data-testid="customizer-live-preview">
+						<iframe
+							ref={iframeRef}
+							src="/preview/fold-starter"
+							title="Live component preview"
+							onLoad={pushTheme}
+							className="h-64 w-full rounded-xl border"
+							style={{ borderColor: "var(--border)", background: "var(--background)" }}
+							data-testid="customizer-iframe"
+						/>
+						<a
+							className="justify-self-start text-xs underline decoration-dotted"
+							href={`/preview/fold-starter?preset=${preset}&accent=${accent}&radius=${radius}`}
+							target="_blank"
+							rel="noreferrer"
+							data-testid="customizer-open-standalone"
+						>
+							Open standalone preview with this theme
+						</a>
 					</div>
 				</div>
 			</div>

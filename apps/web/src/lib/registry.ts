@@ -32,7 +32,20 @@ export const MANIFEST = manifestJson as { generatedAt: string; items: ManifestIt
 export const PROPS_TABLE = propsJson as PropsTable
 
 export const FREE_ITEMS = MANIFEST.items.filter((i) => i.tier === "free")
-export const ALL_ITEMS = MANIFEST.items
+
+/**
+ * Catalog display set — DE-DUPLICATED by name. Dual-variant Class 2 items
+ * (fold-dialog, magnification-dock, fold-tabs) appear twice in the manifests
+ * (base + radix style entries) but once in the catalog, keeping the grid at
+ * the canonical 31-item count (19 free + 12 pro). Both style variants still
+ * install via the CLI (the detail page lists both commands).
+ */
+const seenNames = new Set<string>()
+export const ALL_ITEMS = MANIFEST.items.filter((i) => {
+	if (seenNames.has(i.name)) return false
+	seenNames.add(i.name)
+	return true
+})
 
 export const CATEGORIES = [...new Set(MANIFEST.items.map((i) => i.category))].sort()
 

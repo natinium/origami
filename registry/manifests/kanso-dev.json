@@ -1,0 +1,21 @@
+{
+	"name": "kanso-dev",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Kanso Dev \u2014 Landing Page",
+	"description": "Developer specs & engineering docs SaaS landing page: Architectural Dark Obsidian + Sapphire Prism, ribbed-glass flutes, peeking RFC workspace hero, sticky ScrollTrigger workflow, SVG telemetry path-draw bento, live drift terminal, segmented pricing, FAQ. GSAP + ScrollTrigger with clean context revert; reduced-motion static. Installable as @orgami-pro/kanso-dev and as a standalone Next.js template.",
+	"category": "pro-landing",
+	"dependencies": ["gsap@3.15.1", "@gsap/react@2.1.2"],
+	"registryDependencies": ["@orgami/ribbed-glass"],
+	"files": [
+		{
+			"path": "registry/pro/pages/kanso-dev.tsx",
+			"type": "registry:block",
+			"target": ""
+		}
+	],
+	"demoPath": "registry/pro/demos/kanso-dev.demo.tsx",
+	"aiPrompt": "Render <KansoDevPage /> for a specs-as-code SaaS landing: obsidian+sapphire tokens, ribbed-glass hero plate, GSAP ScrollTrigger step reveals, telemetry SVG path draw, interactive drift terminal, segmented billing pricing slab, details/summary FAQ. Token-aware light/dark; prefers-reduced-motion renders static."
+}

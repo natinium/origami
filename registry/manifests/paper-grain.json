@@ -1,0 +1,18 @@
+{
+	"name": "paper-grain",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Paper Grain",
+	"description": "Tactile architectural surface overlay: baked static SVG fractal-noise data-URI + blend modes. Zero live/animated feTurbulence — the grain costs nothing per frame. Props for opacity, paper warmth (cool/neutral/warm), blend, grain scale and surface mode.",
+	"category": "textures",
+	"dependencies": [],
+	"files": [{ "path": "registry/shared/paper-grain.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/paper-grain.demo.tsx",
+	"controls": [
+		{ "key": "opacity", "label": "opacity", "kind": "range", "min": 0.05, "max": 0.8, "step": 0.05, "default": 0.35 },
+		{ "key": "scale", "label": "grain scale", "kind": "range", "min": 80, "max": 320, "step": 20, "default": 180 }
+	],
+	"aiPrompt": "Render <PaperGrain surface warmth=\"warm\" opacity={0.35} /> for a baked-noise paper surface, or absolutely-position it as an overlay (<PaperGrain opacity={0.25} blend=\"soft-light\" />) above any section. Static SVG noise — never animated, zero JS per frame."
+}

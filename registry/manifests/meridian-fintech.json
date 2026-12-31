@@ -1,0 +1,14 @@
+{
+	"name": "meridian-fintech",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Meridian Fintech — Landing Page",
+	"description": "Modern treasury & programmable ledger landing page: charcoal/emerald-slate precision with a custom ogl liquid refraction ribbon (34KB, zero Three.js; mounts only in view, pauses when hidden, never under reduced motion). Institutional hero with a LIVE Yield & FX Settlement Calculator (real sliders, tabular-nums, 5-currency settle switch), currency card stack, animated SVG cashflow draw, compliance strip, tiered pricing.",
+	"category": "pro-landing",
+	"dependencies": ["ogl@1.0.11", "motion@15.0.3"],
+	"files": [{ "path": "registry/pro/pages/meridian-fintech.tsx", "type": "registry:block", "target": "" }],
+	"demoPath": "registry/pro/demos/meridian-fintech.demo.tsx",
+	"aiPrompt": "Render <MeridianFintechPage /> for a treasury SaaS landing: ogl refraction ribbon hero, live yield calculator with principal/APY/term sliders and FX settle switcher, currency ledger cards, stroke-draw cashflow graph, trust strip, tiered pricing."
+}

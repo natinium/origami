@@ -1,0 +1,41 @@
+{
+	"name": "magnification-dock",
+	"tier": "free",
+	"class": 2,
+	"variant": "base",
+	"type": "registry:component",
+	"title": "Magnification Dock (Base UI)",
+	"description": "Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).",
+	"category": "primitives",
+	"dependencies": ["@base-ui/react@1.10.0", "motion@15.0.3"],
+	"registryDependencies": [],
+	"files": [
+		{
+			"path": "registry/primitives/base/magnification-dock.tsx",
+			"type": "registry:component",
+			"target": ""
+		}
+	],
+	"demoPath": "registry/demos/magnification-dock.demo.tsx",
+	"controls": [
+		{
+			"key": "magnification",
+			"label": "max scale",
+			"kind": "range",
+			"min": 1.1,
+			"max": 2.2,
+			"step": 0.1,
+			"default": 1.6
+		},
+		{
+			"key": "radius",
+			"label": "falloff px",
+			"kind": "range",
+			"min": 40,
+			"max": 160,
+			"step": 10,
+			"default": 90
+		}
+	],
+	"aiPrompt": "Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant \u2014 the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
+}

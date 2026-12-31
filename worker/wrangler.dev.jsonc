@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "orgami",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-29",
+	"workers_dev": true,
+	"assets": {
+		"directory": "../apps/web/out",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash",
+		"run_worker_first": ["/api/*", "/r/pro/*", "/r/theme.json"]
+	},
+	"vars": {
+		"ORGAMI_FREE_BASE_URL": "https://orgami.paragon.et/r/free"
+	},
+	// LOCAL DEV ONLY — full KV mode for `wrangler dev` on the founder machine.
+	// The id is a local-sim placeholder; wrangler dev (--local) never touches
+	// remote KV. Production (wrangler.jsonc) stays bundle-mode until a
+	// KV-scoped token exists. Seed it with: node tools/scripts/seed-local-kv.mts
+	"kv_namespaces": [{ "binding": "REGISTRY_KV", "id": "local-dev-registry-kv" }],
+	"observability": {
+		"enabled": true
+	}
+}
