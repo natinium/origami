@@ -8,7 +8,7 @@
 	"description": "Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via radix-ui Tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).",
 	"category": "primitives",
 	"dependencies": ["radix-ui@1.10.1", "motion@15.0.3"],
-	"registryDependencies": ["@orgami/fold-dialog-contract"],
+	"registryDependencies": [],
 	"files": [
 		{
 			"path": "registry/primitives/radix/magnification-dock.tsx",
@@ -37,5 +37,5 @@
 			"default": 90
 		}
 	],
-	"aiPrompt": "Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
+	"aiPrompt": "Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant \u2014 the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
 }

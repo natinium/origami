@@ -13,7 +13,8 @@
  * Exits non-zero if dist/r-pro is empty (pro sources absent in checkout).
  */
 import { execFileSync } from "node:child_process"
-import { existsSync, readdirSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 const ROOT = process.cwd()
@@ -57,5 +58,20 @@ for (const f of radix) {
 	put(`radix/${f}`, join(distRadix, f))
 }
 
+// local smoke license — mirrors the workerd test harness: a KV-cached license
+// result (lic:<sha256(key)> = "1", TTL 600s) grants the /r/pro gate without a
+// live Polar round-trip. LOCAL DEV ONLY.
+const LOCAL_DEV_KEY = "ORGAMI-LOCAL-DEV"
+const hash = createHash("sha256").update(LOCAL_DEV_KEY).digest("hex")
+console.log(`kv put lic:${hash} (local dev license, TTL 600s)`)
+const licFile = join(ROOT, "build/.local-dev-license")
+writeFileSync(licFile, "1")
+execFileSync("pnpm", [...wrangler, `lic:${hash}`, "--path", licFile, "--ttl", "600", ...config], {
+	cwd: ROOT,
+	stdio: "pipe",
+})
+count++
+
 console.log(`seed-local-kv: seeded ${count} keys into local REGISTRY_KV (wrangler.dev.jsonc)`)
+console.log(`license for local /r/pro installs: Bearer ${LOCAL_DEV_KEY}`)
 console.log('next: pnpm serve  →  http://localhost:8787  (KV mode: /api/health reports storage:"kv")')

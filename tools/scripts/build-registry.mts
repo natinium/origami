@@ -157,6 +157,47 @@ const readBuilt = (dir: string, name: string): string | null => {
 	return existsSync(p) ? readFileSync(p, "utf8") : null
 }
 
+/**
+ * Class 2 consumer self-containment: the registry source imports its contract
+ * relatively ("../../contracts/<name>-contract") which resolves inside the
+ * monorepo but NOT on a consumer machine. shadcn build keeps the import verbatim
+ * (and shadcn install treats extra files[] entries as registry deps), so we
+ * inline the contract body into the component file at distribution time.
+ */
+const inlineContract = (name: string, builtJson: string): string => {
+	try {
+		const item = JSON.parse(builtJson) as { files?: Array<{ path: string; content: string }> }
+		const contractSrc = join(ROOT, `registry/contracts/${name}-contract.ts`)
+		if (!item.files?.length || !existsSync(contractSrc)) return builtJson
+		const contract = readFileSync(contractSrc, "utf8")
+		// strip the license header (already on the component) — keep imports + interfaces
+		const body = contract.replace(/^\/\*\*[\s\S]*?\*\/\s*/, "").trim()
+		let content = item.files[0].content.replace(
+			new RegExp(`import type \\{[^}]*\\} from ["'][^"']*${name}-contract["'];?`),
+			body,
+		)
+		// the component re-exported the contract types — now declared locally, so
+		// the bare re-export line would collide (TS2484)
+		const contractNames = [...body.matchAll(/export interface (\w+)/g)].map((mm) => mm[1])
+		if (contractNames.length > 0) {
+			content = content.replace(/export type \{[^}]*\};?\n/, (line) => {
+				const names = [...line.matchAll(/\w+/g)].map((mm) => mm[0]).filter((w) => w !== "export" && w !== "type")
+				return names.every((n) => contractNames.includes(n)) ? "" : line
+			})
+		}
+		item.files[0].content = content
+		return JSON.stringify(item, null, "\t")
+	} catch {
+		return builtJson
+	}
+}
+
+const readBuiltItem = (dir: string, name: string, m: Manifest): string | null => {
+	const raw = readBuilt(dir, name)
+	if (raw === null) return null
+	return m.class === 2 ? inlineContract(name, raw) : raw
+}
+
 const writeOut = (path: string, content: string) => {
 	mkdirSync(join(ROOT, path, ".."), { recursive: true })
 	writeFileSync(join(ROOT, path), content)
@@ -166,8 +207,8 @@ const _proNames = pro.map((m) => m.name)
 
 // FREE static registry
 for (const m of free) {
-	const baseJson = readBuilt("build/out-free-base", m.name)
-	const radixJson = m.class === 2 ? readBuilt("build/out-free-radix", m.name) : baseJson
+	const baseJson = readBuiltItem("build/out-free-base", m.name, m)
+	const radixJson = m.class === 2 ? readBuiltItem("build/out-free-radix", m.name, m) : baseJson
 	if (!baseJson || !radixJson) {
 		console.error(`missing built output for free item ${m.name}`)
 		process.exit(1)
@@ -190,8 +231,8 @@ note("== FREE registry written to apps/web/public/r/free ==")
 // PRO distribution (base + radix + flat alias)
 let proBuiltCount = 0
 for (const m of pro) {
-	const baseJson = m.class === 2 ? readBuilt("build/out-pro-base", m.name) : readBuilt("build/out-pro-base", m.name)
-	const radixJson = m.class === 2 ? readBuilt("build/out-pro-radix", m.name) : readBuilt("build/out-pro-radix", m.name)
+	const baseJson = readBuiltItem("build/out-pro-base", m.name, m)
+	const radixJson = readBuiltItem("build/out-pro-radix", m.name, m)
 	if (!baseJson || !radixJson) {
 		note(`!! skipping pro distribution for ${m.name} (source absent)`)
 		continue

@@ -46,14 +46,12 @@ Docs: https://orgami.paragon.et/docs/fold-starter
 Base UI variant of the gliding pill tab switcher on @base-ui/react/tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
 Install: `npx shadcn@latest add @orgami/fold-tabs` (radix variant: `…/r/free/radix/fold-tabs.json`)
 Dependencies: @base-ui/react@1.10.0, motion@15.0.3
-Registry dependencies: @orgami/fold-dialog-contract
 AI prompt: Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
 Docs: https://orgami.paragon.et/docs/fold-tabs
 ## Fold Tabs (Radix) (free, class 2, radix)
 Base UI variant of the gliding pill tab switcher on radix-ui Tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
 Install: `npx shadcn@latest add @orgami/fold-tabs` (radix variant: `…/r/free/radix/fold-tabs.json`)
 Dependencies: radix-ui@1.10.1, motion@15.0.3
-Registry dependencies: @orgami/fold-dialog-contract
 AI prompt: Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
 Docs: https://orgami.paragon.et/docs/fold-tabs
 ## Hold to Confirm (free, class 1)
@@ -82,14 +80,12 @@ Docs: https://orgami.paragon.et/docs/lumina-ai
 Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
 Install: `npx shadcn@latest add @orgami/magnification-dock` (radix variant: `…/r/free/radix/magnification-dock.json`)
 Dependencies: @base-ui/react@1.10.0, motion@15.0.3
-Registry dependencies: @orgami/fold-dialog-contract
 AI prompt: Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
 Docs: https://orgami.paragon.et/docs/magnification-dock
 ## Magnification Dock (Radix) (free, class 2, radix)
 Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via radix-ui Tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
 Install: `npx shadcn@latest add @orgami/magnification-dock` (radix variant: `…/r/free/radix/magnification-dock.json`)
 Dependencies: radix-ui@1.10.1, motion@15.0.3
-Registry dependencies: @orgami/fold-dialog-contract
 AI prompt: Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
 Docs: https://orgami.paragon.et/docs/magnification-dock
 ## Masked Reveal (free, class 1)

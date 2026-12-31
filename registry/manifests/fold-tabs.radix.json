@@ -8,7 +8,7 @@
 	"description": "Base UI variant of the gliding pill tab switcher on radix-ui Tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).",
 	"category": "primitives",
 	"dependencies": ["radix-ui@1.10.1", "motion@15.0.3"],
-	"registryDependencies": ["@orgami/fold-dialog-contract"],
+	"registryDependencies": [],
 	"files": [
 		{
 			"path": "registry/primitives/radix/fold-tabs.tsx",
@@ -26,5 +26,5 @@
 			"default": "true"
 		}
 	],
-	"aiPrompt": "Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
+	"aiPrompt": "Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant \u2014 the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites."
 }
