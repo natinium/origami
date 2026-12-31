@@ -18,10 +18,16 @@ const ROUTES = [...PHASE3B_PAGES.map((p) => `/preview/${p}`), "/docs", "/preview
 
 const SHOTS = join(process.cwd(), "../../artifacts/phase3b-screenshots")
 
-import { mkdirSync } from "node:fs"
+import { existsSync, mkdirSync } from "node:fs"
 import { join } from "node:path"
 
 mkdirSync(SHOTS, { recursive: true })
+
+// Pro page sources are private (gitignored): the public CI checkout builds
+// placeholder /preview/<pro> pages without the demos, so demo-dependent tests
+// skip there. Shell-level tests (customizer bridge, docs catalog filter) and
+// the audit sweep still run everywhere.
+const PRO_SOURCES = existsSync(join(process.cwd(), "../../registry/pro/pages/sable-commerce.tsx"))
 const CONTEXTS: Array<{ id: "desktop" | "mobile"; width: number; height: number }> = [
 	{ id: "desktop", width: 1440, height: 900 },
 	{ id: "mobile", width: 390, height: 844 },
@@ -100,6 +106,7 @@ for (const ctx of CONTEXTS) {
 /* --------------------------- 3B interactive gates --------------------------- */
 
 test("phase 3B pages expose their signature sections", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/sable-commerce", { waitUntil: "networkidle" })
 	await expect(page.getByTestId("sable-hero")).toBeVisible()
@@ -114,6 +121,7 @@ test("phase 3B pages expose their signature sections", async ({ page }) => {
 })
 
 test("sable: finish swatch retunes the hero render and bag math adds up", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/sable-commerce", { waitUntil: "networkidle" })
 
@@ -129,6 +137,7 @@ test("sable: finish swatch retunes the hero render and bag math adds up", async 
 })
 
 test("orbit: fold-tabs filter narrows the release timeline and diff swaps", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/orbit-changelog", { waitUntil: "networkidle" })
 
@@ -145,6 +154,7 @@ test("orbit: fold-tabs filter narrows the release timeline and diff swaps", asyn
 })
 
 test("veritas: evidence dialog opens and assurance badge focuses the matrix", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/veritas-trust", { waitUntil: "networkidle" })
 
@@ -160,6 +170,7 @@ test("veritas: evidence dialog opens and assurance badge focuses the matrix", as
 })
 
 test("terra: region switcher retunes metrics and sensor bars", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/terra-topography", { waitUntil: "networkidle" })
 
@@ -170,6 +181,7 @@ test("terra: region switcher retunes metrics and sensor bars", async ({ page }) 
 })
 
 test("foundry: configurator command tracks pm, runtime and flags", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/foundry-cli", { waitUntil: "networkidle" })
 
@@ -185,6 +197,7 @@ test("foundry: configurator command tracks pm, runtime and flags", async ({ page
 })
 
 test("every pro page nav has a working accessible mobile drawer (Escape closes)", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 390, height: 844 })
 	// [toggle testid, drawer testid] — the 3A pages use short prefixes
 	const navs: Record<string, [string, string]> = {

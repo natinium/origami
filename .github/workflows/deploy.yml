@@ -62,9 +62,18 @@ jobs:
       - name: Upload Pro registry items to KV (only when CF_KV_NAMESPACE_ID secret is set)
         if: ${{ env.CF_KV_NAMESPACE_ID != '' }}
         run: bash tools/scripts/kv-push-pro.sh --remote
-      - name: Deploy (skips with a notice until founder adds CLOUDFLARE_API_TOKEN secret)
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+      - name: Detect private pro sources (they decide who may deploy)
+        id: pro
+        run: echo "present=$(test -f registry/pro/pages/sable-commerce.tsx && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Deploy Worker + assets to Cloudflare (founder checkouts only)
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && steps.pro.outputs.present == 'true' }}
         run: pnpm --filter @orgami/worker exec wrangler deploy
+      - name: Deploy skipped - public CI build would downgrade pro previews
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && steps.pro.outputs.present != 'true' }}
+        run: |
+          echo "registry/pro/ is gitignored in the public repo, so CI builds ship placeholder /preview/<pro> pages."
+          echo "Deploying from CI would downgrade the live pro landing pages, so the founder checkout deploys the full build:"
+          echo "  pnpm --filter @orgami/worker exec wrangler deploy   # from a checkout with registry/pro/ present"
       - name: Deploy skipped - founder checklist
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
         run: |
