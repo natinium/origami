@@ -1,0 +1,26 @@
+{
+	"name": "spotlight-card",
+	"tier": "free",
+	"class": 1,
+	"variant": null,
+	"type": "registry:component",
+	"title": "Spotlight Card",
+	"description": "Cursor-tracking radial surface wash + 1px specular border card. Pointer position publishes as --mx/--my CSS variables, so the spotlight is re-themable from plain CSS. motion/react LazyMotion spring lift; reduced-motion keeps the spotlight, drops the lift. Token-clean in Paper Light and Obsidian Dark.",
+	"category": "surfaces",
+	"dependencies": ["motion@15.0.3"],
+	"files": [{ "path": "registry/shared/spotlight-card.tsx", "type": "registry:component", "target": "" }],
+	"demoPath": "registry/demos/spotlight-card.demo.tsx",
+	"controls": [
+		{
+			"key": "intensity",
+			"label": "intensity",
+			"kind": "range",
+			"min": 0.05,
+			"max": 0.5,
+			"step": 0.05,
+			"default": 0.22
+		},
+		{ "key": "radius", "label": "radius px", "kind": "range", "min": 200, "max": 700, "step": 50, "default": 420 }
+	],
+	"aiPrompt": "Render <SpotlightCard intensity={0.22}>content</SpotlightCard> for a cursor-tracking spotlight card. It sets --mx/--my from pointer position, paints a radial accent wash plus a 1px specular gradient border, and lifts on a motion/react spring (disabled under reduced motion)."
+}

@@ -5,6 +5,12 @@
 Install: `npx shadcn@latest add @orgami/bayer-dither` (radix variant: `…/r/free/radix/bayer-dither.json`)
 AI prompt: Render <BayerDither scale={6} speed={1} className="h-64 rounded-xl" /> for an 8x8 Bayer-ordered dither wave on a single 2D canvas. scale sets the cell size, speed the wave tempo.
 Docs: https://orgami.paragon.et/docs/bayer-dither
+## Counter Roll (free, class 1)
+Tabular-nums metric counter that rolls 0 → value on first viewport entry (once), tweened by motion/react animate() through a single text node. Digits stay monospaced so metric rows never jitter. prefix/suffix/decimals props; reduced-motion renders the final value instantly.
+Install: `npx shadcn@latest add @orgami/counter-roll` (radix variant: `…/r/free/radix/counter-roll.json`)
+Dependencies: motion@15.0.3
+AI prompt: Render <CounterRoll value={9862} suffix="+" /> for in-view metric roll-ups. Uses motion/react animate() with one text node (no re-render storm), fontVariantNumeric tabular-nums, IntersectionObserver fires once, reduced-motion renders the final number.
+Docs: https://orgami.paragon.et/docs/counter-roll
 ## Fold Card (free, class 1)
 Paper-fold card with a pointer-tracking specular spotlight. motion/react LazyMotion (domAnimation) 3D fold on hover/focus, bone-on-obsidian surfaces, static opacity fallback under reduced-motion.
 Install: `npx shadcn@latest add @orgami/fold-card` (radix variant: `…/r/free/radix/fold-card.json`)
@@ -30,6 +36,20 @@ Dependencies: motion@15.0.3
 Registry dependencies: @orgami/fold-card, @orgami/hold-confirm
 AI prompt: Render <FoldStarterPage /> as a complete starter landing page. It composes @orgami/fold-card feature cards and the @orgami/hold-confirm CTA; swap copy and tokens to brand it. Preview it live at /preview/fold-starter.
 Docs: https://orgami.paragon.et/docs/fold-starter
+## Fold Tabs (Base UI) (free, class 2, base)
+Base UI variant of the gliding pill tab switcher on @base-ui/react/tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
+Install: `npx shadcn@latest add @orgami/fold-tabs` (radix variant: `…/r/free/radix/fold-tabs.json`)
+Dependencies: @base-ui/react@1.10.0, motion@15.0.3
+Registry dependencies: @orgami/fold-dialog-contract
+AI prompt: Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/fold-tabs
+## Fold Tabs (Radix) (free, class 2, radix)
+Base UI variant of the gliding pill tab switcher on radix-ui Tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
+Install: `npx shadcn@latest add @orgami/fold-tabs` (radix variant: `…/r/free/radix/fold-tabs.json`)
+Dependencies: radix-ui@1.10.1, motion@15.0.3
+Registry dependencies: @orgami/fold-dialog-contract
+AI prompt: Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/fold-tabs
 ## Hold to Confirm (free, class 1)
 Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.
 Install: `npx shadcn@latest add @orgami/hold-confirm` (radix variant: `…/r/free/radix/hold-confirm.json`)
@@ -40,6 +60,26 @@ GSAP + @gsap/react + lenis scroll choreography: pinned chapters scrubbed by a sm
 Install (requires license): `shadcn add @orgami-pro/kinetic-scroll-story` with Authorization: Bearer <ORGAMI-…>
 Dependencies: gsap@3.15.1, @gsap/react@2.1.2, lenis@1.3.32
 Docs: https://orgami.paragon.et/docs/kinetic-scroll-story
+## Magnification Dock (Base UI) (free, class 2, base)
+Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
+Install: `npx shadcn@latest add @orgami/magnification-dock` (radix variant: `…/r/free/radix/magnification-dock.json`)
+Dependencies: @base-ui/react@1.10.0, motion@15.0.3
+Registry dependencies: @orgami/fold-dialog-contract
+AI prompt: Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/magnification-dock
+## Magnification Dock (Radix) (free, class 2, radix)
+Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via radix-ui Tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
+Install: `npx shadcn@latest add @orgami/magnification-dock` (radix variant: `…/r/free/radix/magnification-dock.json`)
+Dependencies: radix-ui@1.10.1, motion@15.0.3
+Registry dependencies: @orgami/fold-dialog-contract
+AI prompt: Render <MagnificationDock items={[{id, label, icon}]} onItemActivate={fn} /> for a macOS-style magnifying dock. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
+Docs: https://orgami.paragon.et/docs/magnification-dock
+## Masked Reveal (free, class 1)
+Crisp line-by-line headline entrance — each line rises from an overflow-hidden mask with an exponential ease-out ([0.16, 1, 0.3, 1]), optional blur-in, stagger control, whileInView mode and replayKey re-trigger. 100% motion/react LazyMotion (zero GSAP); reduced-motion renders instantly.
+Install: `npx shadcn@latest add @orgami/masked-reveal` (radix variant: `…/r/free/radix/masked-reveal.json`)
+Dependencies: motion@15.0.3
+AI prompt: Render <MaskedReveal lines={["First line.", "Second line."]} blurIn /> for an editorial line-by-line baseline reveal. Each line masks up with ease [0.16,1,0.3,1]; bump replayKey to replay; reduced-motion users get an instant static headline.
+Docs: https://orgami.paragon.et/docs/masked-reveal
 ## Paper Aurora (free, class 1)
 @paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
 Install: `npx shadcn@latest add @orgami/paper-aurora` (radix variant: `…/r/free/radix/paper-aurora.json`)
@@ -47,6 +87,18 @@ Dependencies: @paper-design/shaders-react@0.0.84
 Registry dependencies: @orgami/shader-stage
 AI prompt: Render <PaperAurora speed={1} className="h-64 rounded-xl" /> for a token-aware aurora shader. It mounts @paper-design/shaders-react MeshGradient inside Orgami's <ShaderStage> pool, so the WebGL context only exists while visible; a CSS poster renders otherwise.
 Docs: https://orgami.paragon.et/docs/paper-aurora
+## Paper Grain (free, class 1)
+Tactile architectural surface overlay: baked static SVG fractal-noise data-URI + blend modes. Zero live/animated feTurbulence — the grain costs nothing per frame. Props for opacity, paper warmth (cool/neutral/warm), blend, grain scale and surface mode.
+Install: `npx shadcn@latest add @orgami/paper-grain` (radix variant: `…/r/free/radix/paper-grain.json`)
+AI prompt: Render <PaperGrain surface warmth="warm" opacity={0.35} /> for a baked-noise paper surface, or absolutely-position it as an overlay (<PaperGrain opacity={0.25} blend="soft-light" />) above any section. Static SVG noise — never animated, zero JS per frame.
+Docs: https://orgami.paragon.et/docs/paper-grain
+## Platinum Mesh (free, class 1)
+Ambient liquid Voronoi mesh backdrop (@paper-design/shaders-react) inside <ShaderStage> — live WebGL only while in view and holding a pool slot. Default colors read the live theme vars (Archival Paper / Obsidian polarity); speed 0 freezes a frame, reduced-motion pins the poster.
+Install: `npx shadcn@latest add @orgami/platinum-mesh` (radix variant: `…/r/free/radix/platinum-mesh.json`)
+Dependencies: @paper-design/shaders-react@0.0.84
+Registry dependencies: @orgami/shader-stage
+AI prompt: Render <PlatinumMesh speed={0.9} className="h-80 rounded-xl" /> for a token-aware liquid-mesh backdrop. It mounts @paper-design/shaders-react Voronoi inside Orgami's <ShaderStage> pool (live only while visible), derives colors from CSS theme vars, and freezes at speed={0} or under prefers-reduced-motion.
+Docs: https://orgami.paragon.et/docs/platinum-mesh
 ## Refraction Hero (pro, class 1)
 Optical refraction hero: an ogl WebGL displacement stage bending the page gradient behind oversized display type, mounted inside <ShaderStage> with poster fallback. Pro-only (delivered via the Bearer-gated registry).
 Install (requires license): `shadcn add @orgami-pro/refraction-hero` with Authorization: Bearer <ORGAMI-…>
@@ -63,3 +115,14 @@ WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts w
 Install: `npx shadcn@latest add @orgami/shader-stage` (radix variant: `…/r/free/radix/shader-stage.json`)
 AI prompt: Use Orgami's <ShaderStage> around every live WebGL shader. Children receive ({ active }) — render the real shader when active, a static CSS poster otherwise. It pools contexts globally (≤6 desktop / 3 mobile), mounts only within 250px of the viewport, disposes on exit, queues fairly (FIFO), and swaps to a poster under prefers-reduced-motion.
 Docs: https://orgami.paragon.et/docs/shader-stage
+## Split Compare (free, class 1)
+Accessible before/after comparison frame: pointer-draggable divider AND a keyboard-operable role="slider" handle (Left/Right in 2% steps, Home/End, aria-valuenow/valuetext). Both panes are arbitrary React subtrees stacked full-bleed — shaders, UI states, dark/light themes.
+Install: `npx shadcn@latest add @orgami/split-compare` (radix variant: `…/r/free/radix/split-compare.json`)
+AI prompt: Render <SplitCompare before={a} after={b} /> for an accessible before/after frame. The divider is a role="slider" (aria-valuenow, arrow keys, Home/End) and also drags with the pointer via setPointerCapture; the after pane clips with clip-path inset.
+Docs: https://orgami.paragon.et/docs/split-compare
+## Spotlight Card (free, class 1)
+Cursor-tracking radial surface wash + 1px specular border card. Pointer position publishes as --mx/--my CSS variables, so the spotlight is re-themable from plain CSS. motion/react LazyMotion spring lift; reduced-motion keeps the spotlight, drops the lift. Token-clean in Paper Light and Obsidian Dark.
+Install: `npx shadcn@latest add @orgami/spotlight-card` (radix variant: `…/r/free/radix/spotlight-card.json`)
+Dependencies: motion@15.0.3
+AI prompt: Render <SpotlightCard intensity={0.22}>content</SpotlightCard> for a cursor-tracking spotlight card. It sets --mx/--my from pointer position, paints a radial accent wash plus a 1px specular gradient border, and lifts on a motion/react spring (disabled under reduced motion).
+Docs: https://orgami.paragon.et/docs/spotlight-card
