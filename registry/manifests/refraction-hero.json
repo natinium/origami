@@ -9,6 +9,13 @@
 	"category": "pro-shaders",
 	"dependencies": ["ogl@1.0.11"],
 	"registryDependencies": ["@orgami/shader-stage"],
-	"files": [{ "path": "registry/pro/refraction-hero.tsx", "type": "registry:block", "target": "" }],
-	"aiPrompt": "Render <RefractionHero eyebrow=\"Orgami Pro\" title=\"Bend light, not budgets\" /> for the optical refraction hero. WebGL (ogl) mounts only inside <ShaderStage>; a static poster renders off-view and under reduced-motion."
+	"files": [
+		{
+			"path": "registry/pro/refraction-hero.tsx",
+			"type": "registry:block",
+			"target": ""
+		}
+	],
+	"aiPrompt": "Render <RefractionHero eyebrow=\"Orgami Pro\" title=\"Bend light, not budgets\" /> for the optical refraction hero. WebGL (ogl) mounts only inside <ShaderStage>; a static poster renders off-view and under reduced-motion.",
+	"demoPath": "registry/pro/demos/refraction-hero.demo.tsx"
 }
