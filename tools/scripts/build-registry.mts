@@ -553,6 +553,11 @@ const PRO_SIGS = [
         "AtelierStudioPage",
         "MeridianFintechPage",
         "PulseLaunchPage",
+        "SableCommercePage",
+        "OrbitChangelogPage",
+        "VeritasTrustPage",
+        "TerraTopographyPage",
+        "FoundryCliPage",
         "refraction-hero.tsx",
         "kinetic-scroll-story.tsx",
         "kanso-dev.tsx",
@@ -560,6 +565,11 @@ const PRO_SIGS = [
         "atelier-studio.tsx",
         "meridian-fintech.tsx",
         "pulse-launch.tsx",
+        "sable-commerce.tsx",
+        "orbit-changelog.tsx",
+        "veritas-trust.tsx",
+        "terra-topography.tsx",
+        "foundry-cli.tsx",
 ]
 let leak = ""
 try {
