@@ -24,213 +24,215 @@ import { readConsumerSource } from "../registry-tools/src/consumer-source.ts"
 
 const ROOT = process.cwd()
 if (!existsSync(join(ROOT, "pnpm-workspace.yaml"))) {
-        console.error("package-templates.mts must run from the monorepo root")
-        process.exit(1)
+	console.error("package-templates.mts must run from the monorepo root")
+	process.exit(1)
 }
 
 /** canonical versions — single source with the monorepo apps/web deps */
 const VERSIONS = {
-        next: "16.5.3",
-        react: "19.3.1",
-        "react-dom": "19.3.1",
-        typescript: "5.9.3",
-        tailwindcss: "4.3.5",
-        "@tailwindcss/postcss": "4.3.5",
-        "@base-ui/react": "1.10.0",
-        "radix-ui": "1.10.1",
-        motion: "15.0.3",
-        gsap: "3.15.1",
-        "@gsap/react": "2.1.2",
-        lenis: "1.3.32",
-        "@paper-design/shaders-react": "0.0.84",
-        ogl: "1.0.11",
-        "lucide-react": "1.97.0",
-        "@types/react": "^19",
-        "@types/react-dom": "^19",
-        "@types/node": "^24",
+	next: "16.5.3",
+	react: "19.3.1",
+	"react-dom": "19.3.1",
+	typescript: "5.9.3",
+	tailwindcss: "4.3.5",
+	"@tailwindcss/postcss": "4.3.5",
+	"@base-ui/react": "1.10.0",
+	"radix-ui": "1.10.1",
+	motion: "15.0.3",
+	gsap: "3.15.1",
+	"@gsap/react": "2.1.2",
+	lenis: "1.3.32",
+	"@paper-design/shaders-react": "0.0.84",
+	ogl: "1.0.11",
+	"lucide-react": "1.97.0",
+	"@types/react": "^19",
+	"@types/react-dom": "^19",
+	"@types/node": "^24",
 }
 
 interface TemplateSpec {
-        slug: string
-        pageFile: string
-        demoFile: string
-        manifest: {
-                name: string
-                title: string
-                description: string
-                dependencies: string[]
-                registryDependencies?: string[]
-        }
-        siblings: string[] // free components copied alongside (relative ./imports)
+	slug: string
+	pageFile: string
+	demoFile: string
+	manifest: {
+		name: string
+		title: string
+		description: string
+		dependencies: string[]
+		registryDependencies?: string[]
+	}
+	siblings: string[] // free components copied alongside (relative ./imports)
 }
 
 function pascal(slug: string): string {
-        return slug
-                .split("-")
-                .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
-                .join("")
+	return slug
+		.split("-")
+		.map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+		.join("")
 }
 
 /** collect transitive free siblings: pro page relative imports → consumer-ready sources */
 function collectSiblings(
-        pageContent: string,
-        manifest: TemplateSpec["manifest"],
-        acc = new Set<string>(),
+	pageContent: string,
+	manifest: TemplateSpec["manifest"],
+	acc = new Set<string>(),
 ): Set<string> {
-        const imports = [...pageContent.matchAll(/from\s+["']\.\/([a-z0-9-]+)["']/g)].map((m) => m[1])
-        const declared = (manifest.registryDependencies ?? []).map((d) => d.split("/")[1] ?? d)
-        for (const name of new Set([...imports, ...declared])) {
-                if (acc.has(name)) continue
-                const src = readConsumerSource(ROOT, name)
-                if (!src) continue
-                acc.add(name)
-                collectSiblings(src, { ...manifest, registryDependencies: [] }, acc)
-        }
-        return acc
+	const imports = [...pageContent.matchAll(/from\s+["']\.\/([a-z0-9-]+)["']/g)].map((m) => m[1])
+	const declared = (manifest.registryDependencies ?? []).map((d) => d.split("/")[1] ?? d)
+	for (const name of new Set([...imports, ...declared])) {
+		if (acc.has(name)) continue
+		const src = readConsumerSource(ROOT, name)
+		if (!src) continue
+		acc.add(name)
+		collectSiblings(src, { ...manifest, registryDependencies: [] }, acc)
+	}
+	return acc
 }
 
 function buildSpec(manifestPath: string): TemplateSpec | null {
-        const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as TemplateSpec["manifest"]
-        const raw = JSON.parse(readFileSync(manifestPath, "utf8")) as {
-                class?: number
-                files: Array<{ path: string }>
-                demoPath?: string
-        }
-        if (raw.class !== 3) return null
-        const pageFile = raw.files[0].path
-        if (!existsSync(join(ROOT, pageFile))) return null // private sources absent
-        return {
-                slug: manifest.name,
-                pageFile,
-                demoFile: raw.demoPath ?? "",
-                manifest,
-                siblings: [],
-        }
+	const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as TemplateSpec["manifest"]
+	const raw = JSON.parse(readFileSync(manifestPath, "utf8")) as {
+		class?: number
+		files: Array<{ path: string }>
+		demoPath?: string
+	}
+	if (raw.class !== 3) return null
+	const pageFile = raw.files[0].path
+	if (!existsSync(join(ROOT, pageFile))) return null // private sources absent
+	return {
+		slug: manifest.name,
+		pageFile,
+		demoFile: raw.demoPath ?? "",
+		manifest,
+		siblings: [],
+	}
 }
 
 function npmImportsOf(sources: Array<{ path: string; content: string }>): Set<string> {
-        const pkgs = new Set<string>()
-        for (const s of sources) {
-                for (const m of s.content.matchAll(/from\s+["']([^"'.][^"']*)["']/g)) {
-                        const spec = m[1]
-                        const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
-                        if (VERSIONS[pkg]) pkgs.add(pkg)
-                }
-        }
-        return pkgs
+	const pkgs = new Set<string>()
+	for (const s of sources) {
+		// static imports: from "pkg" — and dynamic ones: await import("pkg")
+		// (the pro shaders lazy-load ogl on intersection, deps must still be declared)
+		for (const m of s.content.matchAll(/(?:from\s+|\bimport\s*\(\s*)["']([^"'.][^"']*)["']/g)) {
+			const spec = m[1]
+			const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
+			if (VERSIONS[pkg]) pkgs.add(pkg)
+		}
+	}
+	return pkgs
 }
 
 function writeTemplate(spec: TemplateSpec, outDir: string): Array<{ path: string; content: string }> {
-        const compName = `${pascal(spec.slug)}Page`
-        const pageContent = readFileSync(join(ROOT, spec.pageFile), "utf8")
-        const siblings = [...collectSiblings(pageContent, spec.manifest)]
-        const sources = [{ path: spec.pageFile, content: pageContent }]
-        for (const name of siblings) {
-                const src = readConsumerSource(ROOT, name)
-                if (src) sources.push({ path: `registry-shared/${name}.tsx`, content: src })
-        }
-        const deps = [...npmImportsOf(sources)].sort()
-        const gsapUsed = deps.includes("gsap")
+	const compName = `${pascal(spec.slug)}Page`
+	const pageContent = readFileSync(join(ROOT, spec.pageFile), "utf8")
+	const siblings = [...collectSiblings(pageContent, spec.manifest)]
+	const sources = [{ path: spec.pageFile, content: pageContent }]
+	for (const name of siblings) {
+		const src = readConsumerSource(ROOT, name)
+		if (src) sources.push({ path: `registry-shared/${name}.tsx`, content: src })
+	}
+	const deps = [...npmImportsOf(sources)].sort()
+	const gsapUsed = deps.includes("gsap")
 
-        // ---- project files ----
-        const rel = (p: string) => join(outDir, p)
+	// ---- project files ----
+	const rel = (p: string) => join(outDir, p)
 
-        writeFileSync(
-                rel("package.json"),
-                `${JSON.stringify(
-                        {
-                                name: `@orgami-pro/template-${spec.slug}`,
-                                private: true,
-                                version: "0.1.0",
-                                packageManager: "pnpm@12.31.0",
-                                engines: { node: ">=20" },
-                                scripts: {
-                                        dev: "next dev",
-                                        build: "next build",
-                                        start: "next start",
-                                        typecheck: "tsc --noEmit",
-                                },
-                                dependencies: Object.fromEntries([
-                                        ...deps.map((d) => [d, VERSIONS[d]]),
-                                        ["react", VERSIONS.react],
-                                        ["react-dom", VERSIONS["react-dom"]],
-                                ]),
-                                devDependencies: {
-                                        next: VERSIONS.next,
-                                        typescript: VERSIONS.typescript,
-                                        tailwindcss: VERSIONS.tailwindcss,
-                                        "@tailwindcss/postcss": VERSIONS["@tailwindcss/postcss"],
-                                        "@types/node": VERSIONS["@types/node"],
-                                        "@types/react": VERSIONS["@types/react"],
-                                        "@types/react-dom": VERSIONS["@types/react-dom"],
-                                },
-                        },
-                        null,
-                        2,
-                )}\n`,
-        )
+	writeFileSync(
+		rel("package.json"),
+		`${JSON.stringify(
+			{
+				name: `@orgami-pro/template-${spec.slug}`,
+				private: true,
+				version: "0.1.0",
+				packageManager: "pnpm@12.31.0",
+				engines: { node: ">=20" },
+				scripts: {
+					dev: "next dev",
+					build: "next build",
+					start: "next start",
+					typecheck: "tsc --noEmit",
+				},
+				dependencies: Object.fromEntries([
+					...deps.map((d) => [d, VERSIONS[d]]),
+					["react", VERSIONS.react],
+					["react-dom", VERSIONS["react-dom"]],
+				]),
+				devDependencies: {
+					next: VERSIONS.next,
+					typescript: VERSIONS.typescript,
+					tailwindcss: VERSIONS.tailwindcss,
+					"@tailwindcss/postcss": VERSIONS["@tailwindcss/postcss"],
+					"@types/node": VERSIONS["@types/node"],
+					"@types/react": VERSIONS["@types/react"],
+					"@types/react-dom": VERSIONS["@types/react-dom"],
+				},
+			},
+			null,
+			2,
+		)}\n`,
+	)
 
-        writeFileSync(
-                rel("tsconfig.json"),
-                `${JSON.stringify(
-                        {
-                                compilerOptions: {
-                                        target: "ES2022",
-                                        lib: ["dom", "dom.iterable", "esnext"],
-                                        allowJs: true,
-                                        skipLibCheck: true,
-                                        strict: true,
-                                        noEmit: true,
-                                        esModuleInterop: true,
-                                        module: "esnext",
-                                        moduleResolution: "bundler",
-                                        resolveJsonModule: true,
-                                        isolatedModules: true,
-                                        jsx: "preserve",
-                                        incremental: true,
-                                        plugins: [{ name: "next" }],
-                                        paths: { "@/*": ["./src/*"] },
-                                },
-                                include: ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-                                exclude: ["node_modules"],
-                        },
-                        null,
-                        2,
-                )}\n`,
-        )
+	writeFileSync(
+		rel("tsconfig.json"),
+		`${JSON.stringify(
+			{
+				compilerOptions: {
+					target: "ES2022",
+					lib: ["dom", "dom.iterable", "esnext"],
+					allowJs: true,
+					skipLibCheck: true,
+					strict: true,
+					noEmit: true,
+					esModuleInterop: true,
+					module: "esnext",
+					moduleResolution: "bundler",
+					resolveJsonModule: true,
+					isolatedModules: true,
+					jsx: "preserve",
+					incremental: true,
+					plugins: [{ name: "next" }],
+					paths: { "@/*": ["./src/*"] },
+				},
+				include: ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+				exclude: ["node_modules"],
+			},
+			null,
+			2,
+		)}\n`,
+	)
 
-        writeFileSync(
-                rel("postcss.config.mjs"),
-                'const config = { plugins: ["@tailwindcss/postcss"] };\nexport default config;\n',
-        )
+	writeFileSync(
+		rel("postcss.config.mjs"),
+		'const config = { plugins: ["@tailwindcss/postcss"] };\nexport default config;\n',
+	)
 
-        writeFileSync(
-                rel("next.config.ts"),
-                'import type { NextConfig } from "next"\n\nconst nextConfig: NextConfig = {}\n\nexport default nextConfig\n',
-        )
+	writeFileSync(
+		rel("next.config.ts"),
+		'import type { NextConfig } from "next"\n\nconst nextConfig: NextConfig = {}\n\nexport default nextConfig\n',
+	)
 
-        // layout — injects orgami.config knobs as CSS variables
-        mkdirSync(rel("src/app"), { recursive: true })
-        mkdirSync(rel("src/components"), { recursive: true })
-        writeTemplateLayout(outDir)
-        writeFileSync(
-                rel("src/app/page.tsx"),
-                `import ${compName} from "@/components/${spec.slug}"
+	// layout — injects orgami.config knobs as CSS variables
+	mkdirSync(rel("src/app"), { recursive: true })
+	mkdirSync(rel("src/components"), { recursive: true })
+	writeTemplateLayout(outDir)
+	writeFileSync(
+		rel("src/app/page.tsx"),
+		`import ${compName} from "@/components/${spec.slug}"
 
 export default function Home() {
         return <${compName} />
 }
 `,
-        )
+	)
 
-        // globals.css — Tweakcn-compatible OKLCH tokens, light + dark, obsidian default
-        writeFileSync(rel("src/app/globals.css"), TEMPLATE_GLOBALS_CSS)
+	// globals.css — Tweakcn-compatible OKLCH tokens, light + dark, obsidian default
+	writeFileSync(rel("src/app/globals.css"), TEMPLATE_GLOBALS_CSS)
 
-        // orgami.config.ts — central knobs
-        const accent = "#818CF8"
-        writeFileSync(
-                rel("src/orgami.config.ts"),
-                `/**
+	// orgami.config.ts — central knobs
+	const accent = "#818CF8"
+	writeFileSync(
+		rel("src/orgami.config.ts"),
+		`/**
  * Orgami template config — the single place to retune the theme.
  *
  * These values feed the CSS variables injected in src/app/layout.tsx.
@@ -258,51 +260,51 @@ export const orgamiConfig = {
 
 export type OrgamiConfig = typeof orgamiConfig
 `,
-        )
+	)
 
-        // components — page + free siblings (consumer-ready: class 2 contracts inlined)
-        writeFileSync(rel(`src/components/${spec.slug}.tsx`), pageContent)
-        for (const name of siblings) {
-                const src = readConsumerSource(ROOT, name)
-                if (src) writeFileSync(rel(`src/components/${name}.tsx`), src)
-        }
+	// components — page + free siblings (consumer-ready: class 2 contracts inlined)
+	writeFileSync(rel(`src/components/${spec.slug}.tsx`), pageContent)
+	for (const name of siblings) {
+		const src = readConsumerSource(ROOT, name)
+		if (src) writeFileSync(rel(`src/components/${name}.tsx`), src)
+	}
 
-        // README
-        writeFileSync(rel("README.md"), TEMPLATE_README(spec, deps, gsapUsed))
+	// README
+	writeFileSync(rel("README.md"), TEMPLATE_README(spec, deps, gsapUsed))
 
-        return sources
+	return sources
 }
 
 function writeTemplateLayout(outDir: string) {
-        const p = join(outDir, "src/app/layout.tsx")
-        // assembled from plain string lines — no nested template literals, so no
-        // interpolation ever happens while generating
-        const L = (line: string) => line
-        const layout = [
-                L('import type { Metadata } from "next"'),
-                L('import { orgamiConfig } from "@/orgami.config"'),
-                L('import "./globals.css"'),
-                L(""),
-                L("export const metadata: Metadata = {"),
-                L('\ttitle: "Orgami Pro Template",'),
-                L('\tdescription: "Standalone Orgami Pro landing page template.",'),
-                L("}"),
-                L(""),
-                L("/** orgami knobs injected as CSS variables before any component renders */"),
-                L("const orgamiVars = {"),
-                L('\t"--orgami-accent": orgamiConfig.accent.value,'),
-                L('\t"--orgami-radius": orgamiConfig.radius + "rem",'),
-                L("} as React.CSSProperties"),
-                L(""),
-                L("export default function RootLayout({ children }: { children: React.ReactNode }) {"),
-                L("\treturn ("),
-                L('\t\t<html lang="en" className="dark">'),
-                L("\t\t\t<body style={orgamiVars}>{children}</body>"),
-                L("\t\t</html>"),
-                L("\t)"),
-                L("}"),
-        ].join("\n")
-        writeFileSync(p, `${layout}\n`)
+	const p = join(outDir, "src/app/layout.tsx")
+	// assembled from plain string lines — no nested template literals, so no
+	// interpolation ever happens while generating
+	const L = (line: string) => line
+	const layout = [
+		L('import type { Metadata } from "next"'),
+		L('import { orgamiConfig } from "@/orgami.config"'),
+		L('import "./globals.css"'),
+		L(""),
+		L("export const metadata: Metadata = {"),
+		L('\ttitle: "Orgami Pro Template",'),
+		L('\tdescription: "Standalone Orgami Pro landing page template.",'),
+		L("}"),
+		L(""),
+		L("/** orgami knobs injected as CSS variables before any component renders */"),
+		L("const orgamiVars = {"),
+		L('\t"--orgami-accent": orgamiConfig.accent.value,'),
+		L('\t"--orgami-radius": orgamiConfig.radius + "rem",'),
+		L("} as React.CSSProperties"),
+		L(""),
+		L("export default function RootLayout({ children }: { children: React.ReactNode }) {"),
+		L("\treturn ("),
+		L('\t\t<html lang="en" className="dark">'),
+		L("\t\t\t<body style={orgamiVars}>{children}</body>"),
+		L("\t\t</html>"),
+		L("\t)"),
+		L("}"),
+	].join("\n")
+	writeFileSync(p, `${layout}\n`)
 }
 
 const TEMPLATE_GLOBALS_CSS = `/* Orgami Pro template — Tweakcn-compatible OKLCH tokens (light + dark). */
@@ -394,8 +396,8 @@ body {
 `
 
 function TEMPLATE_README(spec: TemplateSpec, deps: string[], gsapUsed: boolean): string {
-        const depLines = deps.map((d) => `- \`${d}@${VERSIONS[d]}\``).join("\n")
-        return `# ${spec.manifest.title} — Orgami Pro standalone template
+	const depLines = deps.map((d) => `- \`${d}@${VERSIONS[d]}\``).join("\n")
+	return `# ${spec.manifest.title} — Orgami Pro standalone template
 
 ${spec.manifest.description}
 
@@ -459,46 +461,46 @@ mkdirSync(outRoot, { recursive: true })
 
 const manifestsDir = join(ROOT, "registry/manifests")
 const specs = readdirSync(manifestsDir)
-        .map((f) => join(manifestsDir, f))
-        .map(buildSpec)
-        .filter((s): s is TemplateSpec => s !== null)
+	.map((f) => join(manifestsDir, f))
+	.map(buildSpec)
+	.filter((s): s is TemplateSpec => s !== null)
 
 if (specs.length === 0) {
-        console.error("package-templates: no Class 3 pro page sources present in this checkout")
-        process.exit(1)
+	console.error("package-templates: no Class 3 pro page sources present in this checkout")
+	process.exit(1)
 }
 
 const built: string[] = []
 for (const spec of specs) {
-        const outDir = join(outRoot, spec.slug)
-        mkdirSync(outDir, { recursive: true })
-        const sources = writeTemplate(spec, outDir)
-        writeFileSync(join(outDir, "src/components/.orgami-sources.txt"), sources.map((s) => s.path).join("\n"))
-        console.log(
-                `template built: dist/templates/${spec.slug} (${sources.length} orgami sources, page ${basename(spec.pageFile)})`,
-        )
-        built.push(spec.slug)
+	const outDir = join(outRoot, spec.slug)
+	mkdirSync(outDir, { recursive: true })
+	const sources = writeTemplate(spec, outDir)
+	writeFileSync(join(outDir, "src/components/.orgami-sources.txt"), sources.map((s) => s.path).join("\n"))
+	console.log(
+		`template built: dist/templates/${spec.slug} (${sources.length} orgami sources, page ${basename(spec.pageFile)})`,
+	)
+	built.push(spec.slug)
 }
 
 // zip artifacts
 for (const slug of built) {
-        execFileSync("zip", ["-qr", join(outRoot, `${slug}.zip`), "."], { cwd: join(outRoot, slug) })
-        console.log(`zip: dist/templates/${slug}.zip`)
+	execFileSync("zip", ["-qr", join(outRoot, `${slug}.zip`), "."], { cwd: join(outRoot, slug) })
+	console.log(`zip: dist/templates/${slug}.zip`)
 }
 
 // ------------------- mandatory standalone smoke gate -------------------
 // kanso-dev (flagship) must install + typecheck + build completely alone.
 if (process.argv.includes("--smoke")) {
-        const slug = "kanso-dev"
-        const dir = join(outRoot, slug)
-        if (!existsSync(dir)) {
-                console.error(`smoke gate: dist/templates/${slug} missing`)
-                process.exit(1)
-        }
-        console.log(`smoke gate: installing ${slug} standalone…`)
-        const t0 = Date.now()
-        execFileSync("pnpm", ["install", "--silent"], { cwd: dir, stdio: "inherit" })
-        execFileSync("pnpm", ["exec", "tsc", "--noEmit"], { cwd: dir, stdio: "inherit" })
-        execFileSync("pnpm", ["build"], { cwd: dir, stdio: "inherit" })
-        console.log(`smoke gate: ${slug} PASSED standalone install+tsc+build in ${Math.round((Date.now() - t0) / 1000)}s`)
+	const slug = "kanso-dev"
+	const dir = join(outRoot, slug)
+	if (!existsSync(dir)) {
+		console.error(`smoke gate: dist/templates/${slug} missing`)
+		process.exit(1)
+	}
+	console.log(`smoke gate: installing ${slug} standalone…`)
+	const t0 = Date.now()
+	execFileSync("pnpm", ["install", "--silent"], { cwd: dir, stdio: "inherit" })
+	execFileSync("pnpm", ["exec", "tsc", "--noEmit"], { cwd: dir, stdio: "inherit" })
+	execFileSync("pnpm", ["build"], { cwd: dir, stdio: "inherit" })
+	console.log(`smoke gate: ${slug} PASSED standalone install+tsc+build in ${Math.round((Date.now() - t0) / 1000)}s`)
 }
