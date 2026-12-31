@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { PRESET_META, type PresetId, presetPreviewVars } from "../../lib/theme-presets"
 
 const SITE = "https://orgami.paragon.et"
@@ -9,12 +9,25 @@ const SITE = "https://orgami.paragon.et"
  * Tweakcn-style Theme & Shader Customizer bar — drives live preview CSS vars
  * and emits a real `shadcn add` command against the Worker's dynamic
  * registry:theme route.
+ *
+ * Phase 3A wiring: the embedded /preview iframe (fold-starter playground AND
+ * compiled Pro landing pages) receives every change via postMessage({type:
+ * "orgami-theme"}) and re-tokens instantly; the standalone link carries the
+ * same theme as query params for /preview/<any-slug>.
  */
 export function CustomizerBar() {
 	const [preset, setPreset] = useState<PresetId>("obsidian")
 	const [accent, setAccent] = useState<"sapphire" | "vermilion" | "platinum">("sapphire")
 	const [radius, setRadius] = useState(0.75)
 	const [copied, setCopied] = useState(false)
+	const iframeRef = useRef<HTMLIFrameElement>(null)
+
+	const pushTheme = () => {
+		iframeRef.current?.contentWindow?.postMessage({ type: "orgami-theme", preset, accent, radius }, "*")
+	}
+	useEffect(() => {
+		pushTheme()
+	}, [preset, accent, radius])
 
 	const accents: Record<string, string> = {
 		sapphire: "#818CF8",
@@ -132,6 +145,28 @@ export function CustomizerBar() {
 						>
 							Copy
 						</button>
+					</div>
+
+					{/* live preview iframe — retokens via postMessage (see preview-client.tsx) */}
+					<div className="grid gap-2" data-testid="customizer-live-preview">
+						<iframe
+							ref={iframeRef}
+							src="/preview/fold-starter"
+							title="Live component preview"
+							onLoad={pushTheme}
+							className="h-64 w-full rounded-xl border"
+							style={{ borderColor: "var(--border)", background: "var(--background)" }}
+							data-testid="customizer-iframe"
+						/>
+						<a
+							className="justify-self-start text-xs underline decoration-dotted"
+							href={`/preview/fold-starter?preset=${preset}&accent=${accent}&radius=${radius}`}
+							target="_blank"
+							rel="noreferrer"
+							data-testid="customizer-open-standalone"
+						>
+							Open standalone preview with this theme
+						</a>
 					</div>
 				</div>
 			</div>
