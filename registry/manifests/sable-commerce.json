@@ -1,0 +1,20 @@
+{
+	"name": "sable-commerce",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Sable Commerce — Landing Page",
+	"description": "Luxury D2C & headless product flagship: warm editorial bone/paper light polarity, matte obsidian dark, paper-grain texture, bronze accent, serif display type. Lookbook hero with variant/finish swatch selector (layoutId ring), material split-compare zoom, spotlight collection cards, masked-reveal atelier story on grain, guarantee slab, and a slide-out shopping bag drawer with real quantity/subtotal math (AnimatePresence + layoutId). Motion via motion/react LazyMotion domMax — no GSAP. Token-aware light/dark; prefers-reduced-motion static. Installable as @orgami-pro/sable-commerce and as a standalone Next.js template.",
+	"category": "pro-landing",
+	"dependencies": ["motion@15.0.3"],
+	"registryDependencies": [
+		"@orgami/paper-grain",
+		"@orgami/split-compare",
+		"@orgami/spotlight-card",
+		"@orgami/masked-reveal"
+	],
+	"files": [{ "path": "registry/pro/pages/sable-commerce.tsx", "type": "registry:block", "target": "" }],
+	"demoPath": "registry/pro/demos/sable-commerce.demo.tsx",
+	"aiPrompt": "Render <SableCommercePage /> for a luxury D2C product flagship: bone/paper + obsidian polarity with paper-grain, finish swatch selector that retunes the hero render, split-compare material zoom, spotlight collection cards with add-to-bag, atelier masked-reveal story, and a slide-out bag drawer with quantity steppers and a live subtotal. Token-aware light/dark; prefers-reduced-motion renders static."
+}
