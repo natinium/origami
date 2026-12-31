@@ -158,6 +158,7 @@ test("pro preview pages expose their section testids", async ({ page }) => {
 })
 
 test("customizer iframe live-retokens the preview via postMessage", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — placeholder previews have no preview surface")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/kanso-dev")
 	await page.evaluate(() => {

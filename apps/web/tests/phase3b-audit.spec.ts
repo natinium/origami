@@ -224,6 +224,7 @@ test("every pro page nav has a working accessible mobile drawer (Escape closes)"
 })
 
 test("customizer postMessage retokens a phase 3B page too", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — placeholder previews have no preview surface")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/sable-commerce", { waitUntil: "networkidle" })
 	// the message can land before the preview's listener hydrates — retry until
