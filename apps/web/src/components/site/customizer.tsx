@@ -62,7 +62,7 @@ export function CustomizerBar() {
 
 				<div
 					className="border-specular grid gap-5 rounded-2xl bg-card p-5"
-					style={presetPreviewVars(preset) as React.CSSProperties}
+					style={{ ...(presetPreviewVars(preset) as React.CSSProperties), color: "var(--foreground)" }}
 				>
 					<div className="flex flex-wrap items-center gap-4">
 						<div className="flex flex-wrap gap-1.5">

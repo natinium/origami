@@ -41,7 +41,7 @@ function MetricsStrip() {
 			<div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-px overflow-hidden px-5 py-14 md:grid-cols-4">
 				{metrics.map(([big, label, sub]) => (
 					<div key={label} className="grid gap-1 px-4 py-2">
-						<span className="tabular text-4xl font-bold tracking-tighter" style={{ color: "var(--orgami-accent)" }}>
+						<span className="tabular text-4xl font-bold tracking-tighter" style={{ color: "var(--orgami-accent-ink)" }}>
 							{big}
 						</span>
 						<span className="font-mono text-xs tracking-[0.14em] uppercase">{label}</span>
@@ -65,14 +65,17 @@ function GalleryStrip() {
 			<div className="mx-auto grid w-full max-w-6xl gap-6 px-5 py-20">
 				<h2 className="text-3xl font-bold tracking-tight">
 					Built for{" "}
-					<span className="font-display" style={{ color: "var(--orgami-accent)" }}>
+					<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
 						every layer
 					</span>
 				</h2>
 				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					{categories.map(([name, body]) => (
 						<div key={name} className="border-specular grid gap-2 rounded-xl bg-card p-5">
-							<span className="font-mono text-xs tracking-[0.16em] uppercase" style={{ color: "var(--orgami-accent)" }}>
+							<span
+								className="font-mono text-xs tracking-[0.16em] uppercase"
+								style={{ color: "var(--orgami-accent-ink)" }}
+							>
 								{name}
 							</span>
 							<p className="text-sm leading-relaxed text-muted-foreground">{body}</p>

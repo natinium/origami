@@ -8,7 +8,7 @@ export default function NotFound() {
 				<FoldMark size={44} />
 				<h1 className="text-6xl font-bold tracking-tighter">
 					4
-					<span className="font-display" style={{ color: "var(--orgami-accent)" }}>
+					<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
 						0
 					</span>
 					4

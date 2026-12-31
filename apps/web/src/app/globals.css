@@ -64,7 +64,7 @@
 	--secondary: oklch(0.94 0.008 95);
 	--secondary-foreground: oklch(0.235 0.005 80);
 	--muted: oklch(0.94 0.008 95);
-	--muted-foreground: oklch(0.52 0.01 80);
+	--muted-foreground: oklch(0.46 0.012 80);
 	--accent: oklch(0.94 0.008 95);
 	--accent-foreground: oklch(0.235 0.005 80);
 	--destructive: oklch(0.577 0.245 27.325);
@@ -73,6 +73,8 @@
 	--ring: oklch(0.62 0.16 280);
 	--orgami-accent: #818cf8;
 	--orgami-accent-ring: #38bdf8;
+	/* darker accent for accent-colored TEXT on paper — keeps ~5:1 contrast */
+	--orgami-accent-ink: oklch(0.42 0.17 268);
 	--radius: 0.625rem;
 	--sidebar: oklch(0.952 0.008 95);
 	--sidebar-foreground: oklch(0.235 0.005 80);
@@ -110,6 +112,7 @@
 	--ring: #818cf8;
 	--orgami-accent: #818cf8;
 	--orgami-accent-ring: #38bdf8;
+	--orgami-accent-ink: #818cf8;
 	--sidebar: #0b0d13;
 	--sidebar-foreground: #fafafa;
 	--sidebar-primary: #fafafa;
@@ -186,7 +189,12 @@
 		white-space: nowrap;
 	}
 	.ghost-pill {
-		@apply rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[active=true]:bg-accent data-[active=true]:text-foreground;
+		@apply rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground;
+	}
+	/* active pill: inverted (fg bg + bg text) — token-consistent inside themed
+	   panels (customizer presets) and on both light/dark page polarity */
+	.ghost-pill[data-active="true"] {
+		@apply bg-foreground text-background;
 	}
 }
 

@@ -104,7 +104,7 @@ export function CatalogClient() {
 							{item.title}
 							<span
 								className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase"
-								style={{ color: item.tier === "pro" ? "var(--orgami-accent)" : "var(--muted-foreground)" }}
+								style={{ color: item.tier === "pro" ? "var(--orgami-accent-ink)" : "var(--muted-foreground)" }}
 							>
 								{item.tier}
 							</span>

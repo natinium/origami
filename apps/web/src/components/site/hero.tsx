@@ -48,7 +48,7 @@ export function Hero() {
 						<span className="text-masked-fold">Fold interfaces</span>
 						<br />
 						<span className="text-masked-fold">like </span>
-						<span className="font-display" style={{ color: "var(--orgami-accent)" }}>
+						<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
 							paper.
 						</span>
 					</h1>
@@ -70,7 +70,7 @@ export function Hero() {
 							className="group border-specular tabular inline-flex items-center gap-2 rounded-full bg-card px-4 py-2.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
 							data-testid="hero-cli"
 						>
-							<span className="select-none" style={{ color: "var(--orgami-accent)" }}>
+							<span className="select-none" style={{ color: "var(--orgami-accent-ink)" }}>
 								$
 							</span>
 							{CLI}

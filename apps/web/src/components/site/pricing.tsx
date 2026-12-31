@@ -77,7 +77,7 @@ function Feat({ children }: { children: React.ReactNode }) {
 				fill="none"
 				aria-hidden="true"
 				className="mt-0.5 shrink-0"
-				style={{ color: "var(--orgami-accent)" }}
+				style={{ color: "var(--orgami-accent-ink)" }}
 			>
 				<path
 					d="M5 12.5l4.5 4.5L19 7.5"
