@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -15,7 +15,7 @@
  *  - IntersectionObserver per instance; the shared rAF runs only while at
  *    least one instance is on screen
  *  - prefers-reduced-motion → single static frame, no loop
- *  - tokens: --card / --background / --foreground / --orgami-accent
+ *  - tokens: --card / --background / --foreground / --origami-accent
  */
 import { useEffect, useRef } from "react"
 
@@ -44,7 +44,7 @@ const FRAME_MS = 1000 / 30
 
 function ensureLoop() {
 	if (raf || typeof window === "undefined") return
-	if (!window.__orgamiPointerBound) {
+	if (!window.__origamiPointerBound) {
 		window.addEventListener(
 			"pointermove",
 			(e) => {
@@ -53,7 +53,7 @@ function ensureLoop() {
 			},
 			{ passive: true },
 		)
-		window.__orgamiPointerBound = true
+		window.__origamiPointerBound = true
 	}
 	const tick = (t: number) => {
 		raf = 0
@@ -76,7 +76,7 @@ function ensureLoop() {
 
 declare global {
 	interface Window {
-		__orgamiPointerBound?: boolean
+		__origamiPointerBound?: boolean
 	}
 }
 
@@ -97,7 +97,7 @@ function draw(entry: RegisteredCanvas, t: number) {
 	const styles = getComputedStyle(canvas)
 	const card = styles.getPropertyValue("--card").trim() || "#0B0D13"
 	const fg = styles.getPropertyValue("--foreground").trim() || "#FAFAFA"
-	const accent = styles.getPropertyValue("--orgami-accent").trim() || "#818CF8"
+	const accent = styles.getPropertyValue("--origami-accent").trim() || "#818CF8"
 
 	// shared vertical gradient base (recomputed per frame — cheap)
 	const grad = ctx.createLinearGradient(0, 0, w, h)

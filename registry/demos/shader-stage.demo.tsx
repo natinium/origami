@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -31,7 +31,7 @@ export default function ShaderStageDemo() {
 							fontSize: 13,
 							color: "var(--muted-foreground, #8E95A5)",
 							background: active
-								? "color-mix(in oklab, var(--orgami-accent, #818CF8) 16%, var(--card, #0B0D13))"
+								? "color-mix(in oklab, var(--origami-accent, #818CF8) 16%, var(--card, #0B0D13))"
 								: "var(--card, #0B0D13)",
 						}}
 					>

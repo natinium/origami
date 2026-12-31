@@ -1,7 +1,7 @@
 /**
  * Registry manifest model + validation.
  *
- * Authoring metadata for every Orgami registry item lives in
+ * Authoring metadata for every Origami registry item lives in
  * `registry/manifests/<name>.json`. The builder (tools/scripts/build-registry.mts)
  * composes shadcn registry inputs from these, and validates the invariants that
  * Spikes 1 & 5 proved necessary:
@@ -102,7 +102,7 @@ export function validateManifest(m: Manifest): string[] {
 	for (const dep of m.registryDependencies ?? []) {
 		if (!NAMESPACED.test(dep)) {
 			fail(
-				`registryDependency "${dep}" must be namespaced (@orgami/…) or a URL (spike 5: bare names resolve to ui.shadcn.com)`,
+				`registryDependency "${dep}" must be namespaced (@origami/…) or a URL (spike 5: bare names resolve to ui.shadcn.com)`,
 			)
 		}
 	}

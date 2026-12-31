@@ -1,10 +1,10 @@
 /// <reference types="@cloudflare/workers-types" />
 
 /**
- * Orgami Worker — production registry gate (Spike 3 + Spike 4 contracts).
+ * Origami Worker — production registry gate (Spike 3 + Spike 4 contracts).
  *
  * Routing (run_worker_first: /api/*, /r/pro/*, /r/theme.json):
- *   - static assets NEVER invoke the worker (proven by x-orgami-worker absence)
+ *   - static assets NEVER invoke the worker (proven by x-origami-worker absence)
  *   - /r/pro/* is 100% worker-owned: strict JSON 401/404, ZERO redirects,
  *     never falls through to ASSETS (shadcn #11071 header-loss + redirect traps)
  *   - license validation: Polar customer-portal validate (no auth endpoint,
@@ -29,10 +29,10 @@ export interface Env {
 	POLAR_ORG_ID?: string
 	/** Webhook signing secret (whsec_…) — set via .dev.vars / wrangler secret */
 	POLAR_WEBHOOK_SECRET?: string
-	ORGAMI_FREE_BASE_URL?: string
+	ORIGAMI_FREE_BASE_URL?: string
 }
 
-const WORKER_HEADER = "x-orgami-worker"
+const WORKER_HEADER = "x-origami-worker"
 const LICENSE_TTL_SECONDS = 600
 
 let workerHits = 0
@@ -154,7 +154,7 @@ export default {
 			return json(
 				{
 					ok: true,
-					service: "orgami",
+					service: "origami",
 					version: 1,
 					storage: env.REGISTRY_KV ? "kv" : "bundle",
 					polar: env.POLAR_ORG_ID ? "configured" : "awaiting-founder-keys",

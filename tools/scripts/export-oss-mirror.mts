@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Orgami OSS mirror exporter (Phase 3B).
+ * Origami OSS mirror exporter (Phase 3B).
  *
  * Builds `dist/oss-mirror/` — the exact tree that will become the future
- * public `paragon/orgami-ui` repository. ONLY free-tier content is copied:
+ * public `paragon/origami-ui` repository. ONLY free-tier content is copied:
  *
  *   dist/oss-mirror/registry/shared/*.tsx        MIT component sources
  *   dist/oss-mirror/registry/pages/*.tsx         fold-starter (free class 3)
@@ -12,7 +12,7 @@
  *   dist/oss-mirror/registry/contracts/*.ts      class 2 contracts
  *   dist/oss-mirror/registry/manifests/*.json    FREE manifests only
  *   dist/oss-mirror/public/r/free/**             built registry JSON (public)
- *   dist/oss-mirror/skills/orgami/SKILL.md       agent skill file
+ *   dist/oss-mirror/skills/origami/SKILL.md       agent skill file
  *   dist/oss-mirror/LICENSE                      MIT
  *
  * Then the mirror is scanned with the SAME gates used on the private repo:
@@ -60,22 +60,22 @@ for (const f of readdirSync(manifestDir).filter((x) => x.endsWith(".json"))) {
 
 // ---- public registry artifacts (free only) ----
 copyTree("apps/web/public/r/free", "public/r/free")
-copyTree("skills/orgami", "skills/orgami")
+copyTree("skills/origami", "skills/origami")
 
 // ---- license ----
 const licenseSrc = join(ROOT, "LICENSE")
 if (existsSync(licenseSrc)) cpSync(licenseSrc, join(OUT, "LICENSE"))
-else writeFileSync(join(OUT, "LICENSE"), "MIT License — see orgami.paragon.et\n")
+else writeFileSync(join(OUT, "LICENSE"), "MIT License — see origami.paragon.et\n")
 
 // README pointing at the real registry
 writeFileSync(
 	join(OUT, "README.md"),
-	`# orgami-ui (OSS mirror)\n\nFree tier of Orgami — ${freeManifests} MIT registry items: motion components, WebGL shader wrappers and Base UI/Radix dual-variant primitives, native to shadcn/ui.\n\n\`\`\`bash\nnpx shadcn@latest add @orgami/ribbed-glass\n\`\`\`\n\nPro tier ($149 lifetime) lives in the gated registry — not part of this mirror.\n`,
+	`# origami-ui (OSS mirror)\n\nFree tier of Origami — ${freeManifests} MIT registry items: motion components, WebGL shader wrappers and Base UI/Radix dual-variant primitives, native to shadcn/ui.\n\n\`\`\`bash\nnpx shadcn@latest add @origami/ribbed-glass\n\`\`\`\n\nPro tier ($149 lifetime) lives in the gated registry — not part of this mirror.\n`,
 )
 
 // ---- gate 1: zero Pro signatures inside the mirror ----
 const PRO_SIGNATURES = [
-	"Orgami Pro — Commercial License",
+	"Origami Pro — Commercial License",
 	"RefractionHero",
 	"KineticScrollStory",
 	"KansoDevPage",

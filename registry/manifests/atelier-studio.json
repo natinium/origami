@@ -8,7 +8,7 @@
 	"description": "Design engineering agency portfolio: Archival Paper Daylight default (#F7F5F0) with Instrument Serif editorial voice, paper-grain texture and a vermilion accent — dark-mode proof via tokens. Editorial split hero (MaskedReveal baseline lines + draggable SplitCompare case frame), pinned manifesto with Lenis+GSAP single loop, project reel, capabilities accordion, booking slab. Reduced-motion: static page, no lenis.",
 	"category": "pro-landing",
 	"dependencies": ["gsap@3.15.1", "@gsap/react@2.1.2", "lenis@1.3.32", "motion@15.0.3"],
-	"registryDependencies": ["@orgami/paper-grain", "@orgami/split-compare", "@orgami/masked-reveal"],
+	"registryDependencies": ["@origami/paper-grain", "@origami/split-compare", "@origami/masked-reveal"],
 	"files": [{ "path": "registry/pro/pages/atelier-studio.tsx", "type": "registry:block", "target": "" }],
 	"demoPath": "registry/pro/demos/atelier-studio.demo.tsx",
 	"aiPrompt": "Render <AtelierStudioPage /> for an editorial studio site: paper daylight tokens, Instrument Serif headlines revealed line-by-line, draggable before/after case frame, pinned manifesto with lenis+gsap, project reel cards, capabilities accordion, inquiry form slab."

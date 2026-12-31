@@ -23,7 +23,7 @@ pnpm license:check
 pnpm leak:check
 
 echo "== 2/4 static export =="
-pnpm --filter @orgami/web build
+pnpm --filter @origami/web build
 test -f apps/web/out/404.html
 test -f apps/web/out/r/free/ribbed-glass.json
 
@@ -32,13 +32,13 @@ if [ -n "${CF_KV_NAMESPACE_ID:-}" ]; then
   echo "KV mode: uploading pro items to REGISTRY_KV ($CF_KV_NAMESPACE_ID)"
   bash tools/scripts/kv-push-pro.sh --remote
 fi
-pnpm --filter @orgami/worker exec wrangler deploy
+pnpm --filter @origami/worker exec wrangler deploy
 
 echo "== 4/4 live smoke =="
-URL="${ORGAMI_LIVE_URL:-}"
+URL="${ORIGAMI_LIVE_URL:-}"
 if [ -z "$URL" ]; then
-  SUB="$(pnpm --filter @orgami/worker exec wrangler whoami 2>/dev/null | grep -oE '[a-z0-9-]+\.workers\.dev' | head -1 || true)"
-  URL="https://orgami.${SUB:-<workers-dev-subdomain>}"
+  SUB="$(pnpm --filter @origami/worker exec wrangler whoami 2>/dev/null | grep -oE '[a-z0-9-]+\.workers\.dev' | head -1 || true)"
+  URL="https://origami.${SUB:-<workers-dev-subdomain>}"
 fi
 echo "target: $URL"
 for path in / /docs/ribbed-glass /r/free/ribbed-glass.json "/r/theme.json?preset=obsidian" /api/health /nonexistent-404 /r/pro/base/refraction-hero.json; do

@@ -60,7 +60,7 @@ describe("manifest validation", () => {
 	it("requires namespaced registryDependencies (spike 5 KEY FINDING)", () => {
 		const bad = { ...base, registryDependencies: ["fold-card"] }
 		expect(validateManifest(bad).join()).toMatch(/namespaced/)
-		const ok = { ...base, registryDependencies: ["@orgami/shader-stage", "https://example.com/x.json"] }
+		const ok = { ...base, registryDependencies: ["@origami/shader-stage", "https://example.com/x.json"] }
 		expect(validateManifest(ok)).toEqual([])
 	})
 

@@ -69,10 +69,10 @@ push_wrangler() {
 	for f in "$dir"/*.json; do
 		name="$(basename "$f")"
 		echo "kv put ${prefix}/${name}"
-		pnpm --filter @orgami/worker exec wrangler kv key put "${prefix}/${name}" --path "$f" $flag --namespace-id "$NS_ID"
+		pnpm --filter @origami/worker exec wrangler kv key put "${prefix}/${name}" --path "$f" $flag --namespace-id "$NS_ID"
 		# flat alias only for base (default style served at /r/pro/{name}.json)
 		if [ "$prefix" = "base" ]; then
-			pnpm --filter @orgami/worker exec wrangler kv key put "${name}" --path "$f" $flag --namespace-id "$NS_ID"
+			pnpm --filter @origami/worker exec wrangler kv key put "${name}" --path "$f" $flag --namespace-id "$NS_ID"
 		fi
 	done
 }

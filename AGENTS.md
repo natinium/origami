@@ -1,10 +1,10 @@
-# AGENTS.md — binding rules for AI agents and humans working on Orgami
+# AGENTS.md — binding rules for AI agents and humans working on Origami
 
 Scope: every path in this repository. These rules are enforced by CI, not by goodwill.
 
 ## 0. Identity
 
-- Product: **Orgami** (`orgami.paragon.et`, Paragon Ethiopia). Namespaces `@orgami` (free) / `@orgami-pro` (paid).
+- Product: **Origami** (`origami.paragon.et`, Paragon Ethiopia). Namespaces `@origami` (free) / `@origami-pro` (paid).
 - Stack is **locked** (see README table). Do not introduce new runtime deps without an evidence note in the PR body.
 
 ## 1. Tooling
@@ -30,14 +30,14 @@ Scope: every path in this repository. These rules are enforced by CI, not by goo
   **Never** nest `@theme` inside `css` (shadcn@4.24.1 crashes — magicui#959).
 - Guarantee a reference to every keyframe name (utility class or `animation:` shorthand) or Tailwind drops it.
 - `files[].target` must be explicit (`""` for default components/<name>.tsx placement).
-- `registryDependencies` are always **namespaced** (`@orgami/…`, `@orgami-pro/…`) — bare names silently resolve to ui.shadcn.com.
+- `registryDependencies` are always **namespaced** (`@origami/…`, `@origami-pro/…`) — bare names silently resolve to ui.shadcn.com.
 - Cross-item imports use final install paths (`@/components/<item>`); the repo tsconfig excludes `registry/pages` (they only typecheck in consumers).
 
 ## 5. License & leak gates (CI-enforced)
 
 - Free items: MIT only. **Zero GSAP imports, zero Commons-Clause-derived code** (`React Bits`, `Animate UI`, `Aceternity`) anywhere in `registry/free/`.
 - Pro sources live in `registry/pro/` — **gitignored**. If a Pro name appears under `apps/web/public/` or `out/`, CI fails (`pnpm leak:check`).
-- Every registry source file starts with the license header (`Orgami Free — MIT` / `Orgami Pro — Commercial`).
+- Every registry source file starts with the license header (`Origami Free — MIT` / `Origami Pro — Commercial`).
 
 ## 6. WebGL discipline (Spike 2, production pattern)
 

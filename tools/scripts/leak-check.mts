@@ -14,7 +14,7 @@ const ROOT = process.cwd()
 // Pro item NAMES are public marketing metadata. What must never leak is Pro
 // SOURCE: its license header text and exported symbols.
 const PRO_SIGNATURES = [
-	"Orgami Pro — Commercial License",
+	"Origami Pro — Commercial License",
 	"RefractionHero",
 	"KineticScrollStory",
 	"RefractionCanvas",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { PRESET_META, type PresetId, presetPreviewVars } from "../../lib/theme-presets"
 
-const SITE = "https://orgami.paragon.et"
+const SITE = "https://origami.paragon.et"
 
 /**
  * Tweakcn-style Theme & Shader Customizer bar — drives live preview CSS vars
@@ -12,7 +12,7 @@ const SITE = "https://orgami.paragon.et"
  *
  * Phase 3A wiring: the embedded /preview iframe (fold-starter playground AND
  * compiled Pro landing pages) receives every change via postMessage({type:
- * "orgami-theme"}) and re-tokens instantly; the standalone link carries the
+ * "origami-theme"}) and re-tokens instantly; the standalone link carries the
  * same theme as query params for /preview/<any-slug>.
  */
 export function CustomizerBar() {
@@ -23,7 +23,7 @@ export function CustomizerBar() {
 	const iframeRef = useRef<HTMLIFrameElement>(null)
 
 	const pushTheme = () => {
-		iframeRef.current?.contentWindow?.postMessage({ type: "orgami-theme", preset, accent, radius }, "*")
+		iframeRef.current?.contentWindow?.postMessage({ type: "origami-theme", preset, accent, radius }, "*")
 	}
 	useEffect(() => {
 		pushTheme()
@@ -108,7 +108,7 @@ export function CustomizerBar() {
 								onChange={(e) => setRadius(Number(e.target.value))}
 								data-testid="customizer-radius"
 								className="w-28 max-w-full"
-								style={{ accentColor: "var(--orgami-accent)" }}
+								style={{ accentColor: "var(--origami-accent)" }}
 							/>
 						</label>
 					</div>

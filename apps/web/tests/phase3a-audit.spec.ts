@@ -91,8 +91,8 @@ async function auditPage(
 			applyMode()
 		}
 		window.addEventListener("webglcontextlost", () => {
-			;(window as unknown as { __orgamiCtxLoss?: number }).__orgamiCtxLoss =
-				((window as unknown as { __orgamiCtxLoss?: number }).__orgamiCtxLoss ?? 0) + 1
+			;(window as unknown as { __origamiCtxLoss?: number }).__origamiCtxLoss =
+				((window as unknown as { __origamiCtxLoss?: number }).__origamiCtxLoss ?? 0) + 1
 		})
 	}, mode)
 
@@ -113,7 +113,7 @@ async function auditPage(
 	).toBeLessThanOrEqual(overflow.inner + 1)
 
 	// 3. webgl context losses
-	const ctxLoss = await page.evaluate(() => (window as unknown as { __orgamiCtxLoss?: number }).__orgamiCtxLoss ?? 0)
+	const ctxLoss = await page.evaluate(() => (window as unknown as { __origamiCtxLoss?: number }).__origamiCtxLoss ?? 0)
 	expect(ctxLoss, `${route} [${ctxId}/${mode}] webgl context losses`).toBe(0)
 
 	// 4. axe (critical/serious) — every route desktop both modes, mobile dark
@@ -177,11 +177,11 @@ test("customizer iframe live-retokens the preview via postMessage", async ({ pag
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/kanso-dev")
 	await page.evaluate(() => {
-		window.postMessage({ type: "orgami-theme", preset: "sapphire", accent: "vermilion", radius: 0.5 }, "*")
+		window.postMessage({ type: "origami-theme", preset: "sapphire", accent: "vermilion", radius: 0.5 }, "*")
 	})
 	await expect(page.getByTestId("preview-surface")).toHaveAttribute("data-preset", "sapphire")
 	const accent = await page
 		.getByTestId("preview-surface")
-		.evaluate((el) => getComputedStyle(el).getPropertyValue("--orgami-accent").trim())
+		.evaluate((el) => getComputedStyle(el).getPropertyValue("--origami-accent").trim())
 	expect(accent.toLowerCase()).toBe("#e84d24")
 })

@@ -6,7 +6,7 @@ import { CatalogClient } from "./catalog-client"
 
 export const metadata: Metadata = {
 	title: "Docs — component catalog",
-	description: "Searchable catalog of every Orgami component, shader and primitive — free and pro.",
+	description: "Searchable catalog of every Origami component, shader and primitive — free and pro.",
 }
 
 export default function DocsPage() {
@@ -18,7 +18,7 @@ export default function DocsPage() {
 					<header className="grid gap-3 pb-10">
 						<h1 className="text-4xl font-bold tracking-tight md:text-5xl">
 							The{" "}
-							<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
+							<span className="font-display" style={{ color: "var(--origami-accent-ink)" }}>
 								catalog
 							</span>
 						</h1>

@@ -1,5 +1,5 @@
 {
-	"name": "@orgami/registry-tools",
+	"name": "@origami/registry-tools",
 	"private": true,
 	"scripts": {
 		"test": "vitest run",

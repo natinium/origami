@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "orgami",
+	"name": "origami",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-29",
 	"workers_dev": true,
@@ -12,7 +12,7 @@
 		"run_worker_first": ["/api/*", "/r/pro/*", "/r/theme.json"]
 	},
 	"vars": {
-		"ORGAMI_FREE_BASE_URL": "https://orgami.paragon.et/r/free"
+		"ORIGAMI_FREE_BASE_URL": "https://origami.paragon.et/r/free"
 	},
 	// LOCAL DEV ONLY — full KV mode for `wrangler dev` on the founder machine.
 	// The id is a local-sim placeholder; wrangler dev (--local) never touches

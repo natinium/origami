@@ -8,7 +8,7 @@
 	"description": "Hardware/software launch & founding waitlist page: deep velvety obsidian + paper-aurora + warm bone type. Kinetic hero with a hold-confirm founding invite claim and an OPTIONAL zero-dependency Web Audio tactile click (AudioContext created lazily on first user gesture only, muted by default, auto-disabled under reduced motion). Spec switcher (hardware/software/mesh), public release schedule matrix, perks grid, FAQ, closing shader banner.",
 	"category": "pro-landing",
 	"dependencies": ["motion@15.0.3"],
-	"registryDependencies": ["@orgami/paper-aurora", "@orgami/hold-confirm"],
+	"registryDependencies": ["@origami/paper-aurora", "@origami/hold-confirm"],
 	"files": [{ "path": "registry/pro/pages/pulse-launch.tsx", "type": "registry:block", "target": "" }],
 	"demoPath": "registry/pro/demos/pulse-launch.demo.tsx",
 	"aiPrompt": "Render <PulseLaunchPage /> for a product launch waitlist: aurora shader hero, hold-to-claim invite with optional tactile Web Audio click toggle, spec switcher with animated spec tables, dated release matrix, perks grid, FAQ, closing aurora banner."

@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from "react"
  * else. Real validation requires the founder's Polar org:
  * [AWAITING FOUNDER POLAR KEYS]
  */
-const STORAGE_KEY = "orgami-license"
+const STORAGE_KEY = "origami-license"
 
 export function getStoredLicense(): string | null {
 	try {
@@ -102,13 +102,13 @@ export function UnlockModal({
 			<div className="border-specular relative w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl">
 				<h3 className="text-lg font-semibold tracking-tight">Unlock Pro docs</h3>
 				<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-					Paste your <code className="font-mono">ORGAMI-…</code> license key from the Polar customer portal. It is
+					Paste your <code className="font-mono">ORIGAMI-…</code> license key from the Polar customer portal. It is
 					validated once and stored in this browser only.
 				</p>
 				<input
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
-					placeholder="ORGAMI-XXXXXXXX-XXXX-XXXX"
+					placeholder="ORIGAMI-XXXXXXXX-XXXX-XXXX"
 					className="mt-4 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 font-mono text-sm outline-none"
 					data-testid="unlock-input"
 				/>
@@ -118,7 +118,7 @@ export function UnlockModal({
 						onClick={() => license.validate(input)}
 						disabled={!input.trim() || license.status === "checking"}
 						className="rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-50"
-						style={{ background: "var(--orgami-accent)", color: "#06070A" }}
+						style={{ background: "var(--origami-accent)", color: "#06070A" }}
 						data-testid="unlock-submit"
 					>
 						{license.status === "checking" ? "Checking…" : "Validate"}

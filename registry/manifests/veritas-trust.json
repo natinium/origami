@@ -5,10 +5,10 @@
 	"variant": null,
 	"type": "registry:block",
 	"title": "Veritas Trust — Landing Page",
-	"description": "Enterprise compliance, security & legal-tech SaaS page: Swiss architectural grid, Archival Paper light default with clean Obsidian dark, crisp 1px rules, deep cobalt/vermilion accents. Interactive compliance & security control matrix (fold-tabs framework filter + fold-dialog evidence modals), GSAP ScrollTrigger SLA breakdown, trust-badge bar that drives the matrix filter, procurement-ready Team/Enterprise pricing. GSAP + ScrollTrigger in a single reverted context; reduced-motion static. Installable as @orgami-pro/veritas-trust and as a standalone Next.js template.",
+	"description": "Enterprise compliance, security & legal-tech SaaS page: Swiss architectural grid, Archival Paper light default with clean Obsidian dark, crisp 1px rules, deep cobalt/vermilion accents. Interactive compliance & security control matrix (fold-tabs framework filter + fold-dialog evidence modals), GSAP ScrollTrigger SLA breakdown, trust-badge bar that drives the matrix filter, procurement-ready Team/Enterprise pricing. GSAP + ScrollTrigger in a single reverted context; reduced-motion static. Installable as @origami-pro/veritas-trust and as a standalone Next.js template.",
 	"category": "pro-landing",
 	"dependencies": ["gsap@3.15.1", "@gsap/react@2.1.2", "motion@15.0.3"],
-	"registryDependencies": ["@orgami/fold-tabs", "@orgami/fold-dialog"],
+	"registryDependencies": ["@origami/fold-tabs", "@origami/fold-dialog"],
 	"files": [{ "path": "registry/pro/pages/veritas-trust.tsx", "type": "registry:block", "target": "" }],
 	"demoPath": "registry/pro/demos/veritas-trust.demo.tsx",
 	"aiPrompt": "Render <VeritasTrustPage /> for an enterprise compliance platform: Swiss 1px grid, fold-tabs framework filter over a control matrix with fold-dialog evidence modals, ScrollTrigger-animated SLA bars, a trust-badge bar that focuses the matrix, and procurement-ready pricing slabs. Token-aware light/dark; prefers-reduced-motion renders static."

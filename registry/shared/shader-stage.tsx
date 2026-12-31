@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -35,7 +35,7 @@ interface PoolState {
 
 declare global {
 	interface Window {
-		__orgamiShaderPool?: PoolState
+		__origamiShaderPool?: PoolState
 	}
 }
 
@@ -88,10 +88,10 @@ export function cssColorToHex(color: string, fallback = "#000000"): string {
 function getPool(): PoolState {
 	if (typeof window === "undefined") return { active: 0, max: MAX_ACTIVE_DESKTOP, held: new Set(), queue: [] }
 	const w = window
-	if (!w.__orgamiShaderPool) {
-		w.__orgamiShaderPool = { active: 0, max: maxForDevice(), held: new Set(), queue: [] }
+	if (!w.__origamiShaderPool) {
+		w.__origamiShaderPool = { active: 0, max: maxForDevice(), held: new Set(), queue: [] }
 	}
-	return w.__orgamiShaderPool
+	return w.__origamiShaderPool
 }
 
 function tryAcquire(key: string, onGrant: (granted: boolean) => void): boolean {
@@ -234,7 +234,7 @@ export function ShaderStage({ stageKey, className, style, children, ...rest }: S
 			ref={containerRef}
 			className={className}
 			style={{ position: "relative", ...style }}
-			data-orgami-stage={key}
+			data-origami-stage={key}
 			{...rest}
 		>
 			{children({ active })}
@@ -242,7 +242,7 @@ export function ShaderStage({ stageKey, className, style, children, ...rest }: S
 	)
 }
 
-/** Standard poster shell used by every Orgami shader item when off-budget. */
+/** Standard poster shell used by every Origami shader item when off-budget. */
 export function ShaderPoster({
 	label,
 	className,

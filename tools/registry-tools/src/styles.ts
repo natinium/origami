@@ -25,8 +25,8 @@ export function proRegistryUrls(baseUrl: string, name: string): string[] {
 		`${baseUrl}/r/pro/${name}.json`,
 		`${baseUrl}/r/pro/base/${name}.json`,
 		`${baseUrl}/r/pro/radix/${name}.json`,
-		`${baseUrl}/r/pro/styles/orgami-base/${name}.json`,
-		`${baseUrl}/r/pro/styles/orgami-radix/${name}.json`,
+		`${baseUrl}/r/pro/styles/origami-base/${name}.json`,
+		`${baseUrl}/r/pro/styles/origami-radix/${name}.json`,
 		`${baseUrl}/r/pro/styles/new-york/${name}.json`,
 	]
 }

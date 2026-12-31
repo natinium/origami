@@ -1,5 +1,5 @@
 /**
- * Orgami theme engine — single source for the four signature presets, shared by
+ * Origami theme engine — single source for the four signature presets, shared by
  * the Worker (`/r/theme.json` dynamic registry:theme) and the web customizer.
  *
  * Dual signature modes (PRD §3.1):
@@ -10,7 +10,7 @@
  * "Glacier" (light icy).
  *
  * cssVars.theme keys are DASHLESS (Spike 5: `var(----x)` quad-dash bug).
- * Custom brand keys therefore use `orgami-*`, never `--orgami-*`.
+ * Custom brand keys therefore use `origami-*`, never `--origami-*`.
  */
 
 export type PresetId = "obsidian" | "paper" | "sapphire" | "glacier"
@@ -154,15 +154,15 @@ export function buildThemeItem(query: ThemeQuery): Record<string, unknown> {
 	}
 	return {
 		$schema: "https://ui.shadcn.com/schema/registry-item.json",
-		name: "orgami-theme",
+		name: "origami-theme",
 		type: "registry:theme",
-		title: `Orgami Theme — ${query.preset} / ${query.accent}`,
-		description: `Orgami ${query.preset} preset with ${query.accent} accent at ${query.radius}rem radius. Dual signature mode (Obsidian Fold / Archival Paper).`,
+		title: `Origami Theme — ${query.preset} / ${query.accent}`,
+		description: `Origami ${query.preset} preset with ${query.accent} accent at ${query.radius}rem radius. Dual signature mode (Obsidian Fold / Archival Paper).`,
 		cssVars: {
 			theme: {
 				radius: `${query.radius}rem`,
-				"orgami-accent": a.hex,
-				"orgami-accent-ring": a.ring,
+				"origami-accent": a.hex,
+				"origami-accent-ring": a.ring,
 			},
 			light,
 			dark: darkTheme,

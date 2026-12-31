@@ -5,11 +5,11 @@
 	"variant": null,
 	"type": "registry:page",
 	"title": "Fold Starter — Landing Page",
-	"description": "Complete production landing page (Class 3): masked-fold hero, three fold feature cards using @orgami/fold-card, hold-to-ship CTA using @orgami/hold-confirm, pricing teaser and footer. Authored with final install paths (@/components/...).",
+	"description": "Complete production landing page (Class 3): masked-fold hero, three fold feature cards using @origami/fold-card, hold-to-ship CTA using @origami/hold-confirm, pricing teaser and footer. Authored with final install paths (@/components/...).",
 	"category": "pages",
 	"dependencies": ["motion@15.0.3"],
-	"registryDependencies": ["@orgami/fold-card", "@orgami/hold-confirm"],
+	"registryDependencies": ["@origami/fold-card", "@origami/hold-confirm"],
 	"files": [{ "path": "registry/pages/fold-starter.tsx", "type": "registry:page", "target": "" }],
 	"demoPath": "registry/demos/fold-starter.demo.tsx",
-	"aiPrompt": "Render <FoldStarterPage /> as a complete starter landing page. It composes @orgami/fold-card feature cards and the @orgami/hold-confirm CTA; swap copy and tokens to brand it. Preview it live at /preview/fold-starter."
+	"aiPrompt": "Render <FoldStarterPage /> as a complete starter landing page. It composes @origami/fold-card feature cards and the @origami/hold-confirm CTA; swap copy and tokens to brand it. Preview it live at /preview/fold-starter."
 }

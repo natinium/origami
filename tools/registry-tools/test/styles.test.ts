@@ -11,8 +11,8 @@ describe("resolveStyle (worker /r/pro/styles mapping, PRD §4.2.4)", () => {
 		expect(resolveStyle("new-york-v4")).toBe("radix")
 		expect(resolveStyle("default")).toBe("radix")
 	})
-	it("maps orgami-base and unknown → base", () => {
-		expect(resolveStyle("orgami-base")).toBe("base")
+	it("maps origami-base and unknown → base", () => {
+		expect(resolveStyle("origami-base")).toBe("base")
 		expect(resolveStyle("base")).toBe("base")
 		expect(resolveStyle("weird-style")).toBe("base")
 	})
@@ -23,11 +23,11 @@ describe("resolveStyle (worker /r/pro/styles mapping, PRD §4.2.4)", () => {
 
 describe("proRegistryUrls canonical forms", () => {
 	it("emits flat + base + radix + styles forms", () => {
-		const urls = proRegistryUrls("https://orgami.paragon.et", "refraction-hero")
-		expect(urls).toContain("https://orgami.paragon.et/r/pro/refraction-hero.json")
-		expect(urls).toContain("https://orgami.paragon.et/r/pro/base/refraction-hero.json")
-		expect(urls).toContain("https://orgami.paragon.et/r/pro/radix/refraction-hero.json")
-		expect(urls).toContain("https://orgami.paragon.et/r/pro/styles/new-york/refraction-hero.json")
+		const urls = proRegistryUrls("https://origami.paragon.et", "refraction-hero")
+		expect(urls).toContain("https://origami.paragon.et/r/pro/refraction-hero.json")
+		expect(urls).toContain("https://origami.paragon.et/r/pro/base/refraction-hero.json")
+		expect(urls).toContain("https://origami.paragon.et/r/pro/radix/refraction-hero.json")
+		expect(urls).toContain("https://origami.paragon.et/r/pro/styles/new-york/refraction-hero.json")
 		expect(urls).toHaveLength(6)
 	})
 })

@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -65,7 +65,7 @@ export function SpotlightCard({
 		})
 	}, [])
 
-	const accent = "var(--orgami-accent, #818CF8)"
+	const accent = "var(--origami-accent, #818CF8)"
 
 	const card = (
 		<m.div
@@ -74,7 +74,7 @@ export function SpotlightCard({
 			onPointerEnter={() => setHover(true)}
 			onPointerLeave={() => setHover(false)}
 			className={className}
-			data-testid={rest["data-testid"] ?? "orgami-spotlight-card"}
+			data-testid={rest["data-testid"] ?? "origami-spotlight-card"}
 			style={
 				{
 					position: "relative",
@@ -84,7 +84,7 @@ export function SpotlightCard({
 					"--my": `${pos.y}%`,
 					background:
 						"linear-gradient(var(--card, #0B0D13), var(--card, #0B0D13)) padding-box," +
-						`linear-gradient(${135 - pos.x * 0.6}deg, color-mix(in oklab, ${accent} ${hover ? 55 : 18}%, transparent), var(--border, rgba(255,255,255,0.08)) 45%, color-mix(in oklab, var(--orgami-accent-ring, #38BDF8) ${hover ? 40 : 12}%, transparent)) border-box`,
+						`linear-gradient(${135 - pos.x * 0.6}deg, color-mix(in oklab, ${accent} ${hover ? 55 : 18}%, transparent), var(--border, rgba(255,255,255,0.08)) 45%, color-mix(in oklab, var(--origami-accent-ring, #38BDF8) ${hover ? 40 : 12}%, transparent)) border-box`,
 					border: "1px solid transparent",
 					...style,
 				} as React.CSSProperties
@@ -111,7 +111,7 @@ export function SpotlightCard({
 	)
 
 	return href ? (
-		<a href={href} style={{ textDecoration: "none", color: "inherit", display: "block" }} data-orgami-spotlight-link>
+		<a href={href} style={{ textDecoration: "none", color: "inherit", display: "block" }} data-origami-spotlight-link>
 			{card}
 		</a>
 	) : (

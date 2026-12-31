@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -90,7 +90,7 @@ export function CounterRoll({
 			ref={ref}
 			className={className}
 			style={{ fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', ...style }}
-			data-testid={rest["data-testid"] ?? "orgami-counter-roll"}
+			data-testid={rest["data-testid"] ?? "origami-counter-roll"}
 		>
 			{prefix}
 			{display}

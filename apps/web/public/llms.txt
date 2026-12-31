@@ -1,45 +1,45 @@
-# Orgami
+# Origami
 
 > Studio-grade React/Next.js motion components, WebGL shaders and accessible UI primitives, native to shadcn/ui. Free tier MIT; Pro $149 lifetime (Bearer-gated registry).
 
 ## Install (free)
-- `npx shadcn@latest add @orgami/bayer-dither` — Bayer Dither
-- `npx shadcn@latest add @orgami/counter-roll` — Counter Roll
-- `npx shadcn@latest add @orgami/fold-card` — Fold Card
-- `npx shadcn@latest add @orgami/fold-dialog` — Fold Dialog (Base UI)
-- `npx shadcn@latest add @orgami/fold-dialog` — Fold Dialog (Radix)
-- `npx shadcn@latest add @orgami/fold-starter` — Fold Starter — Landing Page
-- `npx shadcn@latest add @orgami/fold-tabs` — Fold Tabs (Base UI)
-- `npx shadcn@latest add @orgami/fold-tabs` — Fold Tabs (Radix)
-- `npx shadcn@latest add @orgami/hold-confirm` — Hold to Confirm
-- `npx shadcn@latest add @orgami/magnification-dock` — Magnification Dock (Base UI)
-- `npx shadcn@latest add @orgami/magnification-dock` — Magnification Dock (Radix)
-- `npx shadcn@latest add @orgami/masked-reveal` — Masked Reveal
-- `npx shadcn@latest add @orgami/paper-aurora` — Paper Aurora
-- `npx shadcn@latest add @orgami/paper-grain` — Paper Grain
-- `npx shadcn@latest add @orgami/platinum-mesh` — Platinum Mesh
-- `npx shadcn@latest add @orgami/ribbed-glass` — Ribbed Glass
-- `npx shadcn@latest add @orgami/shader-stage` — Shader Stage
-- `npx shadcn@latest add @orgami/split-compare` — Split Compare
-- `npx shadcn@latest add @orgami/spotlight-card` — Spotlight Card
+- `npx shadcn@latest add @origami/bayer-dither` — Bayer Dither
+- `npx shadcn@latest add @origami/counter-roll` — Counter Roll
+- `npx shadcn@latest add @origami/fold-card` — Fold Card
+- `npx shadcn@latest add @origami/fold-dialog` — Fold Dialog (Base UI)
+- `npx shadcn@latest add @origami/fold-dialog` — Fold Dialog (Radix)
+- `npx shadcn@latest add @origami/fold-starter` — Fold Starter — Landing Page
+- `npx shadcn@latest add @origami/fold-tabs` — Fold Tabs (Base UI)
+- `npx shadcn@latest add @origami/fold-tabs` — Fold Tabs (Radix)
+- `npx shadcn@latest add @origami/hold-confirm` — Hold to Confirm
+- `npx shadcn@latest add @origami/magnification-dock` — Magnification Dock (Base UI)
+- `npx shadcn@latest add @origami/magnification-dock` — Magnification Dock (Radix)
+- `npx shadcn@latest add @origami/masked-reveal` — Masked Reveal
+- `npx shadcn@latest add @origami/paper-aurora` — Paper Aurora
+- `npx shadcn@latest add @origami/paper-grain` — Paper Grain
+- `npx shadcn@latest add @origami/platinum-mesh` — Platinum Mesh
+- `npx shadcn@latest add @origami/ribbed-glass` — Ribbed Glass
+- `npx shadcn@latest add @origami/shader-stage` — Shader Stage
+- `npx shadcn@latest add @origami/split-compare` — Split Compare
+- `npx shadcn@latest add @origami/spotlight-card` — Spotlight Card
 
 ## Docs
-- [Bayer Dither](https://orgami.paragon.et/docs/bayer-dither): 8x8 ordered-dither Canvas 2D panel quantizing a pointer-and-time-driven wave into crisp monochrome cells. Token-aware foreground/background, IO-gated 30fps loop, static frame under reduced-motion.
-- [Counter Roll](https://orgami.paragon.et/docs/counter-roll): Tabular-nums metric counter that rolls 0 → value on first viewport entry (once), tweened by motion/react animate() through a single text node. Digits stay monospaced so metric rows never jitter. prefix/suffix/decimals props; reduced-motion renders the final value instantly.
-- [Fold Card](https://orgami.paragon.et/docs/fold-card): Paper-fold card with a pointer-tracking specular spotlight. motion/react LazyMotion (domAnimation) 3D fold on hover/focus, bone-on-obsidian surfaces, static opacity fallback under reduced-motion.
-- [Fold Dialog (Base UI)](https://orgami.paragon.et/docs/fold-dialog): Base UI variant of the fold-in dialog. Identical exported signature to the radix variant, verified against registry/contracts/fold-dialog-contract.ts. Focus management, escape and backdrop close come from @base-ui/react/dialog.
-- [Fold Dialog (Radix)](https://orgami.paragon.et/docs/fold-dialog): Radix UI variant of the fold-in dialog. Identical exported signature to the Base UI variant, verified against registry/contracts/fold-dialog-contract.ts. Focus trap, escape and overlay close come from radix-ui Dialog.
-- [Fold Starter — Landing Page](https://orgami.paragon.et/docs/fold-starter): Complete production landing page (Class 3): masked-fold hero, three fold feature cards using @orgami/fold-card, hold-to-ship CTA using @orgami/hold-confirm, pricing teaser and footer. Authored with final install paths (@/components/...).
-- [Fold Tabs (Base UI)](https://orgami.paragon.et/docs/fold-tabs): Base UI variant of the gliding pill tab switcher on @base-ui/react/tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
-- [Fold Tabs (Radix)](https://orgami.paragon.et/docs/fold-tabs): Base UI variant of the gliding pill tab switcher on radix-ui Tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
-- [Hold to Confirm](https://orgami.paragon.et/docs/hold-confirm): Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.
-- [Magnification Dock (Base UI)](https://orgami.paragon.et/docs/magnification-dock): Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
-- [Magnification Dock (Radix)](https://orgami.paragon.et/docs/magnification-dock): Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via radix-ui Tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
-- [Masked Reveal](https://orgami.paragon.et/docs/masked-reveal): Crisp line-by-line headline entrance — each line rises from an overflow-hidden mask with an exponential ease-out ([0.16, 1, 0.3, 1]), optional blur-in, stagger control, whileInView mode and replayKey re-trigger. 100% motion/react LazyMotion (zero GSAP); reduced-motion renders instantly.
-- [Paper Aurora](https://orgami.paragon.et/docs/paper-aurora): @paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
-- [Paper Grain](https://orgami.paragon.et/docs/paper-grain): Tactile architectural surface overlay: baked static SVG fractal-noise data-URI + blend modes. Zero live/animated feTurbulence — the grain costs nothing per frame. Props for opacity, paper warmth (cool/neutral/warm), blend, grain scale and surface mode.
-- [Platinum Mesh](https://orgami.paragon.et/docs/platinum-mesh): Ambient liquid Voronoi mesh backdrop (@paper-design/shaders-react) inside <ShaderStage> — live WebGL only while in view and holding a pool slot. Default colors read the live theme vars (Archival Paper / Obsidian polarity); speed 0 freezes a frame, reduced-motion pins the poster.
-- [Ribbed Glass](https://orgami.paragon.et/docs/ribbed-glass): SharedStudioEngine ribbed-refraction panel — one shared 2D canvas loop (30fps, IO-gated) compositing vertical glass ribs with pointer-driven specular light. Zero WebGL. Token-aware, reduced-motion renders a static frame.
-- [Shader Stage](https://orgami.paragon.et/docs/shader-stage): WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts with IntersectionObserver gating, hard dispose() on exit, FIFO queue, reduced-motion posters and context-loss recovery. Chromium evicts the oldest context past 16 live contexts — never mount unwrapped shaders.
-- [Split Compare](https://orgami.paragon.et/docs/split-compare): Accessible before/after comparison frame: pointer-draggable divider AND a keyboard-operable role="slider" handle (Left/Right in 2% steps, Home/End, aria-valuenow/valuetext). Both panes are arbitrary React subtrees stacked full-bleed — shaders, UI states, dark/light themes.
-- [Spotlight Card](https://orgami.paragon.et/docs/spotlight-card): Cursor-tracking radial surface wash + 1px specular border card. Pointer position publishes as --mx/--my CSS variables, so the spotlight is re-themable from plain CSS. motion/react LazyMotion spring lift; reduced-motion keeps the spotlight, drops the lift. Token-clean in Paper Light and Obsidian Dark.
+- [Bayer Dither](https://origami.paragon.et/docs/bayer-dither): 8x8 ordered-dither Canvas 2D panel quantizing a pointer-and-time-driven wave into crisp monochrome cells. Token-aware foreground/background, IO-gated 30fps loop, static frame under reduced-motion.
+- [Counter Roll](https://origami.paragon.et/docs/counter-roll): Tabular-nums metric counter that rolls 0 → value on first viewport entry (once), tweened by motion/react animate() through a single text node. Digits stay monospaced so metric rows never jitter. prefix/suffix/decimals props; reduced-motion renders the final value instantly.
+- [Fold Card](https://origami.paragon.et/docs/fold-card): Paper-fold card with a pointer-tracking specular spotlight. motion/react LazyMotion (domAnimation) 3D fold on hover/focus, bone-on-obsidian surfaces, static opacity fallback under reduced-motion.
+- [Fold Dialog (Base UI)](https://origami.paragon.et/docs/fold-dialog): Base UI variant of the fold-in dialog. Identical exported signature to the radix variant, verified against registry/contracts/fold-dialog-contract.ts. Focus management, escape and backdrop close come from @base-ui/react/dialog.
+- [Fold Dialog (Radix)](https://origami.paragon.et/docs/fold-dialog): Radix UI variant of the fold-in dialog. Identical exported signature to the Base UI variant, verified against registry/contracts/fold-dialog-contract.ts. Focus trap, escape and overlay close come from radix-ui Dialog.
+- [Fold Starter — Landing Page](https://origami.paragon.et/docs/fold-starter): Complete production landing page (Class 3): masked-fold hero, three fold feature cards using @origami/fold-card, hold-to-ship CTA using @origami/hold-confirm, pricing teaser and footer. Authored with final install paths (@/components/...).
+- [Fold Tabs (Base UI)](https://origami.paragon.et/docs/fold-tabs): Base UI variant of the gliding pill tab switcher on @base-ui/react/tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
+- [Fold Tabs (Radix)](https://origami.paragon.et/docs/fold-tabs): Base UI variant of the gliding pill tab switcher on radix-ui Tabs: measured spring indicator (motion/react), tabular-nums count badges, Left/Right/Home/End keyboard selection. Identical exported signature to the radix variant (see the contract).
+- [Hold to Confirm](https://origami.paragon.et/docs/hold-confirm): Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.
+- [Magnification Dock (Base UI)](https://origami.paragon.et/docs/magnification-dock): Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
+- [Magnification Dock (Radix)](https://origami.paragon.et/docs/magnification-dock): Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via radix-ui Tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
+- [Masked Reveal](https://origami.paragon.et/docs/masked-reveal): Crisp line-by-line headline entrance — each line rises from an overflow-hidden mask with an exponential ease-out ([0.16, 1, 0.3, 1]), optional blur-in, stagger control, whileInView mode and replayKey re-trigger. 100% motion/react LazyMotion (zero GSAP); reduced-motion renders instantly.
+- [Paper Aurora](https://origami.paragon.et/docs/paper-aurora): @paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
+- [Paper Grain](https://origami.paragon.et/docs/paper-grain): Tactile architectural surface overlay: baked static SVG fractal-noise data-URI + blend modes. Zero live/animated feTurbulence — the grain costs nothing per frame. Props for opacity, paper warmth (cool/neutral/warm), blend, grain scale and surface mode.
+- [Platinum Mesh](https://origami.paragon.et/docs/platinum-mesh): Ambient liquid Voronoi mesh backdrop (@paper-design/shaders-react) inside <ShaderStage> — live WebGL only while in view and holding a pool slot. Default colors read the live theme vars (Archival Paper / Obsidian polarity); speed 0 freezes a frame, reduced-motion pins the poster.
+- [Ribbed Glass](https://origami.paragon.et/docs/ribbed-glass): SharedStudioEngine ribbed-refraction panel — one shared 2D canvas loop (30fps, IO-gated) compositing vertical glass ribs with pointer-driven specular light. Zero WebGL. Token-aware, reduced-motion renders a static frame.
+- [Shader Stage](https://origami.paragon.et/docs/shader-stage): WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts with IntersectionObserver gating, hard dispose() on exit, FIFO queue, reduced-motion posters and context-loss recovery. Chromium evicts the oldest context past 16 live contexts — never mount unwrapped shaders.
+- [Split Compare](https://origami.paragon.et/docs/split-compare): Accessible before/after comparison frame: pointer-draggable divider AND a keyboard-operable role="slider" handle (Left/Right in 2% steps, Home/End, aria-valuenow/valuetext). Both panes are arbitrary React subtrees stacked full-bleed — shaders, UI states, dark/light themes.
+- [Spotlight Card](https://origami.paragon.et/docs/spotlight-card): Cursor-tracking radial surface wash + 1px specular border card. Pointer position publishes as --mx/--my CSS variables, so the spotlight is re-themable from plain CSS. motion/react LazyMotion spring lift; reduced-motion keeps the spotlight, drops the lift. Token-clean in Paper Light and Obsidian Dark.

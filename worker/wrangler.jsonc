@@ -1,10 +1,10 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "orgami",
+	"name": "origami",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-29",
 	"workers_dev": true,
-	"routes": [{ "pattern": "orgami.paragon.et", "custom_domain": true }],
+	"routes": [{ "pattern": "origami.paragon.et", "custom_domain": true }],
 	"assets": {
 		"directory": "../apps/web/out",
 		"binding": "ASSETS",
@@ -13,7 +13,7 @@
 		"run_worker_first": ["/api/*", "/r/pro/*", "/r/theme.json"]
 	},
 	"vars": {
-		"ORGAMI_FREE_BASE_URL": "https://orgami.paragon.et/r/free"
+		"ORIGAMI_FREE_BASE_URL": "https://origami.paragon.et/r/free"
 	},
 	// KV mode (live since Phase 2.5): Pro items are served KV-first from
 	// REGISTRY_KV (base/ + radix/ + flat aliases, pushed by

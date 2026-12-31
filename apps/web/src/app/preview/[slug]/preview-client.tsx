@@ -26,7 +26,7 @@ const sanitize = (t: PreviewTheme): PreviewTheme => ({
  * Clean full-viewport preview surface used by Class 3 iframe embeds + Playwright audits.
  *
  * Theme wiring (Phase 3A): accepts ?preset=&accent=&radius= query params AND
- * `postMessage({ type: "orgami-theme", preset, accent, radius })` from the
+ * `postMessage({ type: "origami-theme", preset, accent, radius })` from the
  * Customizer iframe embed — applied live as CSS variables, so free playgrounds
  * AND compiled Pro landing pages re-token instantly.
  */
@@ -47,7 +47,7 @@ export function PreviewClient({ slug }: { slug: string }) {
 	useEffect(() => {
 		const onMsg = (e: MessageEvent) => {
 			const d = e.data as Partial<PreviewTheme> & { type?: string }
-			if (d?.type !== "orgami-theme") return
+			if (d?.type !== "origami-theme") return
 			setTheme(
 				sanitize({
 					preset: (d.preset as PresetId) ?? "obsidian",
@@ -64,7 +64,7 @@ export function PreviewClient({ slug }: { slug: string }) {
 		() =>
 			({
 				...(presetPreviewVars(theme.preset) as Record<string, string>),
-				"--orgami-accent": ACCENTS[theme.accent],
+				"--origami-accent": ACCENTS[theme.accent],
 			}) as React.CSSProperties,
 		[theme],
 	)

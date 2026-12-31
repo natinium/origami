@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -133,7 +133,7 @@ export function HoldConfirm({
 				padding: "12px 20px",
 				borderRadius: 999,
 				border: "1px solid var(--border, rgba(255,255,255,0.08))",
-				background: done ? "var(--orgami-accent, #818CF8)" : "var(--card, #0B0D13)",
+				background: done ? "var(--origami-accent, #818CF8)" : "var(--card, #0B0D13)",
 				color: done ? "var(--primary-foreground, #06070A)" : "var(--foreground, #FAFAFA)",
 				fontSize: 14,
 				fontWeight: 600,
@@ -177,7 +177,7 @@ export function HoldConfirm({
 			>
 				{done ? "" : holding ? `${pct}%` : ""}
 			</span>
-			<span className="orgami-visually-hidden" role="status">
+			<span className="origami-visually-hidden" role="status">
 				{done ? confirmLabel : holding ? `holding ${pct} percent` : label}
 			</span>
 		</button>

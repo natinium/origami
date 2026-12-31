@@ -34,14 +34,17 @@ function MetricsStrip() {
 		["≤6", "webgl pool cap", "chromium evicts at 16 — we never get close"],
 		["2×", "primitive variants", "base ui + radix behind one contract"],
 		["0", "auth databases", "license keys via polar, bearer via worker"],
-		["1", "command install", "npx shadcn add @orgami/…"],
+		["1", "command install", "npx shadcn add @origami/…"],
 	]
 	return (
 		<section className="border-b border-border" data-testid="metrics">
 			<div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-px overflow-hidden px-5 py-14 md:grid-cols-4">
 				{metrics.map(([big, label, sub]) => (
 					<div key={label} className="grid gap-1 px-4 py-2">
-						<span className="tabular text-4xl font-bold tracking-tighter" style={{ color: "var(--orgami-accent-ink)" }}>
+						<span
+							className="tabular text-4xl font-bold tracking-tighter"
+							style={{ color: "var(--origami-accent-ink)" }}
+						>
 							{big}
 						</span>
 						<span className="font-mono text-xs tracking-[0.14em] uppercase">{label}</span>
@@ -65,7 +68,7 @@ function GalleryStrip() {
 			<div className="mx-auto grid w-full max-w-6xl gap-6 px-5 py-20">
 				<h2 className="text-3xl font-bold tracking-tight">
 					Built for{" "}
-					<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
+					<span className="font-display" style={{ color: "var(--origami-accent-ink)" }}>
 						every layer
 					</span>
 				</h2>
@@ -74,7 +77,7 @@ function GalleryStrip() {
 						<div key={name} className="border-specular grid gap-2 rounded-xl bg-card p-5">
 							<span
 								className="font-mono text-xs tracking-[0.16em] uppercase"
-								style={{ color: "var(--orgami-accent-ink)" }}
+								style={{ color: "var(--origami-accent-ink)" }}
 							>
 								{name}
 							</span>

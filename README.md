@@ -1,15 +1,15 @@
 <div align="center">
 
-# ▲▽ Orgami
+# ▲▽ Origami
 
 **Studio-grade React / Next.js motion components, WebGL shaders, accessible UI
 primitives and production-ready landing pages — native to [shadcn/ui](https://ui.shadcn.com).**
 
-A flagship product of **Paragon** (Ethiopia) — live at [orgami.paragon.et](https://orgami.paragon.et)
+A flagship product of **Paragon** (Ethiopia) — live at [origami.paragon.et](https://origami.paragon.et)
 
 [![CI](https://github.com/natinium/origami/actions/workflows/ci.yml/badge.svg)](https://github.com/natinium/origami/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Registry_Free-MIT-818CF8)](LICENSE)
-[![Pro](https://img.shields.io/badge/Pro-%24149%20lifetime-E84D24)](https://orgami.paragon.et/pricing)
+[![Pro](https://img.shields.io/badge/Pro-%24149%20lifetime-E84D24)](https://origami.paragon.et/pricing)
 [![pnpm](https://img.shields.io/badge/pnpm-12-FA6250)](https://pnpm.io)
 [![Cloudflare](https://img.shields.io/badge/Workers-Static%20Assets%20%2B%20KV-F38020)](https://developers.cloudflare.com/workers/)
 
@@ -19,7 +19,7 @@ A flagship product of **Paragon** (Ethiopia) — live at [orgami.paragon.et](htt
 
 ## Positioning
 
-Orgami is **not another copy-paste animation list**. Every item ships as a real
+Origami is **not another copy-paste animation list**. Every item ships as a real
 shadcn registry entry with dual primitive variants (`@base-ui/react` primary,
 `radix-ui` secondary), a live-tweakable playground, and a theme engine that emits
 real `registry:theme` JSON. Free items are MIT. Pro ($149 lifetime) unlocks
@@ -36,7 +36,7 @@ the private Bearer-authenticated registry — with **zero custom auth database**
 ```txt
                        ┌──────────────────────────────────────────────────┐
                        │                Cloudflare Worker                 │
-   orgami.paragon.et ──▶  ┌──────────────┐  ┌─────────────────────┐        │
+   origami.paragon.et ──▶  ┌──────────────┐  ┌─────────────────────┐        │
                        │  │ Static Assets │  │ Worker (run-first)  │        │
                        │  │  apps/web/out │  │ /r/pro/*  401 JSON  │── KV ──┼──▶ REGISTRY_KV
                        │  │  not_found:   │  │ /r/theme.json (dyn) │        │   (Pro items,
@@ -80,7 +80,7 @@ corepack enable && corepack use pnpm@12.31.0   # Node 24 (.nvmrc)
 pnpm install
 pnpm registry:build          # authoring → apps/web/public/r + dist/r-pro + web manifest
 pnpm dev                     # http://localhost:3000
-pnpm --filter @orgami/worker dev   # http://localhost:8787 (needs apps/web/out)
+pnpm --filter @origami/worker dev   # http://localhost:8787 (needs apps/web/out)
 pnpm build                   # static export → apps/web/out
 pnpm lint && pnpm typecheck && pnpm test
 ```
@@ -89,18 +89,18 @@ pnpm lint && pnpm typecheck && pnpm test
 
 ```bash
 # Free (MIT) — no auth
-pnpm dlx shadcn@4.24.1 add @orgami/fold-card
-pnpm dlx shadcn@4.24.1 add https://orgami.paragon.et/r/free/radix/fold-dialog.json
+pnpm dlx shadcn@4.24.1 add @origami/fold-card
+pnpm dlx shadcn@4.24.1 add https://origami.paragon.et/r/free/radix/fold-dialog.json
 
 # Pro ($149 lifetime) — Bearer license key from the Polar customer portal
 # components.json →
-#   "registries": { "@orgami-pro": {
-#     "url": "https://orgami.paragon.et/r/pro/{name}.json",
-#     "headers": { "Authorization": "Bearer ORGAMI-..." } } }
-pnpm dlx shadcn@4.24.1 add @orgami-pro/refraction-hero
+#   "registries": { "@origami-pro": {
+#     "url": "https://origami.paragon.et/r/pro/{name}.json",
+#     "headers": { "Authorization": "Bearer ORIGAMI-..." } } }
+pnpm dlx shadcn@4.24.1 add @origami-pro/refraction-hero
 
 # Theme engine (dynamic registry:theme emitted by the Worker)
-pnpm dlx shadcn@4.24.1 add "https://orgami.paragon.et/r/theme.json?preset=obsidian&accent=sapphire&radius=0.75"
+pnpm dlx shadcn@4.24.1 add "https://origami.paragon.et/r/theme.json?preset=obsidian&accent=sapphire&radius=0.75"
 ```
 
 ## Branching & commits

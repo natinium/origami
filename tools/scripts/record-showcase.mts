@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Orgami showcase recorder (Phase 3B).
+ * Origami showcase recorder (Phase 3B).
  *
  * Captures clean, deterministic launch media for the Day-1 social queue:
  *   artifacts/launch-clips/<slug>.webm     10–12 s video clips (desktop)

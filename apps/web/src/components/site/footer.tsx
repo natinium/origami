@@ -8,7 +8,7 @@ export function Footer() {
 				<div className="grid gap-3">
 					<span className="inline-flex items-center gap-2 font-semibold tracking-tight">
 						<FoldMark />
-						Orgami
+						Origami
 					</span>
 					<p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
 						Studio-grade motion, shaders and accessible primitives — native to shadcn/ui. A flagship product of Paragon,

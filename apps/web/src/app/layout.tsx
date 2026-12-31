@@ -20,13 +20,13 @@ const instrumentSerif = Instrument_Serif({
 	subsets: ["latin"],
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://orgami.paragon.et"
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://origami.paragon.et"
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
 	title: {
-		default: "Orgami — Studio-grade shadcn-native motion, shaders & UI",
-		template: "%s · Orgami",
+		default: "Origami — Studio-grade shadcn-native motion, shaders & UI",
+		template: "%s · Origami",
 	},
 	description:
 		"Studio-grade React/Next.js motion components, WebGL shaders, accessible UI primitives and production-ready landing pages — native to shadcn/ui. Free (MIT) + $149 lifetime Pro.",
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		url: siteUrl,
-		siteName: "Orgami",
-		title: "Orgami — Studio-grade shadcn-native motion, shaders & UI",
+		siteName: "Origami",
+		title: "Origami — Studio-grade shadcn-native motion, shaders & UI",
 		description:
 			"Motion components, WebGL shaders and accessible UI primitives, native to shadcn/ui. Free (MIT) + $149 lifetime Pro.",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Orgami — Studio-grade shadcn-native motion, shaders & UI",
+		title: "Origami — Studio-grade shadcn-native motion, shaders & UI",
 	},
 	robots: { index: true, follow: true },
 }
@@ -66,7 +66,7 @@ export const viewport: Viewport = {
  * Theme bootstrap — "Obsidian Fold" is the site default (dark). A tiny inline
  * script applies the persisted choice before paint to avoid a flash.
  */
-const themeBootstrap = `(function(){try{var t=localStorage.getItem("orgami-theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`
+const themeBootstrap = `(function(){try{var t=localStorage.getItem("origami-theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (

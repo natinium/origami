@@ -11,5 +11,5 @@
 	"registryDependencies": [],
 	"files": [{ "path": "registry/shared/shader-stage.tsx", "type": "registry:component", "target": "" }],
 	"demoPath": "registry/demos/shader-stage.demo.tsx",
-	"aiPrompt": "Use Orgami's <ShaderStage> around every live WebGL shader. Children receive ({ active }) — render the real shader when active, a static CSS poster otherwise. It pools contexts globally (≤6 desktop / 3 mobile), mounts only within 250px of the viewport, disposes on exit, queues fairly (FIFO), and swaps to a poster under prefers-reduced-motion."
+	"aiPrompt": "Use Origami's <ShaderStage> around every live WebGL shader. Children receive ({ active }) — render the real shader when active, a static CSS poster otherwise. It pools contexts globally (≤6 desktop / 3 mobile), mounts only within 250px of the viewport, disposes on exit, queues fairly (FIFO), and swaps to a poster under prefers-reduced-motion."
 }

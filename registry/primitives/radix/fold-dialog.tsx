@@ -1,12 +1,12 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
 
 /**
- * Fold Dialog — Radix variant (orgami-radix style).
+ * Fold Dialog — Radix variant (origami-radix style).
  * Signature-identical to registry/primitives/base/fold-dialog.tsx.
  */
 import { Dialog } from "radix-ui"
@@ -56,7 +56,7 @@ export function FoldDialog({
 				/>
 				<Dialog.Content
 					className={className}
-					data-testid={rest["data-testid"] ?? "orgami-fold-dialog"}
+					data-testid={rest["data-testid"] ?? "origami-fold-dialog"}
 					style={{
 						position: "fixed",
 						top: "50%",

@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const ROOT = process.cwd()
-const SHADCN = process.env.ORGAMI_SHADCN_VERSION ?? "4.24.1"
+const SHADCN = process.env.ORIGAMI_SHADCN_VERSION ?? "4.24.1"
 let failures = 0
 const fail = (msg: string) => {
 	console.error(`✗ ${msg}`)

@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -53,7 +53,7 @@ export function PaperAurora({ speed = 1, colors = DEFAULT_COLORS, className, sty
 								position: "absolute",
 								inset: 0,
 								background:
-									"conic-gradient(from 210deg at 30% 40%, color-mix(in oklab, var(--orgami-accent, #818CF8) 55%, var(--card, #0B0D13)), var(--card, #0B0D13) 45%, color-mix(in oklab, #38BDF8 35%, var(--card, #0B0D13)) 75%, var(--card, #0B0D13))",
+									"conic-gradient(from 210deg at 30% 40%, color-mix(in oklab, var(--origami-accent, #818CF8) 55%, var(--card, #0B0D13)), var(--card, #0B0D13) 45%, color-mix(in oklab, #38BDF8 35%, var(--card, #0B0D13)) 75%, var(--card, #0B0D13))",
 								filter: "saturate(1.1)",
 							}}
 						/>

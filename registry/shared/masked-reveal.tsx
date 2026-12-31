@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -75,7 +75,7 @@ export function MaskedReveal({
 			<Tag
 				className={className}
 				style={{ margin: 0, ...style }}
-				data-testid={rest["data-testid"] ?? "orgami-masked-reveal"}
+				data-testid={rest["data-testid"] ?? "origami-masked-reveal"}
 			>
 				{lines.map((line, i) => (
 					<span key={i} style={{ display: "block" }}>
@@ -90,7 +90,7 @@ export function MaskedReveal({
 		<Tag
 			className={className}
 			style={{ margin: 0, ...style }}
-			data-testid={rest["data-testid"] ?? "orgami-masked-reveal"}
+			data-testid={rest["data-testid"] ?? "origami-masked-reveal"}
 		>
 			<LazyMotion features={domAnimation} strict>
 				{lines.map((line, i) => {

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Orgami Pro — standalone template packager (Phase 3A).
+ * Origami Pro — standalone template packager (Phase 3A).
  *
- * $149 lifetime buyers receive BOTH the registry items (@orgami-pro/<slug>)
+ * $149 lifetime buyers receive BOTH the registry items (@origami-pro/<slug>)
  * AND complete, ready-to-deploy Next.js starter projects. For every Class 3
  * Pro landing page manifest this script generates:
  *
@@ -13,7 +13,7 @@
  *  - dependencies are declared per-template (parsed from the copied sources);
  *    GSAP is NEVER vendored — consumers install it from npm (Standard License)
  *  - Tweakcn-compatible OKLCH CSS variables for light AND dark in globals.css
- *  - src/orgami.config.ts is the central knob set (accent, radius, uniforms)
+ *  - src/origami.config.ts is the central knob set (accent, radius, uniforms)
  *  - mandatory smoke gate: the kanso-dev template must pass `pnpm install`
  *    + `tsc --noEmit` + `next build` completely standalone (run with --smoke)
  */
@@ -141,7 +141,7 @@ function writeTemplate(spec: TemplateSpec, outDir: string): Array<{ path: string
 		rel("package.json"),
 		`${JSON.stringify(
 			{
-				name: `@orgami-pro/template-${spec.slug}`,
+				name: `@origami-pro/template-${spec.slug}`,
 				private: true,
 				version: "0.1.0",
 				packageManager: "pnpm@12.31.0",
@@ -211,7 +211,7 @@ function writeTemplate(spec: TemplateSpec, outDir: string): Array<{ path: string
 		'import type { NextConfig } from "next"\n\nconst nextConfig: NextConfig = {}\n\nexport default nextConfig\n',
 	)
 
-	// layout — injects orgami.config knobs as CSS variables
+	// layout — injects origami.config knobs as CSS variables
 	mkdirSync(rel("src/app"), { recursive: true })
 	mkdirSync(rel("src/components"), { recursive: true })
 	writeTemplateLayout(outDir)
@@ -228,19 +228,19 @@ export default function Home() {
 	// globals.css — Tweakcn-compatible OKLCH tokens, light + dark, obsidian default
 	writeFileSync(rel("src/app/globals.css"), TEMPLATE_GLOBALS_CSS)
 
-	// orgami.config.ts — central knobs
+	// origami.config.ts — central knobs
 	const accent = "#818CF8"
 	writeFileSync(
-		rel("src/orgami.config.ts"),
+		rel("src/origami.config.ts"),
 		`/**
- * Orgami template config — the single place to retune the theme.
+ * Origami template config — the single place to retune the theme.
  *
  * These values feed the CSS variables injected in src/app/layout.tsx.
- * Colors are token-agnostic: swap any value and every Orgami component
+ * Colors are token-agnostic: swap any value and every Origami component
  * (plus the landing page) follows, including shader poster colors that
- * read --orgami-accent at mount.
+ * read --origami-accent at mount.
  */
-export const orgamiConfig = {
+export const origamiConfig = {
         /** signature preset: "obsidian" | "paper" | "sapphire" | "glacier" */
         preset: "obsidian",
         /** accent used for CTAs, specular edges and shader highlights */
@@ -258,7 +258,7 @@ export const orgamiConfig = {
         },
 } as const
 
-export type OrgamiConfig = typeof orgamiConfig
+export type OrigamiConfig = typeof origamiConfig
 `,
 	)
 
@@ -282,24 +282,24 @@ function writeTemplateLayout(outDir: string) {
 	const L = (line: string) => line
 	const layout = [
 		L('import type { Metadata } from "next"'),
-		L('import { orgamiConfig } from "@/orgami.config"'),
+		L('import { origamiConfig } from "@/origami.config"'),
 		L('import "./globals.css"'),
 		L(""),
 		L("export const metadata: Metadata = {"),
-		L('\ttitle: "Orgami Pro Template",'),
-		L('\tdescription: "Standalone Orgami Pro landing page template.",'),
+		L('\ttitle: "Origami Pro Template",'),
+		L('\tdescription: "Standalone Origami Pro landing page template.",'),
 		L("}"),
 		L(""),
-		L("/** orgami knobs injected as CSS variables before any component renders */"),
-		L("const orgamiVars = {"),
-		L('\t"--orgami-accent": orgamiConfig.accent.value,'),
-		L('\t"--orgami-radius": orgamiConfig.radius + "rem",'),
+		L("/** origami knobs injected as CSS variables before any component renders */"),
+		L("const origamiVars = {"),
+		L('\t"--origami-accent": origamiConfig.accent.value,'),
+		L('\t"--origami-radius": origamiConfig.radius + "rem",'),
 		L("} as React.CSSProperties"),
 		L(""),
 		L("export default function RootLayout({ children }: { children: React.ReactNode }) {"),
 		L("\treturn ("),
 		L('\t\t<html lang="en" className="dark">'),
-		L("\t\t\t<body style={orgamiVars}>{children}</body>"),
+		L("\t\t\t<body style={origamiVars}>{children}</body>"),
 		L("\t\t</html>"),
 		L("\t)"),
 		L("}"),
@@ -307,7 +307,7 @@ function writeTemplateLayout(outDir: string) {
 	writeFileSync(p, `${layout}\n`)
 }
 
-const TEMPLATE_GLOBALS_CSS = `/* Orgami Pro template — Tweakcn-compatible OKLCH tokens (light + dark). */
+const TEMPLATE_GLOBALS_CSS = `/* Origami Pro template — Tweakcn-compatible OKLCH tokens (light + dark). */
 @import "tailwindcss";
 
 :root, .dark {
@@ -330,10 +330,10 @@ const TEMPLATE_GLOBALS_CSS = `/* Orgami Pro template — Tweakcn-compatible OKLC
         --input: rgba(255, 255, 255, 0.10);
         --ring: oklch(0.62 0.19 268);
         --radius: 0.75rem;
-        /* orgami signature tokens (overridden by src/orgami.config.ts at runtime) */
-        --orgami-accent: #818CF8;
-        --orgami-accent-ring: #38BDF8;
-        --orgami-accent-foreground: #06070A;
+        /* origami signature tokens (overridden by src/origami.config.ts at runtime) */
+        --origami-accent: #818CF8;
+        --origami-accent-ring: #38BDF8;
+        --origami-accent-foreground: #06070A;
 }
 
 /* Archival Paper polarity — add class="light" on <html> or flip at runtime */
@@ -397,7 +397,7 @@ body {
 
 function TEMPLATE_README(spec: TemplateSpec, deps: string[], gsapUsed: boolean): string {
 	const depLines = deps.map((d) => `- \`${d}@${VERSIONS[d]}\``).join("\n")
-	return `# ${spec.manifest.title} — Orgami Pro standalone template
+	return `# ${spec.manifest.title} — Origami Pro standalone template
 
 ${spec.manifest.description}
 
@@ -418,14 +418,14 @@ pnpm build
 ## What's inside
 
 - \`src/components/${spec.slug}.tsx\` — the full landing page (self-contained block)
-- \`src/components/*.tsx\` — the Orgami free components the page composes (MIT)
+- \`src/components/*.tsx\` — the Origami free components the page composes (MIT)
 - \`src/app/globals.css\` — Tweakcn-compatible OKLCH tokens, light + dark polarity
-- \`src/orgami.config.ts\` — central knobs (accent, radius, shader uniforms)
+- \`src/origami.config.ts\` — central knobs (accent, radius, shader uniforms)
 
 ## Theming
 
-Every Orgami component reads CSS variables (\`--card\`, \`--orgami-accent\`, …), so the
-page retunes instantly when you edit \`src/orgami.config.ts\` (accent, radius) or the
+Every Origami component reads CSS variables (\`--card\`, \`--origami-accent\`, …), so the
+page retunes instantly when you edit \`src/origami.config.ts\` (accent, radius) or the
 tokens in \`globals.css\` — paste any Tweakcn export and it keeps working.
 
 ## Dependencies
@@ -434,10 +434,10 @@ ${depLines}
 
 ## License
 
-- Orgami Pro components: commercial license — active $149 lifetime license required.
+- Origami Pro components: commercial license — active $149 lifetime license required.
   You may use them in unlimited client and commercial projects; do not resell or
   redistribute the source itself.
-${gsapUsed ? "- GSAP: installed from npm at runtime, NEVER bundled in this repository — GSAP is used under the GSAP Standard License (https://gsap.com/pricing/). Free for production use; join Club GSAP for bonus plugins.\n" : ""}- Orgami free components (\`src/components\` except the page): MIT.
+${gsapUsed ? "- GSAP: installed from npm at runtime, NEVER bundled in this repository — GSAP is used under the GSAP Standard License (https://gsap.com/pricing/). Free for production use; join Club GSAP for bonus plugins.\n" : ""}- Origami free components (\`src/components\` except the page): MIT.
 
 ## Deploy
 
@@ -449,7 +449,7 @@ pnpm dlx vercel
 pnpm build && pnpm dlx wrangler pages deploy .next --project-name ${spec.slug}
 \`\`\`
 
-Questions: https://orgami.paragon.et — docs & isolated previews for every item.
+Questions: https://origami.paragon.et — docs & isolated previews for every item.
 `
 }
 
@@ -475,9 +475,9 @@ for (const spec of specs) {
 	const outDir = join(outRoot, spec.slug)
 	mkdirSync(outDir, { recursive: true })
 	const sources = writeTemplate(spec, outDir)
-	writeFileSync(join(outDir, "src/components/.orgami-sources.txt"), sources.map((s) => s.path).join("\n"))
+	writeFileSync(join(outDir, "src/components/.origami-sources.txt"), sources.map((s) => s.path).join("\n"))
 	console.log(
-		`template built: dist/templates/${spec.slug} (${sources.length} orgami sources, page ${basename(spec.pageFile)})`,
+		`template built: dist/templates/${spec.slug} (${sources.length} origami sources, page ${basename(spec.pageFile)})`,
 	)
 	built.push(spec.slug)
 }

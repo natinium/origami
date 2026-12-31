@@ -33,9 +33,13 @@ export function Navbar({ onOpenSearch }: { onOpenSearch?: () => void }) {
 			data-testid="navbar"
 		>
 			<nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5">
-				<Link href="/" className="inline-flex items-center gap-2 font-semibold tracking-tight" aria-label="Orgami home">
+				<Link
+					href="/"
+					className="inline-flex items-center gap-2 font-semibold tracking-tight"
+					aria-label="Origami home"
+				>
 					<FoldMark />
-					<span>Orgami</span>
+					<span>Origami</span>
 					<span className="ml-1 hidden rounded-full border border-border px-2 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline">
 						shadcn-native
 					</span>
@@ -64,7 +68,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch?: () => void }) {
 					<Link
 						href="/docs#pricing"
 						className="ml-1 hidden items-center rounded-full px-4 py-1.5 text-sm font-semibold sm:inline-flex"
-						style={{ background: "var(--orgami-accent)", color: "#06070A" }}
+						style={{ background: "var(--origami-accent)", color: "#06070A" }}
 					>
 						Pro — $149
 					</Link>

@@ -67,7 +67,7 @@ export const CLI_INSTALL = (item: ManifestItem, pm: "pnpm" | "npm" | "yarn" | "b
 				: pm === "bun"
 					? "bunx --bun shadcn@latest add"
 					: "pnpm dlx shadcn@latest add"
-	if (item.tier === "pro") return `${add} @orgami-pro/${item.name}`
+	if (item.tier === "pro") return `${add} @origami-pro/${item.name}`
 	const style = item.class === 2 ? " (radix: /r/free/radix)" : ""
-	return `${add} @orgami/${item.name}${style}`
+	return `${add} @origami/${item.name}${style}`
 }

@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -66,7 +66,7 @@ export function FoldCard({ title, body, eyebrow, foldDepth = 30, href, className
 				cursor: href ? "pointer" : "default",
 				...style,
 			}}
-			data-testid={rest["data-testid"] ?? "orgami-fold-card"}
+			data-testid={rest["data-testid"] ?? "origami-fold-card"}
 			{...Object.fromEntries(Object.entries(rest).filter(([k]) => k !== "data-testid"))}
 		>
 			{/* specular spotlight */}
@@ -76,7 +76,7 @@ export function FoldCard({ title, body, eyebrow, foldDepth = 30, href, className
 					position: "absolute",
 					inset: 0,
 					pointerEvents: "none",
-					background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, color-mix(in oklab, var(--orgami-accent, #818CF8) 22%, transparent), transparent 70%)`,
+					background: `radial-gradient(420px circle at ${pos.x}% ${pos.y}%, color-mix(in oklab, var(--origami-accent, #818CF8) 22%, transparent), transparent 70%)`,
 					opacity: hover ? 1 : 0.35,
 					transition: "opacity 240ms ease",
 				}}
@@ -94,7 +94,7 @@ export function FoldCard({ title, body, eyebrow, foldDepth = 30, href, className
 							height: 2,
 							width: "42%",
 							transformOrigin: "top center",
-							background: "linear-gradient(90deg, var(--orgami-accent, #818CF8), transparent)",
+							background: "linear-gradient(90deg, var(--origami-accent, #818CF8), transparent)",
 							transform: `rotateX(${tilt}deg) translateY(${foldShift}px)`,
 							transition: reduced ? "none" : "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
 						}}
@@ -134,7 +134,7 @@ export function FoldCard({ title, body, eyebrow, foldDepth = 30, href, className
 		<a
 			href={href}
 			style={{ textDecoration: "none", color: "inherit", display: "block", borderRadius: 16 }}
-			data-orgami-fold-link
+			data-origami-fold-link
 		>
 			{inner}
 		</a>

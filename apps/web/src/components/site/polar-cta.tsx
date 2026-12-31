@@ -52,10 +52,10 @@ export function PolarCheckoutButton({ className, label }: { className?: string; 
 				className={
 					className ?? "inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
 				}
-				style={className ? undefined : { background: "var(--orgami-accent)", color: "#06070A" }}
+				style={className ? undefined : { background: "var(--origami-accent)", color: "#06070A" }}
 				data-testid="polar-checkout"
 			>
-				{label ?? "Get Orgami Pro — $149 lifetime"}
+				{label ?? "Get Origami Pro — $149 lifetime"}
 			</button>
 			{status === "fallback" ? (
 				<span className="font-mono text-[11px] leading-relaxed text-muted-foreground" data-testid="polar-fallback">

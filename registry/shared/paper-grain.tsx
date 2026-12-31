@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -72,7 +72,7 @@ export function PaperGrain({
 		<div
 			className={className}
 			aria-hidden={children ? undefined : true}
-			data-testid={rest["data-testid"] ?? "orgami-paper-grain"}
+			data-testid={rest["data-testid"] ?? "origami-paper-grain"}
 			style={
 				surface
 					? {

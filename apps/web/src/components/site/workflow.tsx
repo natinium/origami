@@ -73,9 +73,9 @@ function Step({ n, title, body }: { n: string; title: string; body: string }) {
 	return (
 		<div
 			className="grid gap-2 border-l-2 border-border pl-5"
-			style={{ borderLeftColor: "color-mix(in oklab, var(--orgami-accent) 40%, var(--border))" }}
+			style={{ borderLeftColor: "color-mix(in oklab, var(--origami-accent) 40%, var(--border))" }}
 		>
-			<span className="tabular font-mono text-xs" style={{ color: "var(--orgami-accent-ink)" }}>
+			<span className="tabular font-mono text-xs" style={{ color: "var(--origami-accent-ink)" }}>
 				{n}
 			</span>
 			<h3 className="text-lg font-semibold tracking-tight">{title}</h3>
@@ -115,8 +115,8 @@ function Slider({
 				value={value}
 				onChange={(e) => onChange(Number(e.target.value))}
 				data-testid={testid}
-				className="h-1.5 cursor-pointer appearance-none rounded-full bg-accent accent-[var(--orgami-accent)]"
-				style={{ accentColor: "var(--orgami-accent)" }}
+				className="h-1.5 cursor-pointer appearance-none rounded-full bg-accent accent-[var(--origami-accent)]"
+				style={{ accentColor: "var(--origami-accent)" }}
 			/>
 		</label>
 	)
@@ -170,7 +170,7 @@ export function Showreel() {
 					</div>
 					<div
 						className="pointer-events-none absolute inset-y-0"
-						style={{ left: `${t * 100}%`, width: 2, background: "var(--orgami-accent)" }}
+						style={{ left: `${t * 100}%`, width: 2, background: "var(--origami-accent)" }}
 					/>
 				</div>
 				<p className="mt-3 text-center font-mono text-xs text-muted-foreground">

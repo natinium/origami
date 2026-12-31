@@ -9,15 +9,15 @@
  */
 
 export const FREE_HEADER = `/**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */`
 
 export const PRO_HEADER = `/**
- * Orgami Pro — Commercial License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
- * Requires an active Orgami Pro license ($149 lifetime). Not for redistribution.
+ * Origami Pro — Commercial License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
+ * Requires an active Origami Pro license ($149 lifetime). Not for redistribution.
  * This source is private — it must never appear in a public repository or build.
  */`
 

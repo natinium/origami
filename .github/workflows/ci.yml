@@ -62,7 +62,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
-      - run: pnpm --filter @orgami/web build
+      - run: pnpm --filter @origami/web build
       - name: Verify export artifacts
         run: |
           test -f apps/web/out/404.html
@@ -102,10 +102,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
-      - run: pnpm --filter @orgami/web build
-      - run: pnpm --filter @orgami/web exec playwright install chromium --with-deps
+      - run: pnpm --filter @origami/web build
+      - run: pnpm --filter @origami/web exec playwright install chromium --with-deps
       - name: Serve static export
         run: |
           node apps/web/scripts/serve.mjs apps/web/out 4173 &
           sleep 1
-      - run: pnpm --filter @orgami/web exec playwright test
+      - run: pnpm --filter @origami/web exec playwright test

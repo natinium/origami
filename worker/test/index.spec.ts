@@ -34,7 +34,7 @@ async function sha256Hex(input: string): Promise<string> {
 	return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")
 }
 
-describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
+describe("worker routing (x-origami-worker proof + static passthrough)", () => {
 	test("health returns ok + bundle storage + awaiting polar", async () => {
 		const res = await SELF.fetch("http://example.com/api/health")
 		expect(res.status).toBe(200)
@@ -46,7 +46,7 @@ describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
 
 	test("static asset responses carry no worker header (assets serve first)", async () => {
 		const res = await SELF.fetch("http://example.com/404.html")
-		expect(res.headers.get("x-orgami-worker")).toBeNull()
+		expect(res.headers.get("x-origami-worker")).toBeNull()
 	})
 
 	test("theme.json emits a registry:theme item honoring query params", async () => {
@@ -55,7 +55,7 @@ describe("worker routing (x-orgami-worker proof + static passthrough)", () => {
 		const item = (await res.json()) as { type: string; cssVars: { theme: Record<string, string> } }
 		expect(item.type).toBe("registry:theme")
 		expect(item.cssVars.theme.radius).toBe("0.5rem")
-		expect(item.cssVars.theme["orgami-accent"]).toBe("#E84D24")
+		expect(item.cssVars.theme["origami-accent"]).toBe("#E84D24")
 	})
 
 	test("theme.json defaults are obsidian/sapphire/0.625", async () => {
@@ -73,7 +73,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 	test("no auth → 401 JSON, no redirect, worker-owned", async () => {
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json")
 		expect(res.status).toBe(401)
-		expect(res.headers.get("x-orgami-worker")).toBe("hit")
+		expect(res.headers.get("x-origami-worker")).toBe("hit")
 		expect(res.headers.get("location")).toBeNull()
 		const body = (await res.json()) as Record<string, unknown>
 		expect(body.error).toBe("unauthorized")
@@ -81,7 +81,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 
 	test("unknown key without polar org → 401 with polar_not_configured detail (never fake-grant)", async () => {
 		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST" },
 		})
 		// HTTP surface normalizes the internal 503 into 401 — never leaks config state
 		expect(res.status).toBe(401)
@@ -91,10 +91,10 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 	})
 
 	test("cached license → item served (auth path proven without live Polar)", async () => {
-		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		const hash = await sha256Hex("ORIGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		const res = await SELF.fetch("http://example.com/r/pro/base/refraction-hero.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		if (!bundleHasItems) {
 			// public CI: empty pro bundle → authenticated 404, never a leak, never a redirect
@@ -109,24 +109,24 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 	})
 
 	test("flat URL form serves base style (components.json default)", async () => {
-		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		const hash = await sha256Hex("ORIGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		const res = await SELF.fetch("http://example.com/r/pro/refraction-hero.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		expect(res.status).toBe(bundleHasItems ? 200 : 404)
 	})
 
-	test("styles/{style}/ mapping: new-york → radix, orgami-base → base", async () => {
-		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+	test("styles/{style}/ mapping: new-york → radix, origami-base → base", async () => {
+		const hash = await sha256Hex("ORIGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		const expected = bundleHasItems ? 200 : 404
 		const radix = await SELF.fetch("http://example.com/r/pro/styles/new-york/refraction-hero.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		expect(radix.status).toBe(expected)
-		const base = await SELF.fetch("http://example.com/r/pro/styles/orgami-base/refraction-hero.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		const base = await SELF.fetch("http://example.com/r/pro/styles/origami-base/refraction-hero.json", {
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		expect(base.status).toBe(expected)
 	})
@@ -140,7 +140,7 @@ describe("pro registry gate — zero redirects, strict JSON", () => {
 		]) {
 			const res = await SELF.fetch(`http://example.com${path}`)
 			expect(res.status).toBe(404)
-			expect(res.headers.get("x-orgami-worker")).toBe("hit")
+			expect(res.headers.get("x-origami-worker")).toBe("hit")
 			expect(res.headers.get("location")).toBeNull()
 			expect(await res.json()).toHaveProperty("error")
 		}
@@ -156,7 +156,7 @@ describe("unit — proItemKey mapping", () => {
 			style: "radix",
 			name: "refraction-hero",
 		})
-		expect(proItemKey("/r/pro/styles/orgami-base/refraction-hero.json")).toEqual({
+		expect(proItemKey("/r/pro/styles/origami-base/refraction-hero.json")).toEqual({
 			style: "base",
 			name: "refraction-hero",
 		})
@@ -171,9 +171,9 @@ describe("unit — checkLicense", () => {
 
 	test("valid polar response → ok and cached (memory)", async () => {
 		const envMock = { POLAR_ORG_ID: "org_test" }
-		const r1 = await checkLicense("ORGAMI-GOOD", envMock, fetchOk)
+		const r1 = await checkLicense("ORIGAMI-GOOD", envMock, fetchOk)
 		expect(r1.ok).toBe(true)
-		const r2 = await checkLicense("ORGAMI-GOOD", envMock, (async () => {
+		const r2 = await checkLicense("ORIGAMI-GOOD", envMock, (async () => {
 			throw new Error("should not be called")
 		}) as unknown as typeof fetch)
 		expect(r2.ok).toBe(true)
@@ -181,13 +181,13 @@ describe("unit — checkLicense", () => {
 	})
 
 	test("404 from polar → 401 invalid", async () => {
-		const r = await checkLicense("ORGAMI-REVOKED", { POLAR_ORG_ID: "org_test" }, fetch404)
+		const r = await checkLicense("ORIGAMI-REVOKED", { POLAR_ORG_ID: "org_test" }, fetch404)
 		expect(r.ok).toBe(false)
 		expect(r.status).toBe(401)
 	})
 
 	test("missing POLAR_ORG_ID → 503 polar_not_configured (never fake-grant)", async () => {
-		const r = await checkLicense("ORGAMI-ANY", { POLAR_ORG_ID: undefined }, fetchOk)
+		const r = await checkLicense("ORIGAMI-ANY", { POLAR_ORG_ID: undefined }, fetchOk)
 		expect(r.ok).toBe(false)
 		expect(r.status).toBe(503)
 		expect(r.detail).toBe("polar_not_configured")
@@ -272,13 +272,13 @@ describe("phase 3A/3B — 12-item pro catalog + KV-first item resolution", () =>
 		expect(noKey.status).toBe(401)
 		expect(noKey.headers.get("location")).toBeNull()
 
-		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		const hash = await sha256Hex("ORIGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		const baseRes = await SELF.fetch("http://example.com/r/pro/base/kanso-dev.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		const radixRes = await SELF.fetch("http://example.com/r/pro/radix/kanso-dev.json", {
-			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 		})
 		if (!bundleHasItems) {
 			expect(baseRes.status).toBe(404)
@@ -295,11 +295,11 @@ describe("phase 3A/3B — 12-item pro catalog + KV-first item resolution", () =>
 
 	test("every phase 3A/3B pro slug passes the gated 200 path (founder checkout)", async () => {
 		if (!bundleHasItems) return // public CI: honest skip
-		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		const hash = await sha256Hex("ORIGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
 		for (const name of ALL_PAGES) {
 			const res = await SELF.fetch(`http://example.com/r/pro/base/${name}.json`, {
-				headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+				headers: { Authorization: "Bearer ORIGAMI-TEST-VALID" },
 			})
 			expect(res.status, `${name} should serve with a valid license`).toBe(200)
 		}

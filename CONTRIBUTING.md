@@ -1,6 +1,6 @@
-# Contributing to Orgami
+# Contributing to Origami
 
-Thanks for helping build Orgami. This repo follows a strict but simple workflow.
+Thanks for helping build Origami. This repo follows a strict but simple workflow.
 
 ## Setup
 

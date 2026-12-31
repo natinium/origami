@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-/** Orgami theme toggle — dark "Obsidian Fold" default, light "Archival Paper". */
+/** Origami theme toggle — dark "Obsidian Fold" default, light "Archival Paper". */
 export function ThemeToggle({ className }: { className?: string }) {
 	const [dark, setDark] = useState(true)
 
@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 		setDark(next)
 		document.documentElement.classList.toggle("dark", next)
 		try {
-			localStorage.setItem("orgami-theme", next ? "dark" : "light")
+			localStorage.setItem("origami-theme", next ? "dark" : "light")
 		} catch {
 			/* private mode */
 		}
@@ -54,21 +54,21 @@ export function ThemeToggle({ className }: { className?: string }) {
 	)
 }
 
-/** Fold emblem — the Orgami paper-fold mark. */
+/** Fold emblem — the Origami paper-fold mark. */
 export function FoldMark({ size = 20, className }: { size?: number; className?: string }) {
 	return (
 		<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={className}>
 			<path
 				d="M4 4h10l6 6v10H10l-6-6V4z"
 				fill="none"
-				stroke="var(--orgami-accent)"
+				stroke="var(--origami-accent)"
 				strokeWidth="1.6"
 				strokeLinejoin="round"
 			/>
 			<path
 				d="M14 4v6h6"
 				fill="none"
-				stroke="var(--orgami-accent)"
+				stroke="var(--origami-accent)"
 				strokeWidth="1.1"
 				opacity="0.65"
 				strokeLinejoin="round"
@@ -76,7 +76,7 @@ export function FoldMark({ size = 20, className }: { size?: number; className?: 
 			<path
 				d="M4 14l6 6"
 				fill="none"
-				stroke="var(--orgami-accent)"
+				stroke="var(--origami-accent)"
 				strokeWidth="1.1"
 				opacity="0.4"
 				strokeLinejoin="round"

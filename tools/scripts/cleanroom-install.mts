@@ -7,13 +7,13 @@
  *                        static export, then `tsc --noEmit` + `next build`
  *   B. radix consumer  — same items via /r/free/radix/… (radix-ui variant)
  *   C. pro consumer    — kanso-dev via LOCAL `wrangler dev` /r/pro with the
- *                        seeded KV license cache (Bearer ORGAMI-LOCAL-DEV),
+ *                        seeded KV license cache (Bearer ORIGAMI-LOCAL-DEV),
  *                        then `tsc --noEmit` + `next build`
  *
  * Prereqs (run from repo root):
- *   pnpm registry:build && pnpm --filter @orgami/web build
+ *   pnpm registry:build && pnpm --filter @origami/web build
  *   node tools/scripts/seed-local-kv.mts          (pro consumer only)
- *   pnpm --filter @orgami/worker exec wrangler dev --config wrangler.dev.jsonc --port 8787
+ *   pnpm --filter @origami/worker exec wrangler dev --config wrangler.dev.jsonc --port 8787
  *      (or: pnpm serve — starts worker after seeding)
  */
 import { spawn, spawnSync } from "node:child_process"
@@ -27,11 +27,11 @@ if (!existsSync(join(ROOT, "pnpm-workspace.yaml"))) {
 	process.exit(1)
 }
 
-const SHADCN = process.env.ORGAMI_SHADCN_VERSION ?? "4.24.1"
+const SHADCN = process.env.ORIGAMI_SHADCN_VERSION ?? "4.24.1"
 const STATIC_PORT = 8791
 const STATIC_URL = `http://127.0.0.1:${STATIC_PORT}`
-const WORKER_URL = process.env.ORGAMI_LOCAL_WORKER_URL ?? "http://127.0.0.1:8787"
-const LICENSE_KEY = "ORGAMI-LOCAL-DEV"
+const WORKER_URL = process.env.ORIGAMI_LOCAL_WORKER_URL ?? "http://127.0.0.1:8787"
+const LICENSE_KEY = "ORIGAMI-LOCAL-DEV"
 
 const NEW_FREE = ["magnification-dock", "fold-tabs", "split-compare", "platinum-mesh"]
 
@@ -94,16 +94,16 @@ function scaffold(dir: string, opts: ScaffoldOpts) {
 	mkdirSyncShim(join(dir, "components"))
 
 	const registries: Record<string, unknown> = {
-		"@orgami": { url: `${STATIC_URL}/r/free/{name}.json` },
+		"@origami": { url: `${STATIC_URL}/r/free/{name}.json` },
 	}
 	if (opts.style === "radix") {
-		registries["@orgami"] = { url: `${STATIC_URL}/r/free/radix/{name}.json` }
+		registries["@origami"] = { url: `${STATIC_URL}/r/free/radix/{name}.json` }
 	}
 	if (opts.style === "pro") {
-		// pages declare FREE registryDependencies (@orgami/…) alongside the pro
+		// pages declare FREE registryDependencies (@origami/…) alongside the pro
 		// item — both registries must be resolvable in the same consumer
-		registries["@orgami"] = { url: `${STATIC_URL}/r/free/{name}.json` }
-		registries["@orgami-pro"] = {
+		registries["@origami"] = { url: `${STATIC_URL}/r/free/{name}.json` }
+		registries["@origami-pro"] = {
 			url: `${WORKER_URL}/r/pro/{name}.json`,
 			headers: { Authorization: `Bearer ${LICENSE_KEY}` },
 		}
@@ -199,7 +199,7 @@ function scaffold(dir: string, opts: ScaffoldOpts) {
 	)
 	writeFileSync(
 		join(dir, "src/app/globals.css"),
-		'@import "tailwindcss";\n\n:root {\n\t--background: #06070A;\n\t--foreground: #FAFAFA;\n\t--card: #0B0D13;\n\t--border: rgba(255, 255, 255, 0.08);\n\t--muted-foreground: #8E95A5;\n\t--orgami-accent: #818CF8;\n\t--orgami-accent-ring: #38BDF8;\n\t--radius: 0.75rem;\n}\n\n@theme inline {\n\t--color-background: var(--background);\n\t--color-foreground: var(--foreground);\n\t--color-card: var(--card);\n\t--color-border: var(--border);\n\t--color-muted-foreground: var(--muted-foreground);\n}\n\nbody {\n\tbackground: var(--background);\n\tcolor: var(--foreground);\n}\n',
+		'@import "tailwindcss";\n\n:root {\n\t--background: #06070A;\n\t--foreground: #FAFAFA;\n\t--card: #0B0D13;\n\t--border: rgba(255, 255, 255, 0.08);\n\t--muted-foreground: #8E95A5;\n\t--origami-accent: #818CF8;\n\t--origami-accent-ring: #38BDF8;\n\t--radius: 0.75rem;\n}\n\n@theme inline {\n\t--color-background: var(--background);\n\t--color-foreground: var(--foreground);\n\t--color-card: var(--card);\n\t--color-border: var(--border);\n\t--color-muted-foreground: var(--muted-foreground);\n}\n\nbody {\n\tbackground: var(--background);\n\tcolor: var(--foreground);\n}\n',
 	)
 	writeFileSync(
 		join(dir, "src/app/layout.tsx"),
@@ -222,8 +222,8 @@ async function consumerGate(
 	pageBody: string,
 	extraDeps: string[],
 ) {
-	const dir = mkdtempSync(join(tmpdir(), `orgami-cleanroom-${style}-`))
-	process.env.ORGAMI_SMOKE_KEEP ??= "0"
+	const dir = mkdtempSync(join(tmpdir(), `origami-cleanroom-${style}-`))
+	process.env.ORIGAMI_SMOKE_KEEP ??= "0"
 	scaffold(dir, { style, extraDeps })
 	try {
 		// install base deps once
@@ -231,7 +231,7 @@ async function consumerGate(
 		// shadcn add — URLs for static, namespaced names for pro
 		const addArgs =
 			style === "pro"
-				? items.map((i) => `@orgami-pro/${i}`)
+				? items.map((i) => `@origami-pro/${i}`)
 				: items.map((i) => `${STATIC_URL}/r/free${style === "radix" ? "/radix" : ""}/${i}.json`)
 		sh("pnpm", ["dlx", `shadcn@${SHADCN}`, "add", ...addArgs, "--yes", "--overwrite"], dir, { stdio: "pipe" })
 		for (const item of items) {
@@ -250,13 +250,13 @@ async function consumerGate(
 		cleanupFns.pop() // keep this consumer dir for debugging
 		return
 	}
-	if (process.env.ORGAMI_CLEANROOM_KEEP !== "1") rmSync(dir, { recursive: true, force: true })
+	if (process.env.ORIGAMI_CLEANROOM_KEEP !== "1") rmSync(dir, { recursive: true, force: true })
 }
 
 const main = async () => {
 	const staticUp = await waitFor(`${STATIC_URL}/r/free/platinum-mesh.json`)
 	if (!staticUp) {
-		console.error("✗ static registry server failed to start (run pnpm --filter @orgami/web build first)")
+		console.error("✗ static registry server failed to start (run pnpm --filter @origami/web build first)")
 		process.exit(1)
 	}
 

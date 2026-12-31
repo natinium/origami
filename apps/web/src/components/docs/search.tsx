@@ -86,7 +86,7 @@ export function SearchModal({
 									<span className="font-medium">{r.title}</span>
 									<span
 										className="ml-auto rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase"
-										style={{ color: r.tier === "pro" ? "var(--orgami-accent)" : "var(--muted-foreground)" }}
+										style={{ color: r.tier === "pro" ? "var(--origami-accent)" : "var(--muted-foreground)" }}
 									>
 										{r.tier}
 									</span>

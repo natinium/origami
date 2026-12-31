@@ -8,7 +8,7 @@
 	"description": "Optical refraction hero: an ogl WebGL displacement stage bending the page gradient behind oversized display type, mounted inside <ShaderStage> with poster fallback. Pro-only (delivered via the Bearer-gated registry).",
 	"category": "pro-shaders",
 	"dependencies": ["ogl@1.0.11"],
-	"registryDependencies": ["@orgami/shader-stage"],
+	"registryDependencies": ["@origami/shader-stage"],
 	"files": [
 		{
 			"path": "registry/pro/refraction-hero.tsx",
@@ -16,6 +16,6 @@
 			"target": ""
 		}
 	],
-	"aiPrompt": "Render <RefractionHero eyebrow=\"Orgami Pro\" title=\"Bend light, not budgets\" /> for the optical refraction hero. WebGL (ogl) mounts only inside <ShaderStage>; a static poster renders off-view and under reduced-motion.",
+	"aiPrompt": "Render <RefractionHero eyebrow=\"Origami Pro\" title=\"Bend light, not budgets\" /> for the optical refraction hero. WebGL (ogl) mounts only inside <ShaderStage>; a static poster renders off-view and under reduced-motion.",
 	"demoPath": "registry/pro/demos/refraction-hero.demo.tsx"
 }

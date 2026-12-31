@@ -40,7 +40,7 @@ if (base.length === 0) {
 	process.exit(1)
 }
 
-const wrangler = ["--filter", "@orgami/worker", "exec", "wrangler", "kv", "key", "put"]
+const wrangler = ["--filter", "@origami/worker", "exec", "wrangler", "kv", "key", "put"]
 const config = ["--config", "wrangler.dev.jsonc", "--local", "--binding", "REGISTRY_KV"]
 
 let count = 0
@@ -61,7 +61,7 @@ for (const f of radix) {
 // local smoke license — mirrors the workerd test harness: a KV-cached license
 // result (lic:<sha256(key)> = "1", TTL 600s) grants the /r/pro gate without a
 // live Polar round-trip. LOCAL DEV ONLY.
-const LOCAL_DEV_KEY = "ORGAMI-LOCAL-DEV"
+const LOCAL_DEV_KEY = "ORIGAMI-LOCAL-DEV"
 const hash = createHash("sha256").update(LOCAL_DEV_KEY).digest("hex")
 console.log(`kv put lic:${hash} (local dev license, TTL 600s)`)
 const licFile = join(ROOT, "build/.local-dev-license")

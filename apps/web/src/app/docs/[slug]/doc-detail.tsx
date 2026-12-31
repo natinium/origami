@@ -60,7 +60,7 @@ export function DocDetail({ slug }: { slug: string }) {
 						<h1 className="text-3xl font-bold tracking-tight">{item.title}</h1>
 						<span
 							className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] uppercase"
-							style={{ color: item.tier === "pro" ? "var(--orgami-accent-ink)" : "var(--muted-foreground)" }}
+							style={{ color: item.tier === "pro" ? "var(--origami-accent-ink)" : "var(--muted-foreground)" }}
 						>
 							{item.tier}
 						</span>
@@ -78,14 +78,14 @@ export function DocDetail({ slug }: { slug: string }) {
 					<div
 						className="grid gap-3 rounded-2xl border p-6"
 						style={{
-							borderColor: "color-mix(in oklab, var(--orgami-accent) 40%, var(--border))",
-							background: "color-mix(in oklab, var(--orgami-accent) 7%, var(--card))",
+							borderColor: "color-mix(in oklab, var(--origami-accent) 40%, var(--border))",
+							background: "color-mix(in oklab, var(--origami-accent) 7%, var(--card))",
 						}}
 						data-testid="pro-gate"
 					>
 						<h2 className="text-lg font-semibold tracking-tight">Pro item — source is gated</h2>
 						<p className="text-sm leading-relaxed text-muted-foreground">
-							Preview is a stylized poster. Unlock with your ORGAMI- license key to read source tabs and setup snippets
+							Preview is a stylized poster. Unlock with your ORIGAMI- license key to read source tabs and setup snippets
 							right here.
 						</p>
 						<div className="flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ export function DocDetail({ slug }: { slug: string }) {
 								type="button"
 								onClick={() => setUnlockOpen(true)}
 								className="rounded-full px-4 py-2 text-sm font-semibold"
-								style={{ background: "var(--orgami-accent)", color: "#06070A" }}
+								style={{ background: "var(--origami-accent)", color: "#06070A" }}
 								data-testid="pro-gate-unlock"
 							>
 								Unlock with license
@@ -184,7 +184,7 @@ export function DocDetail({ slug }: { slug: string }) {
 													step={c.step}
 													value={Number(controls[c.key])}
 													onChange={(e) => setControls((s) => ({ ...s, [c.key]: Number(e.target.value) }))}
-													style={{ accentColor: "var(--orgami-accent)" }}
+													style={{ accentColor: "var(--origami-accent)" }}
 													data-testid={`control-${c.key}`}
 												/>
 											) : (
@@ -372,7 +372,7 @@ function CopyBlock({
 			className="border-specular tabular w-full rounded-xl bg-card px-4 py-3 text-left font-mono text-xs transition-colors hover:bg-accent"
 			data-testid={testid}
 		>
-			<span className="select-none" style={{ color: "var(--orgami-accent-ink)" }}>
+			<span className="select-none" style={{ color: "var(--origami-accent-ink)" }}>
 				${" "}
 			</span>
 			{content}
@@ -422,7 +422,7 @@ function Sidebar({ slug }: { slug: string }) {
 					<span className="truncate">{i.title}</span>
 					<span
 						className="ml-2 shrink-0 font-mono text-[10px]"
-						style={{ color: i.tier === "pro" ? "var(--orgami-accent-ink)" : "var(--muted-foreground)" }}
+						style={{ color: i.tier === "pro" ? "var(--origami-accent-ink)" : "var(--muted-foreground)" }}
 					>
 						{i.tier}
 					</span>

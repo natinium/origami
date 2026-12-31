@@ -5,14 +5,14 @@
 	"variant": null,
 	"type": "registry:block",
 	"title": "Sable Commerce — Landing Page",
-	"description": "Luxury D2C & headless product flagship: warm editorial bone/paper light polarity, matte obsidian dark, paper-grain texture, bronze accent, serif display type. Lookbook hero with variant/finish swatch selector (layoutId ring), material split-compare zoom, spotlight collection cards, masked-reveal atelier story on grain, guarantee slab, and a slide-out shopping bag drawer with real quantity/subtotal math (AnimatePresence + layoutId). Motion via motion/react LazyMotion domMax — no GSAP. Token-aware light/dark; prefers-reduced-motion static. Installable as @orgami-pro/sable-commerce and as a standalone Next.js template.",
+	"description": "Luxury D2C & headless product flagship: warm editorial bone/paper light polarity, matte obsidian dark, paper-grain texture, bronze accent, serif display type. Lookbook hero with variant/finish swatch selector (layoutId ring), material split-compare zoom, spotlight collection cards, masked-reveal atelier story on grain, guarantee slab, and a slide-out shopping bag drawer with real quantity/subtotal math (AnimatePresence + layoutId). Motion via motion/react LazyMotion domMax — no GSAP. Token-aware light/dark; prefers-reduced-motion static. Installable as @origami-pro/sable-commerce and as a standalone Next.js template.",
 	"category": "pro-landing",
 	"dependencies": ["motion@15.0.3"],
 	"registryDependencies": [
-		"@orgami/paper-grain",
-		"@orgami/split-compare",
-		"@orgami/spotlight-card",
-		"@orgami/masked-reveal"
+		"@origami/paper-grain",
+		"@origami/split-compare",
+		"@origami/spotlight-card",
+		"@origami/masked-reveal"
 	],
 	"files": [{ "path": "registry/pro/pages/sable-commerce.tsx", "type": "registry:block", "target": "" }],
 	"demoPath": "registry/pro/demos/sable-commerce.demo.tsx",

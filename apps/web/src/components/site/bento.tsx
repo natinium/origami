@@ -33,14 +33,14 @@ function ScrollChart() {
 			<path
 				d={path}
 				fill="none"
-				stroke="var(--orgami-accent)"
+				stroke="var(--origami-accent)"
 				strokeWidth="2.5"
 				strokeDasharray={len}
 				strokeDashoffset={len * (1 - progress)}
 				data-testid="scroll-chart-progress"
 			/>
 			{progress > 0.98 ? (
-				<circle cx="500" cy="40" r="4.5" fill="var(--orgami-accent)">
+				<circle cx="500" cy="40" r="4.5" fill="var(--origami-accent)">
 					<title>shipped</title>
 				</circle>
 			) : null}
@@ -57,7 +57,7 @@ function BorderBeam() {
 				className="pointer-events-none absolute inset-0"
 				style={{
 					background:
-						"conic-gradient(from var(--beam-angle, 0deg), transparent 0 78%, var(--orgami-accent) 90%, transparent 100%)",
+						"conic-gradient(from var(--beam-angle, 0deg), transparent 0 78%, var(--origami-accent) 90%, transparent 100%)",
 					animation: "beam-spin 5s linear infinite",
 				}}
 			/>
@@ -102,7 +102,7 @@ function Dock() {
 							width: 40 + (hover === i ? 18 : hover !== null && Math.abs(hover - i) === 1 ? 9 : 0),
 							height: 40 + (hover === i ? 18 : hover !== null && Math.abs(hover - i) === 1 ? 9 : 0),
 							fontSize: 15,
-							color: hover === i ? "var(--orgami-accent)" : undefined,
+							color: hover === i ? "var(--origami-accent)" : undefined,
 						}}
 					/>
 				))}
@@ -127,9 +127,9 @@ function DateMatrix() {
 						key={c.day}
 						className="tabular inline-flex aspect-square items-center justify-center rounded-md border font-mono text-[10px]"
 						style={{
-							borderColor: c.today ? "var(--orgami-accent)" : "var(--border)",
-							color: c.today ? "var(--orgami-accent)" : c.weekend ? "var(--muted-foreground)" : "inherit",
-							background: c.today ? "color-mix(in oklab, var(--orgami-accent) 14%, transparent)" : undefined,
+							borderColor: c.today ? "var(--origami-accent)" : "var(--border)",
+							color: c.today ? "var(--origami-accent)" : c.weekend ? "var(--muted-foreground)" : "inherit",
+							background: c.today ? "color-mix(in oklab, var(--origami-accent) 14%, transparent)" : undefined,
 						}}
 					>
 						{c.day}
@@ -150,7 +150,7 @@ export function Bento() {
 					<FoldCard
 						eyebrow="bento · fold-card"
 						title="Every surface reads the theme engine"
-						body="Cards fold toward the pointer with a specular sweep. Install @orgami/fold-card and this exact card ships into your codebase — MIT, zero strings."
+						body="Cards fold toward the pointer with a specular sweep. Install @origami/fold-card and this exact card ships into your codebase — MIT, zero strings."
 						foldDepth={24}
 						data-testid="bento-fold-card"
 					/>

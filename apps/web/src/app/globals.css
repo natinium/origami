@@ -56,7 +56,7 @@
 }
 
 /* ============================================================
-   Orgami — "Archival Paper" (light, default via :root)
+   Origami — "Archival Paper" (light, default via :root)
    Warm unbleached paper in OKLCH, charcoal ink, hairline borders.
    ============================================================ */
 :root {
@@ -78,10 +78,10 @@
 	--border: oklch(0.88 0.008 95);
 	--input: oklch(0.86 0.01 95);
 	--ring: oklch(0.62 0.16 280);
-	--orgami-accent: #818cf8;
-	--orgami-accent-ring: #38bdf8;
+	--origami-accent: #818cf8;
+	--origami-accent-ring: #38bdf8;
 	/* darker accent for accent-colored TEXT on paper — keeps ~5:1 contrast */
-	--orgami-accent-ink: oklch(0.42 0.17 268);
+	--origami-accent-ink: oklch(0.42 0.17 268);
 	--radius: 0.625rem;
 	--sidebar: oklch(0.952 0.008 95);
 	--sidebar-foreground: oklch(0.235 0.005 80);
@@ -94,7 +94,7 @@
 }
 
 /* ============================================================
-   Orgami — "Obsidian Fold" (dark, site default)
+   Origami — "Obsidian Fold" (dark, site default)
    Matte obsidian #06070A, #0B0D13 panels, bone #FAFAFA text,
    muted #8E95A5, crisp 1px specular borders.
    ============================================================ */
@@ -117,9 +117,9 @@
 	--border: rgba(255, 255, 255, 0.08);
 	--input: rgba(255, 255, 255, 0.1);
 	--ring: #818cf8;
-	--orgami-accent: #818cf8;
-	--orgami-accent-ring: #38bdf8;
-	--orgami-accent-ink: #818cf8;
+	--origami-accent: #818cf8;
+	--origami-accent-ring: #38bdf8;
+	--origami-accent-ink: #818cf8;
 	--sidebar: #0b0d13;
 	--sidebar-foreground: #fafafa;
 	--sidebar-primary: #fafafa;
@@ -152,7 +152,7 @@
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	}
 	::selection {
-		background: color-mix(in oklab, var(--orgami-accent) 30%, transparent);
+		background: color-mix(in oklab, var(--origami-accent) 30%, transparent);
 	}
 }
 
@@ -176,7 +176,7 @@
 			175deg,
 			var(--foreground) 30%,
 			color-mix(in oklab, var(--foreground) 55%, transparent) 68%,
-			color-mix(in oklab, var(--orgami-accent) 60%, var(--background)) 100%
+			color-mix(in oklab, var(--origami-accent) 60%, var(--background)) 100%
 		);
 		-webkit-background-clip: text;
 		background-clip: text;
@@ -186,7 +186,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	/* visually hidden (a11y) */
-	.orgami-visually-hidden {
+	.origami-visually-hidden {
 		position: absolute;
 		width: 1px;
 		height: 1px;

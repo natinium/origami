@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -12,7 +12,7 @@
  * role="slider" handle (tabIndex 0, aria-valuenow, aria-valuetext) moved with
  * Left/Right arrows in 2% steps, Home/End to the extremes. Works for shader
  * before/after, UI states, or dark/light themes — both panes are arbitrary
- * React subtrees stacked full-bleed. Focus ring follows the orgami accent.
+ * React subtrees stacked full-bleed. Focus ring follows the origami accent.
  */
 import { useCallback, useId, useRef, useState } from "react"
 
@@ -113,7 +113,7 @@ export function SplitCompare({
 			onPointerCancel={() => {
 				dragging.current = false
 			}}
-			data-testid={rest["data-testid"] ?? "orgami-split-compare"}
+			data-testid={rest["data-testid"] ?? "origami-split-compare"}
 		>
 			{/* before pane (full) */}
 			<div style={{ position: "absolute", inset: 0 }}>{before}</div>
@@ -158,9 +158,9 @@ export function SplitCompare({
 					fontWeight: 600,
 					padding: "4px 8px",
 					borderRadius: 999,
-					border: "1px solid color-mix(in oklab, var(--orgami-accent, #818CF8) 40%, var(--border, transparent))",
+					border: "1px solid color-mix(in oklab, var(--origami-accent, #818CF8) 40%, var(--border, transparent))",
 					background: "color-mix(in oklab, var(--background, #06070A) 72%, transparent)",
-					color: "var(--orgami-accent, #818CF8)",
+					color: "var(--origami-accent, #818CF8)",
 				}}
 			>
 				{afterLabel}
@@ -176,8 +176,8 @@ export function SplitCompare({
 					left: `${percent}%`,
 					width: 2,
 					marginLeft: -1,
-					background: "var(--orgami-accent, #818CF8)",
-					boxShadow: "0 0 14px color-mix(in oklab, var(--orgami-accent, #818CF8) 55%, transparent)",
+					background: "var(--origami-accent, #818CF8)",
+					boxShadow: "0 0 14px color-mix(in oklab, var(--origami-accent, #818CF8) 55%, transparent)",
 				}}
 			/>
 
@@ -205,7 +205,7 @@ export function SplitCompare({
 					placeItems: "center",
 					cursor: "ew-resize",
 					outline: "none",
-					border: "1px solid color-mix(in oklab, var(--orgami-accent, #818CF8) 55%, var(--border, transparent))",
+					border: "1px solid color-mix(in oklab, var(--origami-accent, #818CF8) 55%, var(--border, transparent))",
 					background: "color-mix(in oklab, var(--background, #06070A) 80%, transparent)",
 					backdropFilter: "blur(4px)",
 					fontSize: 14,
@@ -214,12 +214,12 @@ export function SplitCompare({
 				}}
 				onFocus={(e) => {
 					e.currentTarget.style.boxShadow =
-						"0 0 0 3px color-mix(in oklab, var(--orgami-accent, #818CF8) 35%, transparent)"
+						"0 0 0 3px color-mix(in oklab, var(--origami-accent, #818CF8) 35%, transparent)"
 				}}
 				onBlur={(e) => {
 					e.currentTarget.style.boxShadow = "none"
 				}}
-				data-testid="orgami-split-compare-handle"
+				data-testid="origami-split-compare-handle"
 			>
 				↔
 			</div>

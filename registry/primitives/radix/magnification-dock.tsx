@@ -1,12 +1,12 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
 
 /**
- * Magnification Dock — Radix variant (orgami-radix style).
+ * Magnification Dock — Radix variant (origami-radix style).
  * Signature-identical to registry/primitives/base/magnification-dock.tsx.
  *
  * Floating glass dock with spring neighbor magnification (motion/react
@@ -100,17 +100,17 @@ function DockItemButton({
 						border:
 							"1px solid " +
 							(active
-								? "color-mix(in oklab, var(--orgami-accent, #818CF8) 55%, var(--border, transparent))"
+								? "color-mix(in oklab, var(--origami-accent, #818CF8) 55%, var(--border, transparent))"
 								: "var(--border, rgba(255,255,255,0.08))"),
 						background: active
-							? "color-mix(in oklab, var(--orgami-accent, #818CF8) 14%, var(--card, #0B0D13))"
+							? "color-mix(in oklab, var(--origami-accent, #818CF8) 14%, var(--card, #0B0D13))"
 							: "var(--card, #0B0D13)",
-						color: active ? "var(--orgami-accent, #818CF8)" : "var(--foreground, #FAFAFA)",
+						color: active ? "var(--origami-accent, #818CF8)" : "var(--foreground, #FAFAFA)",
 						transition: "border-color 200ms ease, background 200ms ease, color 200ms ease",
 					}}
 					onFocus={(e) => {
 						e.currentTarget.style.boxShadow =
-							"0 0 0 3px color-mix(in oklab, var(--orgami-accent, #818CF8) 32%, transparent)"
+							"0 0 0 3px color-mix(in oklab, var(--origami-accent, #818CF8) 32%, transparent)"
 					}}
 					onBlur={(e) => {
 						e.currentTarget.style.boxShadow = "none"
@@ -133,7 +133,7 @@ function DockItemButton({
 								fontVariantNumeric: "tabular-nums",
 								display: "grid",
 								placeItems: "center",
-								background: "var(--orgami-accent, #818CF8)",
+								background: "var(--origami-accent, #818CF8)",
 								color: "#06070A",
 							}}
 						>
@@ -192,7 +192,7 @@ export function MagnificationDock({
 			const idx = ids.indexOf(currentId)
 			if (idx < 0) return
 			const focusAt = (i: number) => {
-				const btn = (e.currentTarget as HTMLElement).closest("[data-orgami-dock]")?.querySelectorAll("button")[i]
+				const btn = (e.currentTarget as HTMLElement).closest("[data-origami-dock]")?.querySelectorAll("button")[i]
 				btn?.focus()
 			}
 			if (e.key === "ArrowRight") {
@@ -217,7 +217,7 @@ export function MagnificationDock({
 			<Tooltip.Provider delayDuration={120}>
 				<div
 					className={className}
-					data-orgami-dock=""
+					data-origami-dock=""
 					style={{
 						display: "inline-flex",
 						alignItems: "flex-end",
@@ -232,7 +232,7 @@ export function MagnificationDock({
 					}}
 					onPointerMove={(e) => pointerX.set(e.clientX)}
 					onPointerLeave={() => pointerX.set(-1)}
-					data-testid={rest["data-testid"] ?? "orgami-magnification-dock"}
+					data-testid={rest["data-testid"] ?? "origami-magnification-dock"}
 				>
 					{items.map((item) => (
 						<DockItemButton

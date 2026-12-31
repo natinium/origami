@@ -2,15 +2,15 @@
 import { existsSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 /**
- * Orgami MCP server (stdio, zero-dep JSON-RPC 2.0).
+ * Origami MCP server (stdio, zero-dep JSON-RPC 2.0).
  *
  * Tools:
- *   orgami_list_items   — catalog from the generated registry manifest
- *   orgami_get_item     — full metadata + install commands + props for one item
- *   orgami_search       — fuzzy filter across names/titles/descriptions
- *   orgami_theme_url    — build a /r/theme.json install command from options
+ *   origami_list_items   — catalog from the generated registry manifest
+ *   origami_get_item     — full metadata + install commands + props for one item
+ *   origami_search       — fuzzy filter across names/titles/descriptions
+ *   origami_theme_url    — build a /r/theme.json install command from options
  *
- * Usage: node tools/orgami-mcp/index.mjs   (stdio transport)
+ * Usage: node tools/origami-mcp/index.mjs   (stdio transport)
  */
 import { createInterface } from "node:readline"
 import { fileURLToPath } from "node:url"
@@ -32,30 +32,30 @@ function loadJson(paths) {
 const manifest = loadJson(MANIFEST_CANDIDATES)
 const props = loadJson(PROPS_CANDIDATES) ?? {}
 const ITEMS = manifest?.items ?? []
-const SITE = "https://orgami.paragon.et"
+const SITE = "https://origami.paragon.et"
 
 const TOOLS = [
 	{
-		name: "orgami_list_items",
-		description: "List every Orgami registry item (free MIT + gated pro) with tier and category.",
+		name: "origami_list_items",
+		description: "List every Origami registry item (free MIT + gated pro) with tier and category.",
 		inputSchema: {
 			type: "object",
 			properties: { tier: { type: "string", enum: ["all", "free", "pro"], default: "all" } },
 		},
 	},
 	{
-		name: "orgami_get_item",
+		name: "origami_get_item",
 		description: "Full metadata, install command, dependencies, props and AI prompt for one item by slug.",
 		inputSchema: { type: "object", properties: { slug: { type: "string" } }, required: ["slug"] },
 	},
 	{
-		name: "orgami_search",
+		name: "origami_search",
 		description: "Search item names, titles and descriptions.",
 		inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },
 	},
 	{
-		name: "orgami_theme_url",
-		description: "Build the shadcn add command for a live Orgami theme (preset/accent/radius).",
+		name: "origami_theme_url",
+		description: "Build the shadcn add command for a live Origami theme (preset/accent/radius).",
 		inputSchema: {
 			type: "object",
 			properties: {
@@ -69,14 +69,14 @@ const TOOLS = [
 
 function installCommand(item) {
 	if (item.tier === "pro") {
-		return `npx shadcn@latest add @orgami-pro/${item.name}   # requires Authorization: Bearer <ORGAMI-...> in components.json`
+		return `npx shadcn@latest add @origami-pro/${item.name}   # requires Authorization: Bearer <ORIGAMI-...> in components.json`
 	}
-	return `npx shadcn@latest add @orgami/${item.name}`
+	return `npx shadcn@latest add @origami/${item.name}`
 }
 
 function handleTool(name, args) {
 	switch (name) {
-		case "orgami_list_items": {
+		case "origami_list_items": {
 			const tier = args?.tier ?? "all"
 			const rows = ITEMS.filter((i) => tier === "all" || i.tier === tier).map((i) => ({
 				slug: i.slug,
@@ -86,7 +86,7 @@ function handleTool(name, args) {
 			}))
 			return { content: [{ type: "text", text: JSON.stringify(rows, null, 2) }] }
 		}
-		case "orgami_get_item": {
+		case "origami_get_item": {
 			const item = ITEMS.find((i) => i.slug === args?.slug)
 			if (!item) return { content: [{ type: "text", text: `unknown item: ${args?.slug}` }], isError: true }
 			const payload = {
@@ -101,7 +101,7 @@ function handleTool(name, args) {
 			}
 			return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] }
 		}
-		case "orgami_search": {
+		case "origami_search": {
 			const q = String(args?.query ?? "").toLowerCase()
 			const rows = ITEMS.filter((i) => `${i.name} ${i.title} ${i.description}`.toLowerCase().includes(q)).map((i) => ({
 				slug: i.slug,
@@ -110,7 +110,7 @@ function handleTool(name, args) {
 			}))
 			return { content: [{ type: "text", text: JSON.stringify(rows, null, 2) }] }
 		}
-		case "orgami_theme_url": {
+		case "origami_theme_url": {
 			const preset = ["obsidian", "paper", "sapphire", "glacier"].includes(args?.preset) ? args.preset : "obsidian"
 			const accent = ["sapphire", "vermilion", "platinum"].includes(args?.accent) ? args.accent : "sapphire"
 			const radius = Number.isFinite(args?.radius) ? Math.min(1.25, Math.max(0, args.radius)) : 0.625
@@ -141,7 +141,7 @@ rl.on("line", (line) => {
 			result: {
 				protocolVersion: "2024-11-05",
 				capabilities: { tools: {} },
-				serverInfo: { name: "orgami-mcp", version: "1.0.0" },
+				serverInfo: { name: "origami-mcp", version: "1.0.0" },
 			},
 		})
 		return

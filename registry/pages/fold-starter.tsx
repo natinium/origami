@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -8,7 +8,7 @@
 /**
  * <FoldStarterPage> — Class 3 complete starter landing page.
  * Authored against FINAL install paths (@/components/…) exactly as a consumer
- * receives it. Composes @orgami/fold-card + @orgami/hold-confirm.
+ * receives it. Composes @origami/fold-card + @origami/hold-confirm.
  */
 import { FoldCard } from "@/components/fold-card"
 import { HoldConfirm } from "@/components/hold-confirm"
@@ -37,8 +37,8 @@ export function FoldStarterPage() {
 					style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 700, letterSpacing: "-0.01em" }}
 				>
 					<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-						<path d="M4 4h10l6 6v10H10l-6-6V4z" fill="none" stroke="var(--orgami-accent, #818CF8)" strokeWidth="1.6" />
-						<path d="M14 4v6h6" fill="none" stroke="var(--orgami-accent, #818CF8)" strokeWidth="1.2" opacity="0.7" />
+						<path d="M4 4h10l6 6v10H10l-6-6V4z" fill="none" stroke="var(--origami-accent, #818CF8)" strokeWidth="1.6" />
+						<path d="M14 4v6h6" fill="none" stroke="var(--origami-accent, #818CF8)" strokeWidth="1.2" opacity="0.7" />
 					</svg>
 					Fold Starter
 				</span>
@@ -88,7 +88,7 @@ export function FoldStarterPage() {
 						style={{
 							fontFamily: "var(--font-serif, Georgia, serif)",
 							fontWeight: 400,
-							color: "var(--orgami-accent, #818CF8)",
+							color: "var(--origami-accent, #818CF8)",
 						}}
 					>
 						into shape.
@@ -103,7 +103,7 @@ export function FoldStarterPage() {
 						color: "var(--muted-foreground, #8E95A5)",
 					}}
 				>
-					A complete, production-ready landing page from Orgami — installable with one command, styled by tokens,
+					A complete, production-ready landing page from Origami — installable with one command, styled by tokens,
 					animated without a single line of proprietary code.
 				</p>
 				<div id="ship" style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", paddingTop: 8 }}>
@@ -118,7 +118,7 @@ export function FoldStarterPage() {
 							fontVariantNumeric: "tabular-nums",
 						}}
 					>
-						npx shadcn@latest add @orgami/fold-starter
+						npx shadcn@latest add @origami/fold-starter
 					</code>
 				</div>
 			</section>
@@ -161,7 +161,7 @@ export function FoldStarterPage() {
 					color: "var(--muted-foreground, #8E95A5)",
 				}}
 			>
-				<span>Fold Starter — Orgami Free (MIT)</span>
+				<span>Fold Starter — Origami Free (MIT)</span>
 				<span>Paragon · Ethiopia</span>
 			</footer>
 		</main>

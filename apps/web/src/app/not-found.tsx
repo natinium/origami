@@ -8,7 +8,7 @@ export default function NotFound() {
 				<FoldMark size={44} />
 				<h1 className="text-6xl font-bold tracking-tighter">
 					4
-					<span className="font-display" style={{ color: "var(--orgami-accent-ink)" }}>
+					<span className="font-display" style={{ color: "var(--origami-accent-ink)" }}>
 						0
 					</span>
 					4
@@ -20,7 +20,7 @@ export default function NotFound() {
 					<Link
 						href="/"
 						className="rounded-full px-5 py-2.5 text-sm font-semibold"
-						style={{ background: "var(--orgami-accent)", color: "#06070A" }}
+						style={{ background: "var(--origami-accent)", color: "#06070A" }}
 					>
 						Back home
 					</Link>

@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Clean-room registry smoke test (Spike 1 + Spike 3 parity).
 # 1. serves the exported static registry (apps/web/out)
-# 2. runs `shadcn add @orgami/...` inside a disposable consumer
+# 2. runs `shadcn add @origami/...` inside a disposable consumer
 # 3. verifies installed files byte-exist and the gated pro namespace FAILS cleanly
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 command -v pnpm >/dev/null 2>&1 || export PATH="$HOME/.npm-global/bin:$PATH"
 
-PORT="${ORGAMI_SMOKE_PORT:-8791}"
-SHADCN="${ORGAMI_SHADCN_VERSION:-4.24.1}"
+PORT="${ORIGAMI_SMOKE_PORT:-8791}"
+SHADCN="${ORIGAMI_SHADCN_VERSION:-4.24.1}"
 OUT_DIR="apps/web/out"
 
 if [ ! -f "$OUT_DIR/r/free/ribbed-glass.json" ]; then
-  echo "smoke: registry not built — run pnpm registry:build && pnpm --filter @orgami/web build first"
+  echo "smoke: registry not built — run pnpm registry:build && pnpm --filter @origami/web build first"
   exit 1
 fi
 
@@ -23,7 +23,7 @@ sleep 1
 curl -sf "http://127.0.0.1:$PORT/r/free/ribbed-glass.json" > /dev/null || { echo "smoke: server not serving registry"; exit 1; }
 
 CONSUMER="$(mktemp -d)"
-trap '[ "${ORGAMI_SMOKE_KEEP:-0}" = "1" ] || rm -rf "$CONSUMER"' EXIT
+trap '[ "${ORIGAMI_SMOKE_KEEP:-0}" = "1" ] || rm -rf "$CONSUMER"' EXIT
 mkdir -p "$CONSUMER/src"
 cat > "$CONSUMER/src/app.css" <<'CSSEOF'
 @import "tailwindcss";
@@ -58,18 +58,18 @@ cat > "$CONSUMER/components.json" <<EOF
   "iconLibrary": "lucide",
   "aliases": { "components": "components", "utils": "lib/utils", "ui": "components/ui", "lib": "lib", "hooks": "hooks" },
   "registries": {
-    "@orgami": { "url": "http://127.0.0.1:$PORT/r/free/{name}.json" },
-    "@orgami-pro": { "url": "http://127.0.0.1:$PORT/r/pro/{name}.json", "headers": { "Authorization": "Bearer ORGAMI-SMOKE-INVALID" } }
+    "@origami": { "url": "http://127.0.0.1:$PORT/r/free/{name}.json" },
+    "@origami-pro": { "url": "http://127.0.0.1:$PORT/r/pro/{name}.json", "headers": { "Authorization": "Bearer ORIGAMI-SMOKE-INVALID" } }
   }
 }
 EOF
 
-echo "== smoke: shadcn add @orgami (free) =="
+echo "== smoke: shadcn add @origami (free) =="
 cd "$CONSUMER"
-pnpm dlx shadcn@$SHADCN add @orgami/ribbed-glass @orgami/fold-dialog @orgami/magnification-dock @orgami/fold-tabs @orgami/split-compare @orgami/platinum-mesh @orgami/counter-roll @orgami/masked-reveal @orgami/spotlight-card @orgami/paper-grain --yes --overwrite > "$CONSUMER/add.log" 2>&1
+pnpm dlx shadcn@$SHADCN add @origami/ribbed-glass @origami/fold-dialog @origami/magnification-dock @origami/fold-tabs @origami/split-compare @origami/platinum-mesh @origami/counter-roll @origami/masked-reveal @origami/spotlight-card @origami/paper-grain --yes --overwrite > "$CONSUMER/add.log" 2>&1
 ADD_EXIT=$?
 tail -4 "$CONSUMER/add.log"
-[ "${ORGAMI_SMOKE_KEEP:-0}" = "1" ] && echo "consumer kept at: $CONSUMER"
+[ "${ORIGAMI_SMOKE_KEEP:-0}" = "1" ] && echo "consumer kept at: $CONSUMER"
 
 pass=0; fail=0
 check() { if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1"; fail=$((fail+1)); fi; }
@@ -88,7 +88,7 @@ check "paper-grain installed" "[ -f components/paper-grain.tsx ]"
 check "installed component export present" "grep -q 'export function RibbedGlass' components/ribbed-glass.tsx"
 
 echo "== smoke: gated pro namespace must fail cleanly =="
-pnpm dlx shadcn@$SHADCN add @orgami-pro/refraction-hero --yes --overwrite > "$CONSUMER/pro.log" 2>&1
+pnpm dlx shadcn@$SHADCN add @origami-pro/refraction-hero --yes --overwrite > "$CONSUMER/pro.log" 2>&1
 PRO_EXIT=$?
 check "pro add exit non-zero" "[ $PRO_EXIT -ne 0 ]"
 check "no pro file written" "[ ! -f components/refraction-hero.tsx ]"

@@ -33,13 +33,13 @@ export function Pricing() {
 				<div
 					className="relative grid content-start gap-5 rounded-2xl p-7"
 					style={{
-						border: "1px solid color-mix(in oklab, var(--orgami-accent) 45%, var(--border))",
-						background: "color-mix(in oklab, var(--orgami-accent) 6%, var(--card))",
+						border: "1px solid color-mix(in oklab, var(--origami-accent) 45%, var(--border))",
+						background: "color-mix(in oklab, var(--origami-accent) 6%, var(--card))",
 					}}
 				>
 					<span
 						className="absolute -top-3 right-6 rounded-full px-3 py-1 font-mono text-[10px] tracking-wider uppercase"
-						style={{ background: "var(--orgami-accent)", color: "#06070A" }}
+						style={{ background: "var(--origami-accent)", color: "#06070A" }}
 					>
 						pro
 					</span>
@@ -77,7 +77,7 @@ function Feat({ children }: { children: React.ReactNode }) {
 				fill="none"
 				aria-hidden="true"
 				className="mt-0.5 shrink-0"
-				style={{ color: "var(--orgami-accent-ink)" }}
+				style={{ color: "var(--origami-accent-ink)" }}
 			>
 				<path
 					d="M5 12.5l4.5 4.5L19 7.5"
@@ -103,15 +103,15 @@ const FAQ_ITEMS: Array<[string, string]> = [
 	],
 	[
 		"Why Base UI and Radix?",
-		"Orgami authors primitives twice against one verified contract: @base-ui/react is the primary style (orgami-base), radix-ui the secondary (orgami-radix). The contract typecheck fails CI if the two variants ever drift, so your call sites never change.",
+		"Origami authors primitives twice against one verified contract: @base-ui/react is the primary style (origami-base), radix-ui the secondary (origami-radix). The contract typecheck fails CI if the two variants ever drift, so your call sites never change.",
 	],
 	[
 		"How does the WebGL budget work?",
-		"Chromium silently evicts WebGL contexts past 16 — galleries of unwrapped shaders go permanently black. Every Orgami shader mounts inside <ShaderStage>: a global pool (≤6 desktop / 3 mobile), IntersectionObserver gating, hard dispose() on exit and CSS posters off-budget.",
+		"Chromium silently evicts WebGL contexts past 16 — galleries of unwrapped shaders go permanently black. Every Origami shader mounts inside <ShaderStage>: a global pool (≤6 desktop / 3 mobile), IntersectionObserver gating, hard dispose() on exit and CSS posters off-budget.",
 	],
 	[
 		"Do I need an account to install?",
-		"Never for Free. Pro installs use your ORGAMI- license key from the Polar portal as a Bearer token in components.json — no username, no password, no user database on our side.",
+		"Never for Free. Pro installs use your ORIGAMI- license key from the Polar portal as a Bearer token in components.json — no username, no password, no user database on our side.",
 	],
 	[
 		"Can I use components in client work?",

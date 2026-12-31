@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Orgami registry builder — production version of the Spike 5 pipeline.
+ * Origami registry builder — production version of the Spike 5 pipeline.
  *
  * Reads registry/manifests/*.json, composes four shadcn registry inputs
  * (free-base / free-radix / pro-base / pro-radix — per-style-variant builds are
@@ -36,11 +36,11 @@ import { checkLicense } from "../registry-tools/src/licenses.ts"
 import { assertManifest, type Manifest } from "../registry-tools/src/manifests.ts"
 
 const ROOT = process.cwd()
-if (basename(ROOT) !== "orgami" && !existsSync(join(ROOT, "pnpm-workspace.yaml"))) {
+if (basename(ROOT) !== "origami" && !existsSync(join(ROOT, "pnpm-workspace.yaml"))) {
 	console.error("build-registry.mts must run from the monorepo root")
 	process.exit(1)
 }
-const SHADCN = process.env.ORGAMI_SHADCN_VERSION ?? "4.24.1"
+const SHADCN = process.env.ORIGAMI_SHADCN_VERSION ?? "4.24.1"
 const log: string[] = []
 const note = (m: string) => {
 	console.log(m)
@@ -105,8 +105,8 @@ const proRadix = itemsOf([...free, ...pro], "radix")
 
 const META = {
 	$schema: "https://ui.shadcn.com/schema/registry.json",
-	name: "orgami",
-	homepage: "https://orgami.paragon.et",
+	name: "origami",
+	homepage: "https://origami.paragon.et",
 }
 
 // ---------- c. compose + shadcn build ----------
@@ -388,14 +388,14 @@ writeFileSync(join(ROOT, "apps/web/src/generated/contract-check.ts"), `${contrac
 note(`== contract check emitted for ${class2Names.length} Class 2 item(s) ==`)
 
 // llms.txt + llms-full.txt
-const siteUrl = "https://orgami.paragon.et"
+const siteUrl = "https://origami.paragon.et"
 const llms = [
-	"# Orgami",
+	"# Origami",
 	"",
 	"> Studio-grade React/Next.js motion components, WebGL shaders and accessible UI primitives, native to shadcn/ui. Free tier MIT; Pro $149 lifetime (Bearer-gated registry).",
 	"",
 	"## Install (free)",
-	...free.map((m) => `- \`npx shadcn@latest add @orgami/${m.name}\` — ${m.title}`),
+	...free.map((m) => `- \`npx shadcn@latest add @origami/${m.name}\` — ${m.title}`),
 	"",
 	"## Docs",
 	...free.map((m) => `- [${m.title}](${siteUrl}/docs/${m.name}): ${m.description}`),
@@ -403,7 +403,7 @@ const llms = [
 ].join("\n")
 writeFileSync(join(ROOT, "apps/web/public/llms.txt"), llms)
 const llmsFull = [
-	"# Orgami — full catalog",
+	"# Origami — full catalog",
 	"",
 	...manifests.map((m) =>
 		[
@@ -412,8 +412,8 @@ const llmsFull = [
 			m.description,
 			"",
 			m.tier === "free"
-				? `Install: \`npx shadcn@latest add @orgami/${m.name}\` (radix variant: \`…/r/free/radix/${m.name}.json\`)`
-				: `Install (requires license): \`shadcn add @orgami-pro/${m.name}\` with Authorization: Bearer <ORGAMI-…>`,
+				? `Install: \`npx shadcn@latest add @origami/${m.name}\` (radix variant: \`…/r/free/radix/${m.name}.json\`)`
+				: `Install (requires license): \`shadcn add @origami-pro/${m.name}\` with Authorization: Bearer <ORIGAMI-…>`,
 			m.dependencies.length ? `Dependencies: ${m.dependencies.join(", ")}` : "",
 			m.registryDependencies?.length ? `Registry dependencies: ${m.registryDependencies.join(", ")}` : "",
 			m.tier === "free" && m.aiPrompt ? `AI prompt: ${m.aiPrompt}` : "",
@@ -486,17 +486,17 @@ writeFileSync(join(proPreviewDir, "pro-pages.ts"), proPageLines.join("\n"))
 note(`== pro-preview sync: ${proPageDemos.length}/${pro.length} pro page demo(s) wired into /preview/* ==`)
 
 // ---------- f4. AI agent skill file ----------
-const skillDir = join(ROOT, "skills/orgami")
+const skillDir = join(ROOT, "skills/origami")
 mkdirSync(skillDir, { recursive: true })
 const skillMd = [
 	"---",
-	'name: "orgami"',
-	'description: "Compose Orgami motion components, WebGL shaders and dual-variant primitives — including Pro landing pages — following the ShaderStage pool, reduced-motion and license rules."',
+	'name: "origami"',
+	'description: "Compose Origami motion components, WebGL shaders and dual-variant primitives — including Pro landing pages — following the ShaderStage pool, reduced-motion and license rules."',
 	"---",
 	"",
-	"# Orgami Agent Skill",
+	"# Origami Agent Skill",
 	"",
-	"Orgami is a shadcn-native registry of studio-grade React motion components, WebGL shader wrappers and accessible primitives (Base UI + Radix dual variants). Free tier is MIT; Pro ($149 lifetime) is Bearer-gated.",
+	"Origami is a shadcn-native registry of studio-grade React motion components, WebGL shader wrappers and accessible primitives (Base UI + Radix dual variants). Free tier is MIT; Pro ($149 lifetime) is Bearer-gated.",
 	"",
 	"## Catalog",
 	"",
@@ -504,7 +504,7 @@ const skillMd = [
 	"| --- | --- | --- | --- |",
 	...manifests.map((m) => {
 		const install =
-			m.tier === "free" ? `npx shadcn@latest add @orgami/${m.name}` : `npx shadcn@latest add @orgami-pro/${m.name}`
+			m.tier === "free" ? `npx shadcn@latest add @origami/${m.name}` : `npx shadcn@latest add @origami-pro/${m.name}`
 		return `| ${m.title} | ${m.tier} | ${m.class} | \`${install}\` |`
 	}),
 	"",
@@ -515,36 +515,36 @@ const skillMd = [
 	"3. Lenis MUST be created with autoRaf:false and driven by gsap.ticker.add (single loop).",
 	"4. Every live WebGL shader mounts inside <ShaderStage> (pool: ≤6 desktop / ≤3 mobile).",
 	"5. speed={0} freezes a shader frame; prefers-reduced-motion renders posters/statics.",
-	"6. Colors read CSS theme tokens (var(--card), var(--orgami-accent)…) — never hardcoded hex for surfaces.",
+	"6. Colors read CSS theme tokens (var(--card), var(--origami-accent)…) — never hardcoded hex for surfaces.",
 	"7. Class 2 items exist as base (@base-ui/react) and radix (radix-ui) variants with IDENTICAL exported signatures, gated by registry/contracts/*-contract.ts.",
-	"8. Pro landing pages: self-contained blocks, 5–7 sections, zero horizontal overflow at 390/768/1440, light+dark polarity, installable via @orgami-pro/<slug> and standalone templates.",
+	"8. Pro landing pages: self-contained blocks, 5–7 sections, zero horizontal overflow at 390/768/1440, light+dark polarity, installable via @origami-pro/<slug> and standalone templates.",
 	"",
 	"## Theme engine",
 	"",
 	"Presets: obsidian (dark default), paper (light), sapphire (dark), glacier (light). Accents: sapphire #818CF8, vermilion #E84D24, platinum. Live command:",
 	"",
-	`npx shadcn@latest add "https://orgami.paragon.et/r/theme.json?preset=sapphire&accent=vermilion&radius=0.5"`,
+	`npx shadcn@latest add "https://origami.paragon.et/r/theme.json?preset=sapphire&accent=vermilion&radius=0.5"`,
 	"",
 	"## Previewing",
 	"",
-	"- Free docs: https://orgami.paragon.et/docs/<slug>",
-	"- Isolated compiled previews (incl. Pro landing pages): https://orgami.paragon.et/preview/<slug>",
+	"- Free docs: https://origami.paragon.et/docs/<slug>",
+	"- Isolated compiled previews (incl. Pro landing pages): https://origami.paragon.et/preview/<slug>",
 ].join("\n")
 writeFileSync(join(skillDir, "SKILL.md"), skillMd)
 // biome-format generated markdown so  stays green after every rebuild
 try {
-	execSync("./node_modules/.bin/biome format --write skills/orgami/SKILL.md", { stdio: "ignore" })
+	execSync("./node_modules/.bin/biome format --write skills/origami/SKILL.md", { stdio: "ignore" })
 } catch {
 	/* formatter unavailable — file stays generator-formatted */
 }
-note("== skills/orgami/SKILL.md written ==")
+note("== skills/origami/SKILL.md written ==")
 
 // ---------- g. leak check ----------
 // Pro NAMES are public marketing metadata (docs catalog, llms.txt). What must
 // never leak is Pro SOURCE: its license header text and exported symbols.
 mkdirSync(join(ROOT, "apps/web/public"), { recursive: true })
 const PRO_SIGS = [
-	"Orgami Pro — Commercial License",
+	"Origami Pro — Commercial License",
 	"RefractionHero",
 	"KineticScrollStory",
 	"RefractionCanvas",

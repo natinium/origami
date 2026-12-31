@@ -1,12 +1,12 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
 
 /**
- * Fold Tabs — Base UI variant (orgami-base style).
+ * Fold Tabs — Base UI variant (origami-base style).
  * Signature-identical to registry/primitives/radix/fold-tabs.tsx.
  *
  * Gliding pill tab switcher on @base-ui/react/tabs with a measured spring
@@ -95,7 +95,7 @@ export function FoldTabs({
 						background: "color-mix(in oklab, var(--card, #0B0D13) 82%, transparent)",
 						backdropFilter: "blur(10px)",
 					}}
-					data-testid={rest["data-testid"] ?? "orgami-fold-tabs"}
+					data-testid={rest["data-testid"] ?? "origami-fold-tabs"}
 				>
 					{indicator && pill ? (
 						<m.span
@@ -107,14 +107,14 @@ export function FoldTabs({
 								height: "calc(100% - 8px)",
 								width: pill.w,
 								borderRadius: 12,
-								background: "color-mix(in oklab, var(--orgami-accent, #818CF8) 16%, var(--background, #06070A))",
-								border: "1px solid color-mix(in oklab, var(--orgami-accent, #818CF8) 45%, var(--border, transparent))",
+								background: "color-mix(in oklab, var(--origami-accent, #818CF8) 16%, var(--background, #06070A))",
+								border: "1px solid color-mix(in oklab, var(--origami-accent, #818CF8) 45%, var(--border, transparent))",
 								zIndex: 0,
 							}}
 							initial={false}
 							animate={{ x: pill.x, width: pill.w }}
 							transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
-							data-testid="orgami-fold-tabs-indicator"
+							data-testid="origami-fold-tabs-indicator"
 						/>
 					) : null}
 					{tabs.map((tab) => (
@@ -151,8 +151,8 @@ export function FoldTabs({
 										fontWeight: 700,
 										padding: "1px 7px",
 										borderRadius: 999,
-										background: "color-mix(in oklab, var(--orgami-accent, #818CF8) 18%, transparent)",
-										color: "var(--orgami-accent-ink, var(--orgami-accent, #818CF8))",
+										background: "color-mix(in oklab, var(--origami-accent, #818CF8) 18%, transparent)",
+										color: "var(--origami-accent-ink, var(--origami-accent, #818CF8))",
 									}}
 								>
 									{tab.count}

@@ -1,6 +1,6 @@
 /**
- * Orgami Free — MIT License
- * Copyright (c) 2026 Natnael Mesele (Paragon). https://orgami.paragon.et
+ * Origami Free — MIT License
+ * Copyright (c) 2026 Natnael Mesele (Paragon). https://origami.paragon.et
  * Free to use, modify and redistribute. No GSAP. No Commons-Clause code.
  */
 "use client"
@@ -9,7 +9,7 @@
  * <PlatinumMesh> — ambient smooth liquid-mesh backdrop.
  *
  * @paper-design/shaders-react Voronoi (soft liquid-cell mesh, distinct from
- * PaperAurora's MeshGradient) mounted inside Orgami's <ShaderStage> pool, so
+ * PaperAurora's MeshGradient) mounted inside Origami's <ShaderStage> pool, so
  * the WebGL context only exists while in view AND holding a pool slot.
  * Strictly token-aware: default colors derive from the live CSS theme vars
  * (Light "Archival Paper" and Dark "Obsidian" polarity both read naturally).
@@ -52,7 +52,7 @@ export function PlatinumMesh({ speed = 0.9, colors, scale = 0.8, className, styl
 		if (colors) return
 		const cs = getComputedStyle(document.body)
 		const read = (name: string, fallback: string) => cssColorToHex(cs.getPropertyValue(name).trim(), fallback)
-		const accent = read("--orgami-accent", "#818CF8")
+		const accent = read("--origami-accent", "#818CF8")
 		const bg = read("--background", "#06070A")
 		const card = read("--card", "#0B0D13")
 		const fg = read("--foreground", "#FAFAFA")
@@ -88,7 +88,7 @@ export function PlatinumMesh({ speed = 0.9, colors, scale = 0.8, className, styl
 								position: "absolute",
 								inset: 0,
 								background:
-									"radial-gradient(120% 90% at 20% 15%, color-mix(in oklab, var(--orgami-accent, #818CF8) 26%, var(--card, #0B0D13)), transparent 55%), radial-gradient(90% 120% at 85% 80%, color-mix(in oklab, var(--orgami-accent-ring, #38BDF8) 20%, var(--card, #0B0D13)), transparent 60%), var(--card, #0B0D13)",
+									"radial-gradient(120% 90% at 20% 15%, color-mix(in oklab, var(--origami-accent, #818CF8) 26%, var(--card, #0B0D13)), transparent 55%), radial-gradient(90% 120% at 85% 80%, color-mix(in oklab, var(--origami-accent-ring, #38BDF8) 20%, var(--card, #0B0D13)), transparent 60%), var(--card, #0B0D13)",
 							}}
 						/>
 						<ShaderPoster label="platinum-mesh — webgl slot budgeted" />

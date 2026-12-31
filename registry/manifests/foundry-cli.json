@@ -5,10 +5,10 @@
 	"variant": null,
 	"type": "registry:block",
 	"title": "Foundry CLI — Landing Page",
-	"description": "Open-source devtool, CLI & cloud runtime page: ultra-sharp terminal-editorial monochrome with a bayer-dither accent horizon. Multi-step CLI & stack configurator (pnpm/npm/bun × Node/Bun/Deno/Edge × init flags) updating the install command and terminal output preview live, latency/throughput comparison table with tabular-nums bars, magnification-dock ecosystem bar with tooltips and badges, OSS Free / Pro Cloud / Dedicated VPC pricing. GSAP-free; dock springs and dither wave respect reduced motion. Installable as @orgami-pro/foundry-cli and as a standalone Next.js template.",
+	"description": "Open-source devtool, CLI & cloud runtime page: ultra-sharp terminal-editorial monochrome with a bayer-dither accent horizon. Multi-step CLI & stack configurator (pnpm/npm/bun × Node/Bun/Deno/Edge × init flags) updating the install command and terminal output preview live, latency/throughput comparison table with tabular-nums bars, magnification-dock ecosystem bar with tooltips and badges, OSS Free / Pro Cloud / Dedicated VPC pricing. GSAP-free; dock springs and dither wave respect reduced motion. Installable as @origami-pro/foundry-cli and as a standalone Next.js template.",
 	"category": "pro-landing",
 	"dependencies": ["motion@15.0.3"],
-	"registryDependencies": ["@orgami/bayer-dither", "@orgami/magnification-dock"],
+	"registryDependencies": ["@origami/bayer-dither", "@origami/magnification-dock"],
 	"files": [{ "path": "registry/pro/pages/foundry-cli.tsx", "type": "registry:block", "target": "" }],
 	"demoPath": "registry/pro/demos/foundry-cli.demo.tsx",
 	"aiPrompt": "Render <FoundryCliPage /> for an open-source CLI devtool: monochrome terminal-editorial type, bayer-dither hero horizon, a live stack configurator (package manager + runtime + init flags → command + output preview), benchmark table with bar cells, magnification-dock ecosystem bar and OSS/Cloud/VPC pricing. Token-aware light/dark; reduced-motion static."

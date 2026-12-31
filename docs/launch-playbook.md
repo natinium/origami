@@ -1,9 +1,9 @@
-# Orgami Launch Playbook (operational)
+# Origami Launch Playbook (operational)
 
 > The verified Day-1..Day-30 distribution plan. Every artifact referenced here
 > is generated locally and committed to this repo — nothing in this document is
 > aspirational. Media: `artifacts/launch-clips/` (record-showcase.mts). Mirror:
-> `dist/oss-mirror/` (export-oss-mirror.mts). Product: orgami.paragon.et.
+> `dist/oss-mirror/` (export-oss-mirror.mts). Product: origami.paragon.et.
 
 ## Voice rules (all channels)
 
@@ -25,7 +25,7 @@
 | 3   | `bayer-dither.webm`             | "Bayer-dither wave as a hero backdrop — poster-frames under reduced motion."                    | /docs/bayer-dither        |
 | 4   | `atelier-studio.webm`           | "Editorial studio site with GSAP baseline reveals — Lenis + GSAP on one ticker."                | /preview/atelier-studio   |
 | 5   | `terra-topography.webm`         | "Procedural contour shader in 35 KB of ogl — no Three.js in the bundle."                        | /preview/terra-topography |
-| 6   | text post                       | "Why every Orgami shader mounts inside a ShaderStage pool (≤5 desktop / ≤3 mobile)."            | /docs/shader-stage        |
+| 6   | text post                       | "Why every Origami shader mounts inside a ShaderStage pool (≤5 desktop / ≤3 mobile)."           | /docs/shader-stage        |
 | 7   | rest (engage replies only)      | —                                                                                               | —                         |
 | 8   | `sable-commerce.webm`           | "Luxury D2C page with a working bag drawer — quantity + subtotal math included."                | /preview/sable-commerce   |
 | 9   | `foundry-cli.webm`              | "A stack configurator that writes its own install command — pnpm/npm/bun × 4 runtimes."         | /preview/foundry-cli      |
@@ -63,7 +63,7 @@ between them (Days 6/7/10/12 exist for that).
 ### Launch #1 — Free MIT library
 
 1. Mirror the public repo: `node tools/scripts/export-oss-mirror.mts` → push
-   `dist/oss-mirror/` as the public `paragon/orgami-ui` repository.
+   `dist/oss-mirror/` as the public `paragon/origami-ui` repository.
 2. Submit the directory listings first (below) so the PH gallery has links.
 3. Asset kit: 1 gallery image per flagship component (posters from
    `record-showcase.mts`), tagline ≤ 60 chars ("Studio-grade motion components
@@ -86,12 +86,12 @@ between them (Days 6/7/10/12 exist for that).
 ## Directory submission checklist
 
 - [ ] `ui.shadcn.com/docs/directory` — submit the FREE registry URL
-      (`https://orgami.paragon.et/r/free/registry.json`) + docs homepage.
+      (`https://origami.paragon.et/r/free/registry.json`) + docs homepage.
 - [ ] `21st.dev` — publish 3 flagship items (ribbed-glass, fold-tabs,
       spotlight-card) from `dist/oss-mirror/registry/`.
 - [ ] `Shoogle` — submit with the same mirror; category: motion/shaders.
 - [ ] Verify every listing resolves the install command end-to-end:
-      `pnpm dlx shadcn@latest add @orgami/<name>` on a clean Next.js app.
+      `pnpm dlx shadcn@latest add @origami/<name>` on a clean Next.js app.
 - [ ] Re-submit on version bumps that add items (keep a log here).
 
 ## Artifact freshness

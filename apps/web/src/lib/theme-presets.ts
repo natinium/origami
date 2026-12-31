@@ -22,7 +22,7 @@ export function presetPreviewVars(preset: PresetId): Record<string, string> {
 				"--muted-foreground": "oklch(0.52 0.01 80)",
 				"--border": "oklch(0.88 0.008 95)",
 				// darker accent for accent-colored TEXT on paper (~5:1 contrast)
-				"--orgami-accent-ink": "oklch(0.42 0.17 268)",
+				"--origami-accent-ink": "oklch(0.42 0.17 268)",
 			}
 		case "sapphire":
 			return {
@@ -32,7 +32,7 @@ export function presetPreviewVars(preset: PresetId): Record<string, string> {
 				"--muted-foreground": "#8E95A5",
 				"--border": "rgba(129, 140, 248, 0.16)",
 				// darker accent for accent-colored TEXT on paper (~5:1 contrast)
-				"--orgami-accent-ink": "#818cf8",
+				"--origami-accent-ink": "#818cf8",
 			}
 		case "glacier":
 			return {
@@ -42,7 +42,7 @@ export function presetPreviewVars(preset: PresetId): Record<string, string> {
 				"--muted-foreground": "oklch(0.5 0.02 250)",
 				"--border": "oklch(0.88 0.015 230)",
 				// darker accent for accent-colored TEXT on paper (~5:1 contrast)
-				"--orgami-accent-ink": "oklch(0.42 0.17 268)",
+				"--origami-accent-ink": "oklch(0.42 0.17 268)",
 			}
 		default:
 			return {
@@ -52,7 +52,7 @@ export function presetPreviewVars(preset: PresetId): Record<string, string> {
 				"--muted-foreground": "#8E95A5",
 				"--border": "rgba(255, 255, 255, 0.08)",
 				// darker accent for accent-colored TEXT on paper (~5:1 contrast)
-				"--orgami-accent-ink": "#818cf8",
+				"--origami-accent-ink": "#818cf8",
 			}
 	}
 }

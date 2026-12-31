@@ -1,5 +1,5 @@
 {
-	"name": "@orgami/worker",
+	"name": "@origami/worker",
 	"private": true,
 	"scripts": {
 		"dev": "wrangler dev --port 8787",

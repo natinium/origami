@@ -25,13 +25,13 @@ describe("buildThemeItem", () => {
 	it("emits a registry:theme item with dashless theme keys only", () => {
 		const item = buildThemeItem({ preset: "obsidian", accent: "vermilion", radius: 0.5 })
 		expect(item.type).toBe("registry:theme")
-		expect(item.name).toBe("orgami-theme")
+		expect(item.name).toBe("origami-theme")
 		const theme = (item.cssVars as Record<string, Record<string, string>>).theme
 		for (const key of Object.keys(theme)) {
 			expect(key.startsWith("--")).toBe(false)
 		}
 		expect(theme.radius).toBe("0.5rem")
-		expect(theme["orgami-accent"]).toBe("#E84D24")
+		expect(theme["origami-accent"]).toBe("#E84D24")
 	})
 
 	it("dark presets keep obsidian surfaces in dark vars", () => {

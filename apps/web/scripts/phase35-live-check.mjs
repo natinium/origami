@@ -3,7 +3,7 @@
 // (incl. the pro primitives wired in the placeholder-elimination pass).
 import { chromium } from "playwright"
 
-const BASE = "https://orgami.hq-paragonai.workers.dev"
+const BASE = "https://origami.hq-paragonai.workers.dev"
 const ROUTES = [
 	"/",
 	"/docs",

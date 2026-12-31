@@ -8,12 +8,12 @@
 	"description": "Ambient liquid Voronoi mesh backdrop (@paper-design/shaders-react) inside <ShaderStage> — live WebGL only while in view and holding a pool slot. Default colors read the live theme vars (Archival Paper / Obsidian polarity); speed 0 freezes a frame, reduced-motion pins the poster.",
 	"category": "shaders",
 	"dependencies": ["@paper-design/shaders-react@0.0.84"],
-	"registryDependencies": ["@orgami/shader-stage"],
+	"registryDependencies": ["@origami/shader-stage"],
 	"files": [{ "path": "registry/shared/platinum-mesh.tsx", "type": "registry:component", "target": "" }],
 	"demoPath": "registry/demos/platinum-mesh.demo.tsx",
 	"controls": [
 		{ "key": "speed", "label": "speed", "kind": "range", "min": 0, "max": 2, "step": 0.1, "default": 0.9 },
 		{ "key": "scale", "label": "scale", "kind": "range", "min": 0.3, "max": 1.6, "step": 0.1, "default": 0.8 }
 	],
-	"aiPrompt": "Render <PlatinumMesh speed={0.9} className=\"h-80 rounded-xl\" /> for a token-aware liquid-mesh backdrop. It mounts @paper-design/shaders-react Voronoi inside Orgami's <ShaderStage> pool (live only while visible), derives colors from CSS theme vars, and freezes at speed={0} or under prefers-reduced-motion."
+	"aiPrompt": "Render <PlatinumMesh speed={0.9} className=\"h-80 rounded-xl\" /> for a token-aware liquid-mesh backdrop. It mounts @paper-design/shaders-react Voronoi inside Origami's <ShaderStage> pool (live only while visible), derives colors from CSS theme vars, and freezes at speed={0} or under prefers-reduced-motion."
 }
