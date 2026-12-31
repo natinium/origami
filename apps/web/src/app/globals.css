@@ -2,6 +2,13 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Registry item copies synced into gitignored trees (pro-preview, demos,
+   synced component copies) ship Tailwind utilities too — v4 auto-detection
+   skips gitignored dirs, so scan them explicitly. Harmless on public CI where
+   the trees only hold generated stubs. */
+@source "../pro-preview";
+@source "../components";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
