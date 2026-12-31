@@ -5,9 +5,12 @@ import { expect, test } from "@playwright/test"
 
 /**
  * Phase 3A full visual + a11y + WebGL audit — extended in Phase 3B to the
- * complete 11-route preview catalog (10 pro pages + fold-starter).
+ * complete 11-route preview catalog (10 pro pages + fold-starter), then to
+ * the full 12-pro-item catalog (pro primitives refraction-hero and
+ * kinetic-scroll-story ship real demos too).
  *
- * Matrix: 25 routes × Desktop(1440×900)/Mobile(390×844) × Light/Dark.
+ * Matrix: 24 routes × Desktop(1440×900)/Mobile(390×844) × Light/Dark
+ * (12 pro previews + 8 free primitive previews + fold-starter + docs set).
  * Gates per page: 0 console/page errors, 0 horizontal overflow,
  * 0 webgl context losses, 0 critical/serious axe violations.
  * Screenshots: artifacts/phase3a-screenshots/
@@ -24,6 +27,18 @@ const PRO_PAGES = [
 	"veritas-trust",
 	"terra-topography",
 	"foundry-cli",
+	// pro primitives (class 1) — live demos wired via PRO_PAGE_DEMOS
+	"refraction-hero",
+	"kinetic-scroll-story",
+	// free primitive previews — the DEMOS-map wiring regression lock
+	"counter-roll",
+	"fold-tabs",
+	"magnification-dock",
+	"masked-reveal",
+	"paper-grain",
+	"platinum-mesh",
+	"split-compare",
+	"spotlight-card",
 ]
 const ROUTES = [
 	"/",
