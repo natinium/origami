@@ -152,7 +152,7 @@ export function FoldTabs({
 										padding: "1px 7px",
 										borderRadius: 999,
 										background: "color-mix(in oklab, var(--orgami-accent, #818CF8) 18%, transparent)",
-										color: "var(--orgami-accent, #818CF8)",
+										color: "var(--orgami-accent-ink, var(--orgami-accent, #818CF8))",
 									}}
 								>
 									{tab.count}
