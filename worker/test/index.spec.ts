@@ -233,16 +233,19 @@ describe("polar webhook — SDK validateEvent inside workerd", () => {
 	})
 })
 
-describe("phase 3A — 7-item pro catalog + KV-first item resolution", () => {
+describe("phase 3A/3B — 12-item pro catalog + KV-first item resolution", () => {
 	/** re-declared here: the original lives inside the routing describe scope */
 	const bundleHasItems = Object.keys(PRO_ITEMS_BASE).length > 0
 	/** The five Phase 3A landing pages join refraction-hero + kinetic-scroll-story. */
 	const PHASE3A_PRO = ["kanso-dev", "lumina-ai", "atelier-studio", "meridian-fintech", "pulse-launch"] as const
+	/** The five Phase 3B landing pages complete the 10-page pro catalog. */
+	const PHASE3B_PRO = ["sable-commerce", "orbit-changelog", "veritas-trust", "terra-topography", "foundry-cli"] as const
+	const ALL_PAGES = [...PHASE3A_PRO, ...PHASE3B_PRO]
 
-	test("all 7 pro names built into the bundle (founder checkout; public CI bundle is empty)", async () => {
+	test("all 12 pro names built into the bundle (founder checkout; public CI bundle is empty)", async () => {
 		if (!bundleHasItems) return // public-repo CI: metadata-only build, honest skip
 		const names = Object.keys(PRO_ITEMS_BASE)
-		for (const name of ["refraction-hero", "kinetic-scroll-story", ...PHASE3A_PRO]) {
+		for (const name of ["refraction-hero", "kinetic-scroll-story", ...ALL_PAGES]) {
 			expect(names, `${name} missing from bundle`).toContain(name)
 		}
 	})
@@ -290,11 +293,11 @@ describe("phase 3A — 7-item pro catalog + KV-first item resolution", () => {
 		expect(radixItem.name).toBe("kanso-dev")
 	})
 
-	test("every phase 3A pro slug passes the gated 200 path (founder checkout)", async () => {
+	test("every phase 3A/3B pro slug passes the gated 200 path (founder checkout)", async () => {
 		if (!bundleHasItems) return // public CI: honest skip
 		const hash = await sha256Hex("ORGAMI-TEST-VALID")
 		await kv().put(`lic:${hash}`, "1")
-		for (const name of PHASE3A_PRO) {
+		for (const name of ALL_PAGES) {
 			const res = await SELF.fetch(`http://example.com/r/pro/base/${name}.json`, {
 				headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
 			})

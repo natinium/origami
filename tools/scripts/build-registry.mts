@@ -31,6 +31,7 @@ import { execSync } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
 import ts from "typescript"
+import { readConsumerSource } from "../registry-tools/src/consumer-source.ts"
 import { checkLicense } from "../registry-tools/src/licenses.ts"
 import { assertManifest, type Manifest } from "../registry-tools/src/manifests.ts"
 
@@ -448,13 +449,14 @@ for (const m of pro) {
 	const demoSrc = join(ROOT, m.demoPath)
 	if (!existsSync(pageSrc) || !existsSync(demoSrc)) continue
 	// free registryDependencies are ALSO siblings of the page at consumer install
-	// time — copy them into pro-preview so the relative imports resolve
+	// time — copy them into pro-preview so the relative imports resolve.
+	// readConsumerSource inlines Class 2 contracts (primitives) so the copy
+	// compiles standalone in the flat preview tree.
 	for (const dep of m.registryDependencies ?? []) {
 		const depName = dep.split("/")[1]
-		const freeManifest = free.find((f) => f.name === depName)
-		if (!freeManifest) continue
-		const srcPath = join(ROOT, freeManifest.files[0].path)
-		if (existsSync(srcPath)) writeFileSync(join(proPreviewDir, `${depName}.tsx`), readFileSync(srcPath, "utf8"))
+		if (!free.some((f) => f.name === depName)) continue
+		const consumer = readConsumerSource(ROOT, depName)
+		if (consumer) writeFileSync(join(proPreviewDir, `${depName}.tsx`), consumer)
 	}
 	writeFileSync(join(proPreviewDir, `${m.name}.tsx`), readFileSync(pageSrc, "utf8"))
 	// demo wrapper: rewrite "../pages/<name>" → "./<name>" (flat pro-preview layout)
@@ -475,8 +477,8 @@ const proPageLines = [
 	"",
 	"export const PRO_PAGE_DEMOS: Record<string, ComponentType<DemoProps> | null> = {",
 	...(proPageDemos.length === 0
-		? ["	/* no private pro sources in this checkout — /preview/<slug> renders posters */"]
-		: proPageDemos.map((n) => `	"${n}": ${pascal(n)}PageDemo,`)),
+		? ["    /* no private pro sources in this checkout — /preview/<slug> renders posters */"]
+		: proPageDemos.map((n) => `     "${n}": ${pascal(n)}PageDemo,`)),
 	"}",
 	"",
 ]
@@ -551,6 +553,11 @@ const PRO_SIGS = [
 	"AtelierStudioPage",
 	"MeridianFintechPage",
 	"PulseLaunchPage",
+	"SableCommercePage",
+	"OrbitChangelogPage",
+	"VeritasTrustPage",
+	"TerraTopographyPage",
+	"FoundryCliPage",
 	"refraction-hero.tsx",
 	"kinetic-scroll-story.tsx",
 	"kanso-dev.tsx",
@@ -558,6 +565,11 @@ const PRO_SIGS = [
 	"atelier-studio.tsx",
 	"meridian-fintech.tsx",
 	"pulse-launch.tsx",
+	"sable-commerce.tsx",
+	"orbit-changelog.tsx",
+	"veritas-trust.tsx",
+	"terra-topography.tsx",
+	"foundry-cli.tsx",
 ]
 let leak = ""
 try {

@@ -100,6 +100,9 @@ function scaffold(dir: string, opts: ScaffoldOpts) {
 		registries["@orgami"] = { url: `${STATIC_URL}/r/free/radix/{name}.json` }
 	}
 	if (opts.style === "pro") {
+		// pages declare FREE registryDependencies (@orgami/…) alongside the pro
+		// item — both registries must be resolvable in the same consumer
+		registries["@orgami"] = { url: `${STATIC_URL}/r/free/{name}.json` }
 		registries["@orgami-pro"] = {
 			url: `${WORKER_URL}/r/pro/{name}.json`,
 			headers: { Authorization: `Bearer ${LICENSE_KEY}` },
@@ -295,6 +298,23 @@ const main = async () => {
 			["kanso-dev"],
 			`import KansoDevPage from "@/components/kanso-dev"\n\nexport default function Home() {\n\treturn <KansoDevPage />\n}\n`,
 			["gsap", "@gsap/react"],
+		)
+	}
+
+	if (workerUp) {
+		await consumerGate(
+			"D. pro consumer — sable-commerce via local wrangler dev /r/pro (phase 3B)",
+			"pro",
+			["sable-commerce"],
+			`import SableCommercePage from "@/components/sable-commerce"\n\nexport default function Home() {\n\treturn <SableCommercePage />\n}\n`,
+			["motion"],
+		)
+		await consumerGate(
+			"E. pro consumer — foundry-cli via local wrangler dev /r/pro (phase 3B, class 2 dep)",
+			"pro",
+			["foundry-cli"],
+			`import FoundryCliPage from "@/components/foundry-cli"\n\nexport default function Home() {\n\treturn <FoundryCliPage />\n}\n`,
+			["motion", "@base-ui/react"],
 		)
 	}
 

@@ -23,6 +23,11 @@ const PRO_SIGNATURES = [
 	"AtelierStudioPage",
 	"MeridianFintechPage",
 	"PulseLaunchPage",
+	"SableCommercePage",
+	"OrbitChangelogPage",
+	"VeritasTrustPage",
+	"TerraTopographyPage",
+	"FoundryCliPage",
 	"refraction-hero.tsx",
 	"kinetic-scroll-story.tsx",
 	"kanso-dev.tsx",
@@ -30,6 +35,11 @@ const PRO_SIGNATURES = [
 	"atelier-studio.tsx",
 	"meridian-fintech.tsx",
 	"pulse-launch.tsx",
+	"sable-commerce.tsx",
+	"orbit-changelog.tsx",
+	"veritas-trust.tsx",
+	"terra-topography.tsx",
+	"foundry-cli.tsx",
 ]
 let failures = 0
 const fail = (m: string) => {
@@ -76,6 +86,11 @@ const proPaths = [
 	"registry/pro/pages/atelier-studio.tsx",
 	"registry/pro/pages/meridian-fintech.tsx",
 	"registry/pro/pages/pulse-launch.tsx",
+	"registry/pro/pages/sable-commerce.tsx",
+	"registry/pro/pages/orbit-changelog.tsx",
+	"registry/pro/pages/veritas-trust.tsx",
+	"registry/pro/pages/terra-topography.tsx",
+	"registry/pro/pages/foundry-cli.tsx",
 	"apps/web/src/pro-preview/pro-pages.ts",
 ]
 try {

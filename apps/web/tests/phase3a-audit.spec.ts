@@ -4,15 +4,27 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 /**
- * Phase 3A full visual + a11y + WebGL audit.
+ * Phase 3A full visual + a11y + WebGL audit — extended in Phase 3B to the
+ * complete 11-route preview catalog (10 pro pages + fold-starter).
  *
- * Matrix: 20 routes × Desktop(1440×900)/Mobile(390×844) × Light/Dark.
+ * Matrix: 25 routes × Desktop(1440×900)/Mobile(390×844) × Light/Dark.
  * Gates per page: 0 console/page errors, 0 horizontal overflow,
  * 0 webgl context losses, 0 critical/serious axe violations.
  * Screenshots: artifacts/phase3a-screenshots/
  */
 
-const PRO_PAGES = ["kanso-dev", "lumina-ai", "atelier-studio", "meridian-fintech", "pulse-launch"]
+const PRO_PAGES = [
+	"kanso-dev",
+	"lumina-ai",
+	"atelier-studio",
+	"meridian-fintech",
+	"pulse-launch",
+	"sable-commerce",
+	"orbit-changelog",
+	"veritas-trust",
+	"terra-topography",
+	"foundry-cli",
+]
 const ROUTES = [
 	"/",
 	"/docs",
@@ -127,6 +139,16 @@ test("pro preview pages expose their section testids", async ({ page }) => {
 	await expect(page.getByTestId("meridian-calculator")).toBeVisible()
 	await page.goto("/preview/pulse-launch", { waitUntil: "networkidle" })
 	await expect(page.getByTestId("pulse-claim")).toBeVisible()
+	await page.goto("/preview/sable-commerce", { waitUntil: "networkidle" })
+	await expect(page.getByTestId("sable-hero")).toBeVisible()
+	await page.goto("/preview/orbit-changelog", { waitUntil: "networkidle" })
+	await expect(page.getByTestId("orbit-timeline")).toBeVisible()
+	await page.goto("/preview/veritas-trust", { waitUntil: "networkidle" })
+	await expect(page.getByTestId("veritas-sla")).toBeVisible()
+	await page.goto("/preview/terra-topography", { waitUntil: "networkidle" })
+	await expect(page.getByTestId("terra-hero")).toBeVisible()
+	await page.goto("/preview/foundry-cli", { waitUntil: "networkidle" })
+	await expect(page.getByTestId("foundry-bench")).toBeVisible()
 })
 
 test("customizer iframe live-retokens the preview via postMessage", async ({ page }) => {

@@ -1,0 +1,15 @@
+{
+	"name": "orbit-changelog",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Orbit Changelog — Landing Page",
+	"description": "Product changelog, roadmap & micro-SaaS page: crisp monochrome editorial precision, ribbed-glass accent strip, counter-roll adoption telemetry, fold-tabs release filter (All/Shaders/CLI/Engine) with upvote pills, inline live code-diff preview card, three-lane roadmap board and three-tier pricing. Motion via motion/react LazyMotion domAnimation — no GSAP. Token-aware light/dark; prefers-reduced-motion renders final counter values and static pills. Installable as @orgami-pro/orbit-changelog and as a standalone Next.js template.",
+	"category": "pro-landing",
+	"dependencies": ["motion@15.0.3"],
+	"registryDependencies": ["@orgami/ribbed-glass", "@orgami/counter-roll", "@orgami/fold-tabs"],
+	"files": [{ "path": "registry/pro/pages/orbit-changelog.tsx", "type": "registry:block", "target": "" }],
+	"demoPath": "registry/pro/demos/orbit-changelog.demo.tsx",
+	"aiPrompt": "Render <OrbitChangelogPage /> for a public changelog micro-SaaS: monochrome editorial type, ribbed-glass hero strip, counter-roll telemetry, fold-tabs channel filter over the release timeline, clickable upvote pills, a code-diff preview card that swaps per selected release, roadmap lanes and segmented pricing. Token-aware light/dark; prefers-reduced-motion static."
+}

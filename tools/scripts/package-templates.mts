@@ -20,6 +20,7 @@
 import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
+import { readConsumerSource } from "../registry-tools/src/consumer-source.ts"
 
 const ROOT = process.cwd()
 if (!existsSync(join(ROOT, "pnpm-workspace.yaml"))) {
@@ -70,7 +71,7 @@ function pascal(slug: string): string {
 		.join("")
 }
 
-/** collect transitive free siblings: pro page relative imports → registry/shared files */
+/** collect transitive free siblings: pro page relative imports → consumer-ready sources */
 function collectSiblings(
 	pageContent: string,
 	manifest: TemplateSpec["manifest"],
@@ -80,10 +81,10 @@ function collectSiblings(
 	const declared = (manifest.registryDependencies ?? []).map((d) => d.split("/")[1] ?? d)
 	for (const name of new Set([...imports, ...declared])) {
 		if (acc.has(name)) continue
-		const path = join(ROOT, "registry/shared", `${name}.tsx`)
-		if (!existsSync(path)) continue
+		const src = readConsumerSource(ROOT, name)
+		if (!src) continue
 		acc.add(name)
-		collectSiblings(readFileSync(path, "utf8"), { ...manifest, registryDependencies: [] }, acc)
+		collectSiblings(src, { ...manifest, registryDependencies: [] }, acc)
 	}
 	return acc
 }
@@ -110,7 +111,9 @@ function buildSpec(manifestPath: string): TemplateSpec | null {
 function npmImportsOf(sources: Array<{ path: string; content: string }>): Set<string> {
 	const pkgs = new Set<string>()
 	for (const s of sources) {
-		for (const m of s.content.matchAll(/from\s+["']([^"'.][^"']*)["']/g)) {
+		// static imports: from "pkg" — and dynamic ones: await import("pkg")
+		// (the pro shaders lazy-load ogl on intersection, deps must still be declared)
+		for (const m of s.content.matchAll(/(?:from\s+|\bimport\s*\(\s*)["']([^"'.][^"']*)["']/g)) {
 			const spec = m[1]
 			const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
 			if (VERSIONS[pkg]) pkgs.add(pkg)
@@ -125,8 +128,8 @@ function writeTemplate(spec: TemplateSpec, outDir: string): Array<{ path: string
 	const siblings = [...collectSiblings(pageContent, spec.manifest)]
 	const sources = [{ path: spec.pageFile, content: pageContent }]
 	for (const name of siblings) {
-		const p = join(ROOT, "registry/shared", `${name}.tsx`)
-		sources.push({ path: p, content: readFileSync(p, "utf8") })
+		const src = readConsumerSource(ROOT, name)
+		if (src) sources.push({ path: `registry-shared/${name}.tsx`, content: src })
 	}
 	const deps = [...npmImportsOf(sources)].sort()
 	const gsapUsed = deps.includes("gsap")
@@ -259,11 +262,11 @@ export type OrgamiConfig = typeof orgamiConfig
 `,
 	)
 
-	// components — page + free siblings (verbatim registry sources)
+	// components — page + free siblings (consumer-ready: class 2 contracts inlined)
 	writeFileSync(rel(`src/components/${spec.slug}.tsx`), pageContent)
 	for (const name of siblings) {
-		const p = join(ROOT, "registry/shared", `${name}.tsx`)
-		writeFileSync(rel(`src/components/${name}.tsx`), readFileSync(p, "utf8"))
+		const src = readConsumerSource(ROOT, name)
+		if (src) writeFileSync(rel(`src/components/${name}.tsx`), src)
 	}
 
 	// README

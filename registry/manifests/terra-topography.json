@@ -1,0 +1,15 @@
+{
+	"name": "terra-topography",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Terra Topography — Landing Page",
+	"description": "Climate, energy & geospatial telemetry platform page: deep obsidian/forest-slate with warm amber highlights and a custom procedural ogl WebGL topographic contour shader (dynamic-imported, IntersectionObserver-gated, mobile + reduced-motion skip, zero Three.js, < 35 KB lib). Regional telemetry grid switcher retunes the shader elevation, live metrics and SVG sensor bars; GSAP scrub narrative workflow; impact counter-roll metrics; deployment inquiry CTA. Installable as @orgami-pro/terra-topography and as a standalone Next.js template.",
+	"category": "pro-landing",
+	"dependencies": ["gsap@3.15.1", "@gsap/react@2.1.2", "ogl@1.0.11"],
+	"registryDependencies": ["@orgami/counter-roll"],
+	"files": [{ "path": "registry/pro/pages/terra-topography.tsx", "type": "registry:block", "target": "" }],
+	"demoPath": "registry/pro/demos/terra-topography.demo.tsx",
+	"aiPrompt": "Render <TerraTopographyPage /> for a geospatial telemetry platform: obsidian/forest-slate with amber accents, procedural ogl contour shader hero, region switcher that morphs the contour elevation + SVG sensor bars, GSAP scrub workflow rail, counter-roll impact metrics and a deployment inquiry slab. Token-aware light/dark; prefers-reduced-motion renders static posters."
+}

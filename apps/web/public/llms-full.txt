@@ -54,6 +54,12 @@ Install: `npx shadcn@latest add @orgami/fold-tabs` (radix variant: `…/r/free/r
 Dependencies: radix-ui@1.10.1, motion@15.0.3
 AI prompt: Render <FoldTabs tabs={[{id, label, count}]} onValueChange={fn} /> for a gliding-pill tab switcher. This is the Base UI variant — the exported signature is identical to the radix variant (see the contract), so swapping styles never changes call sites.
 Docs: https://orgami.paragon.et/docs/fold-tabs
+## Foundry CLI — Landing Page (pro, class 3)
+Open-source devtool, CLI & cloud runtime page: ultra-sharp terminal-editorial monochrome with a bayer-dither accent horizon. Multi-step CLI & stack configurator (pnpm/npm/bun × Node/Bun/Deno/Edge × init flags) updating the install command and terminal output preview live, latency/throughput comparison table with tabular-nums bars, magnification-dock ecosystem bar with tooltips and badges, OSS Free / Pro Cloud / Dedicated VPC pricing. GSAP-free; dock springs and dither wave respect reduced motion. Installable as @orgami-pro/foundry-cli and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/foundry-cli` with Authorization: Bearer <ORGAMI-…>
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/bayer-dither, @orgami/magnification-dock
+Docs: https://orgami.paragon.et/docs/foundry-cli
 ## Hold to Confirm (free, class 1)
 Accessible press-and-hold confirmation button with a progress ring, pointer + keyboard (Enter/Space) hold semantics, cancel on release, aria-live status and reduced-motion-safe progress bar.
 Install: `npx shadcn@latest add @orgami/hold-confirm` (radix variant: `…/r/free/radix/hold-confirm.json`)
@@ -99,6 +105,12 @@ Modern treasury & programmable ledger landing page: charcoal/emerald-slate preci
 Install (requires license): `shadcn add @orgami-pro/meridian-fintech` with Authorization: Bearer <ORGAMI-…>
 Dependencies: ogl@1.0.11, motion@15.0.3
 Docs: https://orgami.paragon.et/docs/meridian-fintech
+## Orbit Changelog — Landing Page (pro, class 3)
+Product changelog, roadmap & micro-SaaS page: crisp monochrome editorial precision, ribbed-glass accent strip, counter-roll adoption telemetry, fold-tabs release filter (All/Shaders/CLI/Engine) with upvote pills, inline live code-diff preview card, three-lane roadmap board and three-tier pricing. Motion via motion/react LazyMotion domAnimation — no GSAP. Token-aware light/dark; prefers-reduced-motion renders final counter values and static pills. Installable as @orgami-pro/orbit-changelog and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/orbit-changelog` with Authorization: Bearer <ORGAMI-…>
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/ribbed-glass, @orgami/counter-roll, @orgami/fold-tabs
+Docs: https://orgami.paragon.et/docs/orbit-changelog
 ## Paper Aurora (free, class 1)
 @paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
 Install: `npx shadcn@latest add @orgami/paper-aurora` (radix variant: `…/r/free/radix/paper-aurora.json`)
@@ -135,6 +147,12 @@ SharedStudioEngine ribbed-refraction panel — one shared 2D canvas loop (30fps,
 Install: `npx shadcn@latest add @orgami/ribbed-glass` (radix variant: `…/r/free/radix/ribbed-glass.json`)
 AI prompt: Render <RibbedGlass ribCount={24} refract={0.6} className="h-64 rounded-xl" /> for a fluted-glass panel drawn on one shared 2D canvas (no WebGL context). Tune ribCount for rib density and refract for the pointer-driven light bend.
 Docs: https://orgami.paragon.et/docs/ribbed-glass
+## Sable Commerce — Landing Page (pro, class 3)
+Luxury D2C & headless product flagship: warm editorial bone/paper light polarity, matte obsidian dark, paper-grain texture, bronze accent, serif display type. Lookbook hero with variant/finish swatch selector (layoutId ring), material split-compare zoom, spotlight collection cards, masked-reveal atelier story on grain, guarantee slab, and a slide-out shopping bag drawer with real quantity/subtotal math (AnimatePresence + layoutId). Motion via motion/react LazyMotion domMax — no GSAP. Token-aware light/dark; prefers-reduced-motion static. Installable as @orgami-pro/sable-commerce and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/sable-commerce` with Authorization: Bearer <ORGAMI-…>
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/paper-grain, @orgami/split-compare, @orgami/spotlight-card, @orgami/masked-reveal
+Docs: https://orgami.paragon.et/docs/sable-commerce
 ## Shader Stage (free, class 1)
 WebGL budget wrapper. Global pool (6 desktop / 3 mobile) of live shader mounts with IntersectionObserver gating, hard dispose() on exit, FIFO queue, reduced-motion posters and context-loss recovery. Chromium evicts the oldest context past 16 live contexts — never mount unwrapped shaders.
 Install: `npx shadcn@latest add @orgami/shader-stage` (radix variant: `…/r/free/radix/shader-stage.json`)
@@ -151,3 +169,15 @@ Install: `npx shadcn@latest add @orgami/spotlight-card` (radix variant: `…/r/f
 Dependencies: motion@15.0.3
 AI prompt: Render <SpotlightCard intensity={0.22}>content</SpotlightCard> for a cursor-tracking spotlight card. It sets --mx/--my from pointer position, paints a radial accent wash plus a 1px specular gradient border, and lifts on a motion/react spring (disabled under reduced motion).
 Docs: https://orgami.paragon.et/docs/spotlight-card
+## Terra Topography — Landing Page (pro, class 3)
+Climate, energy & geospatial telemetry platform page: deep obsidian/forest-slate with warm amber highlights and a custom procedural ogl WebGL topographic contour shader (dynamic-imported, IntersectionObserver-gated, mobile + reduced-motion skip, zero Three.js, < 35 KB lib). Regional telemetry grid switcher retunes the shader elevation, live metrics and SVG sensor bars; GSAP scrub narrative workflow; impact counter-roll metrics; deployment inquiry CTA. Installable as @orgami-pro/terra-topography and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/terra-topography` with Authorization: Bearer <ORGAMI-…>
+Dependencies: gsap@3.15.1, @gsap/react@2.1.2, ogl@1.0.11
+Registry dependencies: @orgami/counter-roll
+Docs: https://orgami.paragon.et/docs/terra-topography
+## Veritas Trust — Landing Page (pro, class 3)
+Enterprise compliance, security & legal-tech SaaS page: Swiss architectural grid, Archival Paper light default with clean Obsidian dark, crisp 1px rules, deep cobalt/vermilion accents. Interactive compliance & security control matrix (fold-tabs framework filter + fold-dialog evidence modals), GSAP ScrollTrigger SLA breakdown, trust-badge bar that drives the matrix filter, procurement-ready Team/Enterprise pricing. GSAP + ScrollTrigger in a single reverted context; reduced-motion static. Installable as @orgami-pro/veritas-trust and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/veritas-trust` with Authorization: Bearer <ORGAMI-…>
+Dependencies: gsap@3.15.1, @gsap/react@2.1.2, motion@15.0.3
+Registry dependencies: @orgami/fold-tabs, @orgami/fold-dialog
+Docs: https://orgami.paragon.et/docs/veritas-trust
