@@ -44,6 +44,47 @@ function maxForDevice(): number {
 	return window.matchMedia("(pointer: coarse)").matches ? MAX_ACTIVE_MOBILE : MAX_ACTIVE_DESKTOP
 }
 
+// ---------- token color resolution ----------
+// Theme tokens are authored in oklch(); getComputedStyle hands back computed
+// functional strings like "lab(11.27% 0.3 1.9)". Third-party shader wrappers
+// (and hand-rolled hex parsers) only understand hex — the browser does the
+// conversion natively when a color is painted into a 1×1 canvas.
+
+let colorProbe: CanvasRenderingContext2D | null | undefined
+
+function probeCtx(): CanvasRenderingContext2D | null {
+	if (colorProbe === undefined) {
+		const c = document.createElement("canvas")
+		c.width = 1
+		c.height = 1
+		colorProbe = c.getContext("2d", { willReadFrequently: true })
+	}
+	return colorProbe
+}
+
+/**
+ * Resolve ANY computed CSS color (hex, rgb(), lab(), oklch(), …) to #rrggbb
+ * by letting the browser rasterize one pixel and reading it back. Client-side
+ * only (calls into canvas); returns `fallback` for unparseable input.
+ */
+export function cssColorToHex(color: string, fallback = "#000000"): string {
+	const s = color.trim()
+	if (!s) return fallback
+	if (/^#[0-9a-fA-F]{6}$/.test(s)) return s
+	if (/^#[0-9a-fA-F]{3}$/.test(s)) return `#${s[1]}${s[1]}${s[2]}${s[2]}${s[3]}${s[3]}`
+	const ctx = probeCtx()
+	if (!ctx) return fallback
+	// sentinel: a failed assignment leaves fillStyle unchanged
+	ctx.fillStyle = "rgba(255, 0, 177, 0.00392156862745098)"
+	ctx.fillStyle = s
+	if (ctx.fillStyle === "rgba(255, 0, 177, 0.00392156862745098)") return fallback
+	ctx.clearRect(0, 0, 1, 1)
+	ctx.fillStyle = s
+	ctx.fillRect(0, 0, 1, 1)
+	const d = ctx.getImageData(0, 0, 1, 1).data
+	return `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`
+}
+
 function getPool(): PoolState {
 	if (typeof window === "undefined") return { active: 0, max: MAX_ACTIVE_DESKTOP, held: new Set(), queue: [] }
 	const w = window

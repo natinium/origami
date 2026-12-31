@@ -56,6 +56,7 @@ export function PaperGrain({
 	surface = false,
 	className,
 	style,
+	children,
 	...rest
 }: PaperGrainProps) {
 	const overlay: React.CSSProperties = {
@@ -70,7 +71,7 @@ export function PaperGrain({
 	return (
 		<div
 			className={className}
-			aria-hidden="true"
+			aria-hidden={children ? undefined : true}
 			data-testid={rest["data-testid"] ?? "orgami-paper-grain"}
 			style={
 				surface
@@ -93,6 +94,7 @@ export function PaperGrain({
 					background: WARMTH_TINT[warmth],
 				}}
 			/>
+			{children ? <div style={{ position: "relative" }}>{children}</div> : null}
 			{surface ? null : <div style={overlay} />}
 			{surface ? <div style={{ ...overlay, position: "absolute" }} /> : null}
 		</div>
