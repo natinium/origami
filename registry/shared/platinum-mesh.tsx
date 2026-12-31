@@ -18,7 +18,7 @@
  */
 import { Voronoi } from "@paper-design/shaders-react"
 import { useEffect, useState } from "react"
-import { ShaderPoster, ShaderStage } from "./shader-stage"
+import { cssColorToHex, ShaderPoster, ShaderStage } from "./shader-stage"
 
 export interface PlatinumMeshProps {
 	/** animation speed; 0 freezes a frame (stops the rAF loop) */
@@ -51,7 +51,7 @@ export function PlatinumMesh({ speed = 0.9, colors, scale = 0.8, className, styl
 	useEffect(() => {
 		if (colors) return
 		const cs = getComputedStyle(document.body)
-		const read = (name: string, fallback: string) => (cs.getPropertyValue(name).trim() || fallback).slice(0, 40)
+		const read = (name: string, fallback: string) => cssColorToHex(cs.getPropertyValue(name).trim(), fallback)
 		const accent = read("--orgami-accent", "#818CF8")
 		const bg = read("--background", "#06070A")
 		const card = read("--card", "#0B0D13")
