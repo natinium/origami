@@ -45,7 +45,9 @@ const server = spawn(
 	},
 )
 const cleanupFns: Array<() => void> = [() => server.kill()]
-process.on("exit", () => cleanupFns.forEach((f) => f()))
+process.on("exit", () => {
+	for (const f of cleanupFns) f()
+})
 
 // wait for the static server
 const waitFor = async (url: string, tries = 40): Promise<boolean> => {

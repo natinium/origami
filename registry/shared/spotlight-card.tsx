@@ -15,7 +15,7 @@
  * prefers-reduced-motion keeps the spotlight but removes the lift.
  * Works cleanly in Paper Light and Obsidian Dark (token-mixed colors only).
  */
-import { domAnimation, LazyMotion, m } from "motion/react"
+import { m } from "motion/react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 export interface SpotlightCardProps {
