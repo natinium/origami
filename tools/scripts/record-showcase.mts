@@ -19,7 +19,7 @@
  * clear message if it cannot reach one). Playwright browsers: `pnpm exec
  * playwright install chromium` once per machine.
  */
-import { mkdirSync, existsSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { chromium } from "playwright"
 

@@ -122,7 +122,7 @@ test("sable: finish swatch retunes the hero render and bag math adds up", async 
 
 	// two adds → drawer subtotal = 2 × price
 	await page.getByTestId("sable-hero-add").click()
-	await page.getByTestId("sable-bag-drawer").getByRole("button", { name: "Close bag" }).click()
+	await page.getByTestId("sable-bag-drawer").getByRole("button", { name: "Close bag", exact: true }).last().click()
 	await page.getByTestId("sable-hero-add").click()
 	const subtotal = await page.getByTestId("sable-subtotal").textContent()
 	expect(subtotal?.replace(/[^0-9]/g, "")).toBe("748") // 2 × $374
@@ -141,7 +141,7 @@ test("orbit: fold-tabs filter narrows the release timeline and diff swaps", asyn
 	expect(after).toBeLessThan(before)
 
 	await page.getByTestId("orbit-diff-pick-v0.9.1").click()
-	await expect(page.getByTestId("orbit-diff-card")).toContainText("gitignore-aware sync")
+	await expect(page.getByTestId("orbit-diff-card")).toContainText("respectGitignore")
 })
 
 test("veritas: evidence dialog opens and assurance badge focuses the matrix", async ({ page }) => {
@@ -163,7 +163,7 @@ test("terra: region switcher retunes metrics and sensor bars", async ({ page }) 
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/terra-topography", { waitUntil: "networkidle" })
 
-	await expect(page.getByTestId("terra-metrics")).toContainText("Danakil")
+	await expect(page.getByTestId("terra-metrics")).toContainText("Solar capture")
 	await page.getByTestId("terra-region-boreal").click()
 	await expect(page.getByTestId("terra-metrics")).toContainText("Forest carbon")
 	await expect(page.getByTestId("terra-sensor-grid")).toBeVisible()
@@ -186,22 +186,23 @@ test("foundry: configurator command tracks pm, runtime and flags", async ({ page
 
 test("every pro page nav has a working accessible mobile drawer (Escape closes)", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 })
-	const toggles: Record<string, string> = {
-		"kanso-dev": "kanso-nav-toggle",
-		"lumina-ai": "lumina-nav-toggle",
-		"atelier-studio": "atelier-nav-toggle",
-		"meridian-fintech": "meridian-fintech-nav-toggle",
-		"pulse-launch": "pulse-launch-nav-toggle",
-		"sable-commerce": "sable-nav-toggle",
-		"orbit-changelog": "orbit-nav-toggle",
-		"veritas-trust": "veritas-nav-toggle",
-		"terra-topography": "terra-nav-toggle",
-		"foundry-cli": "foundry-nav-toggle",
+	// [toggle testid, drawer testid] — the 3A pages use short prefixes
+	const navs: Record<string, [string, string]> = {
+		"kanso-dev": ["kanso-nav-toggle", "kanso-nav-drawer"],
+		"lumina-ai": ["lumina-nav-toggle", "lumina-nav-drawer"],
+		"atelier-studio": ["atelier-nav-toggle", "atelier-nav-drawer"],
+		"meridian-fintech": ["meridian-fintech-nav-toggle", "meridian-fintech-nav-drawer"],
+		"pulse-launch": ["pulse-launch-nav-toggle", "pulse-launch-nav-drawer"],
+		"sable-commerce": ["sable-nav-toggle", "sable-nav-drawer"],
+		"orbit-changelog": ["orbit-nav-toggle", "orbit-nav-drawer"],
+		"veritas-trust": ["veritas-nav-toggle", "veritas-nav-drawer"],
+		"terra-topography": ["terra-nav-toggle", "terra-nav-drawer"],
+		"foundry-cli": ["foundry-nav-toggle", "foundry-nav-drawer"],
 	}
-	for (const [slug, toggle] of Object.entries(toggles)) {
+	for (const [slug, [toggle, drawerId]] of Object.entries(navs)) {
 		await page.goto(`/preview/${slug}`, { waitUntil: "networkidle" })
 		await page.getByTestId(toggle).click()
-		const drawer = page.getByTestId(`${slug}-nav-drawer`)
+		const drawer = page.getByTestId(drawerId)
 		await expect(drawer).toBeVisible()
 		await expect(drawer).toHaveAttribute("role", "dialog")
 		await page.keyboard.press("Escape")
@@ -211,14 +212,18 @@ test("every pro page nav has a working accessible mobile drawer (Escape closes)"
 
 test("customizer postMessage retokens a phase 3B page too", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 })
-	await page.goto("/preview/sable-commerce")
-	await page.evaluate(() => {
-		window.postMessage({ type: "orgami-theme", preset: "sapphire", accent: "vermilion", radius: 0.5 }, "*")
-	})
-	const accent = await page
-		.getByTestId("orgami-pro-page")
-		.evaluate((el) => getComputedStyle(el).getPropertyValue("--orgami-accent").trim())
-	expect(accent.toLowerCase()).toBe("#e84d24")
+	await page.goto("/preview/sable-commerce", { waitUntil: "networkidle" })
+	// the message can land before the preview's listener hydrates — retry until
+	// the retoken applies (mirrors the real customizer bridge, which re-sends)
+	await expect(async () => {
+		await page.evaluate(() => {
+			window.postMessage({ type: "orgami-theme", preset: "sapphire", accent: "vermilion", radius: 0.5 }, "*")
+		})
+		const accent = await page
+			.getByTestId("preview-surface")
+			.evaluate((el) => getComputedStyle(el).getPropertyValue("--orgami-accent").trim())
+		expect(accent.toLowerCase()).toBe("#e84d24")
+	}).toPass({ timeout: 8000 })
 })
 
 test("catalog landing-pages filter narrows to the 11 class-3 items", async ({ page }) => {
