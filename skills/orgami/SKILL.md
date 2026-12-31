@@ -1,4 +1,5 @@
 ---
+
 name: "orgami"
 description: "Compose Orgami motion components, WebGL shaders and dual-variant primitives — including Pro landing pages — following the ShaderStage pool, reduced-motion and license rules."
 ---
@@ -9,34 +10,34 @@ Orgami is a shadcn-native registry of studio-grade React motion components, WebG
 
 ## Catalog
 
-| Item | Tier | Class | Install |
-| --- | --- | --- | --- |
-| Atelier Studio — Landing Page | pro | 3 | `npx shadcn@latest add @orgami-pro/atelier-studio` |
-| Bayer Dither | free | 1 | `npx shadcn@latest add @orgami/bayer-dither` |
-| Counter Roll | free | 1 | `npx shadcn@latest add @orgami/counter-roll` |
-| Fold Card | free | 1 | `npx shadcn@latest add @orgami/fold-card` |
-| Fold Dialog (Base UI) | free | 2 | `npx shadcn@latest add @orgami/fold-dialog` |
-| Fold Dialog (Radix) | free | 2 | `npx shadcn@latest add @orgami/fold-dialog` |
-| Fold Starter — Landing Page | free | 3 | `npx shadcn@latest add @orgami/fold-starter` |
-| Fold Tabs (Base UI) | free | 2 | `npx shadcn@latest add @orgami/fold-tabs` |
-| Fold Tabs (Radix) | free | 2 | `npx shadcn@latest add @orgami/fold-tabs` |
-| Hold to Confirm | free | 1 | `npx shadcn@latest add @orgami/hold-confirm` |
-| Kanso Dev — Landing Page | pro | 3 | `npx shadcn@latest add @orgami-pro/kanso-dev` |
-| Kinetic Scroll Story | pro | 1 | `npx shadcn@latest add @orgami-pro/kinetic-scroll-story` |
-| Lumina AI — Landing Page | pro | 3 | `npx shadcn@latest add @orgami-pro/lumina-ai` |
-| Magnification Dock (Base UI) | free | 2 | `npx shadcn@latest add @orgami/magnification-dock` |
-| Magnification Dock (Radix) | free | 2 | `npx shadcn@latest add @orgami/magnification-dock` |
-| Masked Reveal | free | 1 | `npx shadcn@latest add @orgami/masked-reveal` |
-| Meridian Fintech — Landing Page | pro | 3 | `npx shadcn@latest add @orgami-pro/meridian-fintech` |
-| Paper Aurora | free | 1 | `npx shadcn@latest add @orgami/paper-aurora` |
-| Paper Grain | free | 1 | `npx shadcn@latest add @orgami/paper-grain` |
-| Platinum Mesh | free | 1 | `npx shadcn@latest add @orgami/platinum-mesh` |
-| Pulse Launch — Landing Page | pro | 3 | `npx shadcn@latest add @orgami-pro/pulse-launch` |
-| Refraction Hero | pro | 1 | `npx shadcn@latest add @orgami-pro/refraction-hero` |
-| Ribbed Glass | free | 1 | `npx shadcn@latest add @orgami/ribbed-glass` |
-| Shader Stage | free | 1 | `npx shadcn@latest add @orgami/shader-stage` |
-| Split Compare | free | 1 | `npx shadcn@latest add @orgami/split-compare` |
-| Spotlight Card | free | 1 | `npx shadcn@latest add @orgami/spotlight-card` |
+| Item                            | Tier | Class | Install                                                  |
+| ------------------------------- | ---- | ----- | -------------------------------------------------------- |
+| Atelier Studio — Landing Page   | pro  | 3     | `npx shadcn@latest add @orgami-pro/atelier-studio`       |
+| Bayer Dither                    | free | 1     | `npx shadcn@latest add @orgami/bayer-dither`             |
+| Counter Roll                    | free | 1     | `npx shadcn@latest add @orgami/counter-roll`             |
+| Fold Card                       | free | 1     | `npx shadcn@latest add @orgami/fold-card`                |
+| Fold Dialog (Base UI)           | free | 2     | `npx shadcn@latest add @orgami/fold-dialog`              |
+| Fold Dialog (Radix)             | free | 2     | `npx shadcn@latest add @orgami/fold-dialog`              |
+| Fold Starter — Landing Page     | free | 3     | `npx shadcn@latest add @orgami/fold-starter`             |
+| Fold Tabs (Base UI)             | free | 2     | `npx shadcn@latest add @orgami/fold-tabs`                |
+| Fold Tabs (Radix)               | free | 2     | `npx shadcn@latest add @orgami/fold-tabs`                |
+| Hold to Confirm                 | free | 1     | `npx shadcn@latest add @orgami/hold-confirm`             |
+| Kanso Dev — Landing Page        | pro  | 3     | `npx shadcn@latest add @orgami-pro/kanso-dev`            |
+| Kinetic Scroll Story            | pro  | 1     | `npx shadcn@latest add @orgami-pro/kinetic-scroll-story` |
+| Lumina AI — Landing Page        | pro  | 3     | `npx shadcn@latest add @orgami-pro/lumina-ai`            |
+| Magnification Dock (Base UI)    | free | 2     | `npx shadcn@latest add @orgami/magnification-dock`       |
+| Magnification Dock (Radix)      | free | 2     | `npx shadcn@latest add @orgami/magnification-dock`       |
+| Masked Reveal                   | free | 1     | `npx shadcn@latest add @orgami/masked-reveal`            |
+| Meridian Fintech — Landing Page | pro  | 3     | `npx shadcn@latest add @orgami-pro/meridian-fintech`     |
+| Paper Aurora                    | free | 1     | `npx shadcn@latest add @orgami/paper-aurora`             |
+| Paper Grain                     | free | 1     | `npx shadcn@latest add @orgami/paper-grain`              |
+| Platinum Mesh                   | free | 1     | `npx shadcn@latest add @orgami/platinum-mesh`            |
+| Pulse Launch — Landing Page     | pro  | 3     | `npx shadcn@latest add @orgami-pro/pulse-launch`         |
+| Refraction Hero                 | pro  | 1     | `npx shadcn@latest add @orgami-pro/refraction-hero`      |
+| Ribbed Glass                    | free | 1     | `npx shadcn@latest add @orgami/ribbed-glass`             |
+| Shader Stage                    | free | 1     | `npx shadcn@latest add @orgami/shader-stage`             |
+| Split Compare                   | free | 1     | `npx shadcn@latest add @orgami/split-compare`            |
+| Spotlight Card                  | free | 1     | `npx shadcn@latest add @orgami/spotlight-card`           |
 
 ## Motion & shader rules (non-negotiable)
 

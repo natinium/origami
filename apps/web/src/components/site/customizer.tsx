@@ -65,7 +65,7 @@ export function CustomizerBar() {
 					style={{ ...(presetPreviewVars(preset) as React.CSSProperties), color: "var(--foreground)" }}
 				>
 					<div className="flex flex-wrap items-center gap-4">
-						<div className="flex flex-wrap gap-1.5">
+						<div className="flex max-w-full min-w-0 flex-wrap gap-1.5">
 							{(Object.keys(PRESET_META) as PresetId[]).map((id) => (
 								<button
 									key={id}
@@ -78,7 +78,7 @@ export function CustomizerBar() {
 								</button>
 							))}
 						</div>
-						<div className="flex gap-1.5">
+						<div className="flex shrink-0 gap-1.5">
 							{Object.entries(accents).map(([id, hex]) => (
 								<button
 									key={id}
@@ -97,7 +97,7 @@ export function CustomizerBar() {
 								</button>
 							))}
 						</div>
-						<label className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+						<label className="flex max-w-full min-w-0 items-center gap-3 font-mono text-xs text-muted-foreground">
 							<span className="tabular">radius {radius.toFixed(2)}rem</span>
 							<input
 								type="range"
@@ -107,6 +107,7 @@ export function CustomizerBar() {
 								value={radius}
 								onChange={(e) => setRadius(Number(e.target.value))}
 								data-testid="customizer-radius"
+								className="w-28 max-w-full"
 								style={{ accentColor: "var(--orgami-accent)" }}
 							/>
 						</label>
@@ -126,7 +127,7 @@ export function CustomizerBar() {
 							bone-on-obsidian · radius {radius.toFixed(2)}rem
 						</span>
 						<code
-							className="tabular ml-auto rounded-lg border px-3 py-2 font-mono text-[11px]"
+							className="tabular ml-auto max-w-full min-w-0 rounded-lg border px-3 py-2 font-mono text-[11px] [overflow-wrap:anywhere]"
 							style={{
 								borderColor: "var(--border)",
 								color: "var(--muted-foreground)",

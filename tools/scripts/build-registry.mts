@@ -529,6 +529,12 @@ const skillMd = [
 	"- Isolated compiled previews (incl. Pro landing pages): https://orgami.paragon.et/preview/<slug>",
 ].join("\n")
 writeFileSync(join(skillDir, "SKILL.md"), skillMd)
+// biome-format generated markdown so  stays green after every rebuild
+try {
+	execSync("./node_modules/.bin/biome format --write skills/orgami/SKILL.md", { stdio: "ignore" })
+} catch {
+	/* formatter unavailable — file stays generator-formatted */
+}
 note("== skills/orgami/SKILL.md written ==")
 
 // ---------- g. leak check ----------
