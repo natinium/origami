@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs"
+import { existsSync, mkdirSync } from "node:fs"
 import { join } from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
@@ -43,6 +43,11 @@ const ROUTES = [
 
 const SHOTS = join(process.cwd(), "../../artifacts/phase3a-screenshots")
 mkdirSync(SHOTS, { recursive: true })
+
+// Pro page sources are private (gitignored): the public CI checkout builds
+// placeholder /preview/<pro> pages without the demos, so demo-dependent tests
+// skip there. The founder checkout (and a future private repo) runs them all.
+const PRO_SOURCES = existsSync(join(process.cwd(), "../../registry/pro/pages/sable-commerce.tsx"))
 
 const CONTEXTS: Array<{ id: "desktop" | "mobile"; width: number; height: number }> = [
 	{ id: "desktop", width: 1440, height: 900 },
@@ -128,6 +133,7 @@ for (const ctx of CONTEXTS) {
 }
 
 test("pro preview pages expose their section testids", async ({ page }) => {
+	test.skip(!PRO_SOURCES, "pro page sources are private — demo previews are placeholders on public CI builds")
 	await page.setViewportSize({ width: 1440, height: 900 })
 	await page.goto("/preview/kanso-dev", { waitUntil: "networkidle" })
 	await expect(page.getByTestId("kanso-drift-terminal")).toBeVisible()
