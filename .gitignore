@@ -58,3 +58,6 @@ apps/web/src/components/masked-reveal.tsx
 apps/web/src/components/magnification-dock.tsx
 apps/web/src/components/fold-tabs.tsx
 apps/web/src/pro-preview/
+
+# qa evidence (regenerable via apps/web/tests/phase3a-audit.spec.ts)
+artifacts/
