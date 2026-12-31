@@ -5,7 +5,8 @@
 		"dev": "wrangler dev --port 8787",
 		"deploy": "wrangler deploy",
 		"typecheck": "tsc --noEmit",
-		"test": "vitest run"
+		"test": "vitest run",
+		"dev:kv": "wrangler dev --config wrangler.dev.jsonc --port 8787"
 	},
 	"dependencies": {
 		"@polar-sh/sdk": "1.9.0"

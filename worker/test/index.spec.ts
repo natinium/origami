@@ -1,6 +1,6 @@
 import { env, SELF } from "cloudflare:test"
 import { describe, expect, test } from "vitest"
-import { checkLicense, proItemKey } from "../src/index"
+import { checkLicense, proItemKey, resolveProItem } from "../src/index"
 import { PRO_ITEMS_BASE } from "../src/items"
 
 const SECRET = "whsec_b3JnYW1pLXRlc3Qtc2VjcmV0LTMyLWJ5dGVzLXg="
@@ -230,5 +230,75 @@ describe("polar webhook — SDK validateEvent inside workerd", () => {
 			body: payload,
 		})
 		expect(res.status).toBe(400)
+	})
+})
+
+describe("phase 3A — 7-item pro catalog + KV-first item resolution", () => {
+	/** re-declared here: the original lives inside the routing describe scope */
+	const bundleHasItems = Object.keys(PRO_ITEMS_BASE).length > 0
+	/** The five Phase 3A landing pages join refraction-hero + kinetic-scroll-story. */
+	const PHASE3A_PRO = ["kanso-dev", "lumina-ai", "atelier-studio", "meridian-fintech", "pulse-launch"] as const
+
+	test("all 7 pro names built into the bundle (founder checkout; public CI bundle is empty)", async () => {
+		if (!bundleHasItems) return // public-repo CI: metadata-only build, honest skip
+		const names = Object.keys(PRO_ITEMS_BASE)
+		for (const name of ["refraction-hero", "kinetic-scroll-story", ...PHASE3A_PRO]) {
+			expect(names, `${name} missing from bundle`).toContain(name)
+		}
+	})
+
+	test("KV-first: KV-seeded item is served before the bundle fallback", async () => {
+		const payload = JSON.stringify({ name: "kv-test-item", files: [{ path: "x.tsx", content: "test" }] })
+		await kv().put("base/kv-test-item.json", payload)
+		const hit = await resolveProItem("base", "kv-test-item", kv())
+		expect(hit).toBe(payload)
+		await kv().delete("base/kv-test-item.json")
+	})
+
+	test("bundle fallback still resolves when KV has no entry", async () => {
+		const hit = await resolveProItem("base", "refraction-hero", kv())
+		if (!bundleHasItems) {
+			expect(hit).toBeNull()
+			return
+		}
+		expect(hit && JSON.parse(hit)).toHaveProperty("files")
+	})
+
+	test("gated fetch: kanso-dev base + radix — 401 without key, 200 with cached license", async () => {
+		const noKey = await SELF.fetch("http://example.com/r/pro/base/kanso-dev.json")
+		expect(noKey.status).toBe(401)
+		expect(noKey.headers.get("location")).toBeNull()
+
+		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		await kv().put(`lic:${hash}`, "1")
+		const baseRes = await SELF.fetch("http://example.com/r/pro/base/kanso-dev.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		const radixRes = await SELF.fetch("http://example.com/r/pro/radix/kanso-dev.json", {
+			headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+		})
+		if (!bundleHasItems) {
+			expect(baseRes.status).toBe(404)
+			expect(radixRes.status).toBe(404)
+			return
+		}
+		expect(baseRes.status).toBe(200)
+		expect(radixRes.status).toBe(200)
+		const baseItem = (await baseRes.json()) as { name?: string }
+		const radixItem = (await radixRes.json()) as { name?: string }
+		expect(baseItem.name).toBe("kanso-dev")
+		expect(radixItem.name).toBe("kanso-dev")
+	})
+
+	test("every phase 3A pro slug passes the gated 200 path (founder checkout)", async () => {
+		if (!bundleHasItems) return // public CI: honest skip
+		const hash = await sha256Hex("ORGAMI-TEST-VALID")
+		await kv().put(`lic:${hash}`, "1")
+		for (const name of PHASE3A_PRO) {
+			const res = await SELF.fetch(`http://example.com/r/pro/base/${name}.json`, {
+				headers: { Authorization: "Bearer ORGAMI-TEST-VALID" },
+			})
+			expect(res.status, `${name} should serve with a valid license`).toBe(200)
+		}
 	})
 })

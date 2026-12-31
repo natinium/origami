@@ -1,0 +1,15 @@
+{
+	"name": "lumina-ai",
+	"tier": "pro",
+	"class": 3,
+	"variant": null,
+	"type": "registry:block",
+	"title": "Lumina AI — Landing Page",
+	"description": "AI agent runtime & LLM evaluation landing page: monochrome obsidian + Glacier Cyan over a bayer-dither wave, split hero with live Agent Trace & Tool-Call streamer (tabular-nums latency/tokens), model-routing switcher, deployment topology grid, TS/Python/cURL SDK tabs, SOC2 metrics strip, usage pricing. motion/react only; reduced-motion freezes the streamer.",
+	"category": "pro-landing",
+	"dependencies": ["motion@15.0.3"],
+	"registryDependencies": ["@orgami/bayer-dither"],
+	"files": [{ "path": "registry/pro/pages/lumina-ai.tsx", "type": "registry:block", "target": "" }],
+	"demoPath": "registry/pro/demos/lumina-ai.demo.tsx",
+	"aiPrompt": "Render <LuminaAiPage /> for an AI runtime landing: bayer-dither quantized wave hero, live agent trace streamer with tool-call rows and token counters, routing policy switcher (latency/quality/cost), deploy topology cards, SDK code tabs, metrics strip, usage pricing."
+}

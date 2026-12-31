@@ -1,5 +1,11 @@
 # Orgami — full catalog
 
+## Atelier Studio — Landing Page (pro, class 3)
+Design engineering agency portfolio: Archival Paper Daylight default (#F7F5F0) with Instrument Serif editorial voice, paper-grain texture and a vermilion accent — dark-mode proof via tokens. Editorial split hero (MaskedReveal baseline lines + draggable SplitCompare case frame), pinned manifesto with Lenis+GSAP single loop, project reel, capabilities accordion, booking slab. Reduced-motion: static page, no lenis.
+Install (requires license): `shadcn add @orgami-pro/atelier-studio` with Authorization: Bearer <ORGAMI-…>
+Dependencies: gsap@3.15.1, @gsap/react@2.1.2, lenis@1.3.32, motion@15.0.3
+Registry dependencies: @orgami/paper-grain, @orgami/split-compare, @orgami/masked-reveal
+Docs: https://orgami.paragon.et/docs/atelier-studio
 ## Bayer Dither (free, class 1)
 8x8 ordered-dither Canvas 2D panel quantizing a pointer-and-time-driven wave into crisp monochrome cells. Token-aware foreground/background, IO-gated 30fps loop, static frame under reduced-motion.
 Install: `npx shadcn@latest add @orgami/bayer-dither` (radix variant: `…/r/free/radix/bayer-dither.json`)
@@ -55,11 +61,23 @@ Accessible press-and-hold confirmation button with a progress ring, pointer + ke
 Install: `npx shadcn@latest add @orgami/hold-confirm` (radix variant: `…/r/free/radix/hold-confirm.json`)
 AI prompt: Render <HoldConfirm duration={1200} onConfirm={() => {}} label="Hold to ship" /> for an accessible press-and-hold button: pointer and keyboard hold both drive the progress ring, releasing cancels, completion fires onConfirm once.
 Docs: https://orgami.paragon.et/docs/hold-confirm
+## Kanso Dev — Landing Page (pro, class 3)
+Developer specs & engineering docs SaaS landing page: Architectural Dark Obsidian + Sapphire Prism, ribbed-glass flutes, peeking RFC workspace hero, sticky ScrollTrigger workflow, SVG telemetry path-draw bento, live drift terminal, segmented pricing, FAQ. GSAP + ScrollTrigger with clean context revert; reduced-motion static. Installable as @orgami-pro/kanso-dev and as a standalone Next.js template.
+Install (requires license): `shadcn add @orgami-pro/kanso-dev` with Authorization: Bearer <ORGAMI-…>
+Dependencies: gsap@3.15.1, @gsap/react@2.1.2, lenis@1.3.32, motion@15.0.3
+Registry dependencies: @orgami/ribbed-glass
+Docs: https://orgami.paragon.et/docs/kanso-dev
 ## Kinetic Scroll Story (pro, class 1)
 GSAP + @gsap/react + lenis scroll choreography: pinned chapters scrubbed by a smoothed lenis scroller with progress rail and reduced-motion fallback. Pro-only (GSAP licensing: installed by consumers from npm, never vendored).
 Install (requires license): `shadcn add @orgami-pro/kinetic-scroll-story` with Authorization: Bearer <ORGAMI-…>
 Dependencies: gsap@3.15.1, @gsap/react@2.1.2, lenis@1.3.32
 Docs: https://orgami.paragon.et/docs/kinetic-scroll-story
+## Lumina AI — Landing Page (pro, class 3)
+AI agent runtime & LLM evaluation landing page: monochrome obsidian + Glacier Cyan over a bayer-dither wave, split hero with live Agent Trace & Tool-Call streamer (tabular-nums latency/tokens), model-routing switcher, deployment topology grid, TS/Python/cURL SDK tabs, SOC2 metrics strip, usage pricing. motion/react only; reduced-motion freezes the streamer.
+Install (requires license): `shadcn add @orgami-pro/lumina-ai` with Authorization: Bearer <ORGAMI-…>
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/bayer-dither
+Docs: https://orgami.paragon.et/docs/lumina-ai
 ## Magnification Dock (Base UI) (free, class 2, base)
 Base UI variant of the floating glass dock: spring neighbor magnification over per-item pointer distance (motion/react), keyboard Tab + Arrow navigation with roving tabindex, tooltips via @base-ui/react/tooltip, tabular-nums badges. Identical exported signature to the radix variant (see the contract).
 Install: `npx shadcn@latest add @orgami/magnification-dock` (radix variant: `…/r/free/radix/magnification-dock.json`)
@@ -80,6 +98,11 @@ Install: `npx shadcn@latest add @orgami/masked-reveal` (radix variant: `…/r/fr
 Dependencies: motion@15.0.3
 AI prompt: Render <MaskedReveal lines={["First line.", "Second line."]} blurIn /> for an editorial line-by-line baseline reveal. Each line masks up with ease [0.16,1,0.3,1]; bump replayKey to replay; reduced-motion users get an instant static headline.
 Docs: https://orgami.paragon.et/docs/masked-reveal
+## Meridian Fintech — Landing Page (pro, class 3)
+Modern treasury & programmable ledger landing page: charcoal/emerald-slate precision with a custom ogl liquid refraction ribbon (34KB, zero Three.js; mounts only in view, pauses when hidden, never under reduced motion). Institutional hero with a LIVE Yield & FX Settlement Calculator (real sliders, tabular-nums, 5-currency settle switch), currency card stack, animated SVG cashflow draw, compliance strip, tiered pricing.
+Install (requires license): `shadcn add @orgami-pro/meridian-fintech` with Authorization: Bearer <ORGAMI-…>
+Dependencies: ogl@1.0.11, motion@15.0.3
+Docs: https://orgami.paragon.et/docs/meridian-fintech
 ## Paper Aurora (free, class 1)
 @paper-design/shaders-react MeshGradient aurora mounted inside <ShaderStage> — live WebGL only while in view and holding a pool slot; CSS-gradient poster otherwise. Token-aware colors, speed 0 freezes a frame (stops the rAF loop).
 Install: `npx shadcn@latest add @orgami/paper-aurora` (radix variant: `…/r/free/radix/paper-aurora.json`)
@@ -99,6 +122,12 @@ Dependencies: @paper-design/shaders-react@0.0.84
 Registry dependencies: @orgami/shader-stage
 AI prompt: Render <PlatinumMesh speed={0.9} className="h-80 rounded-xl" /> for a token-aware liquid-mesh backdrop. It mounts @paper-design/shaders-react Voronoi inside Orgami's <ShaderStage> pool (live only while visible), derives colors from CSS theme vars, and freezes at speed={0} or under prefers-reduced-motion.
 Docs: https://orgami.paragon.et/docs/platinum-mesh
+## Pulse Launch — Landing Page (pro, class 3)
+Hardware/software launch & founding waitlist page: deep velvety obsidian + paper-aurora + warm bone type. Kinetic hero with a hold-confirm founding invite claim and an OPTIONAL zero-dependency Web Audio tactile click (AudioContext created lazily on first user gesture only, muted by default, auto-disabled under reduced motion). Spec switcher (hardware/software/mesh), public release schedule matrix, perks grid, FAQ, closing shader banner.
+Install (requires license): `shadcn add @orgami-pro/pulse-launch` with Authorization: Bearer <ORGAMI-…>
+Dependencies: motion@15.0.3
+Registry dependencies: @orgami/paper-aurora, @orgami/hold-confirm
+Docs: https://orgami.paragon.et/docs/pulse-launch
 ## Refraction Hero (pro, class 1)
 Optical refraction hero: an ogl WebGL displacement stage bending the page gradient behind oversized display type, mounted inside <ShaderStage> with poster fallback. Pro-only (delivered via the Bearer-gated registry).
 Install (requires license): `shadcn add @orgami-pro/refraction-hero` with Authorization: Bearer <ORGAMI-…>

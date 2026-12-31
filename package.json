@@ -22,7 +22,10 @@
 		"smoke": "bash tools/smoke-test/run.sh",
 		"worker:dev": "pnpm --filter @orgami/worker dev",
 		"kv:push:pro": "bash tools/scripts/kv-push-pro.sh",
-		"registry:contract": "pnpm exec tsc -p registry/tsconfig.contract.json --noEmit"
+		"registry:contract": "pnpm exec tsc -p registry/tsconfig.contract.json --noEmit",
+		"serve": "node tools/scripts/seed-local-kv.mts && pnpm --filter @orgami/worker dev:kv",
+		"templates:build": "node tools/scripts/package-templates.mts",
+		"kv:seed:local": "node tools/scripts/seed-local-kv.mts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",

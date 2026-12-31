@@ -32,7 +32,7 @@ export interface MaskedRevealProps {
 	/** change this value to replay the entrance */
 	replayKey?: Key
 	/** renders an h1/h2/… tag (default "h2") */
-	as?: "h1" | "h2" | "h3" | "p" | "div"
+	as?: "h1" | "h2" | "h3" | "p" | "div" | "span"
 	className?: string
 	style?: React.CSSProperties
 	"data-testid"?: string

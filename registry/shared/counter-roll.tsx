@@ -18,88 +18,88 @@ import { animate } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
 export interface CounterRollProps {
-        /** target value */
-        value: number
-        /** seconds to count up (default 1.4) */
-        duration?: number
-        /** fraction digits to render (default 0) */
-        decimals?: number
-        prefix?: string
-        suffix?: string
-        /** start from this value instead of 0 (default 0) */
-        from?: number
-        /** render tag (default "span") */
-        as?: "span" | "div" | "p"
-        className?: string
-        style?: React.CSSProperties
-        "data-testid"?: string
+	/** target value */
+	value: number
+	/** seconds to count up (default 1.4) */
+	duration?: number
+	/** fraction digits to render (default 0) */
+	decimals?: number
+	prefix?: string
+	suffix?: string
+	/** start from this value instead of 0 (default 0) */
+	from?: number
+	/** render tag (default "span") */
+	as?: "span" | "div" | "p"
+	className?: string
+	style?: React.CSSProperties
+	"data-testid"?: string
 }
 
 export function CounterRoll({
-        value,
-        duration = 1.4,
-        decimals = 0,
-        prefix = "",
-        suffix = "",
-        from = 0,
-        as = "span",
-        className,
-        style,
-        ...rest
+	value,
+	duration = 1.4,
+	decimals = 0,
+	prefix = "",
+	suffix = "",
+	from = 0,
+	as = "span",
+	className,
+	style,
+	...rest
 }: CounterRollProps) {
-        const Tag = as as "span"
-        const ref = useRef<HTMLSpanElement | null>(null)
-        const started = useRef(false)
-        const [display, setDisplay] = useState(() => format(from, decimals))
-        const [reduced, setReduced] = useState(false)
+	const Tag = as as "span"
+	const ref = useRef<HTMLSpanElement | null>(null)
+	const started = useRef(false)
+	const [display, setDisplay] = useState(() => format(from, decimals))
+	const [reduced, setReduced] = useState(false)
 
-        useEffect(() => {
-                const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-                const update = () => setReduced(mq.matches)
-                update()
-                mq.addEventListener("change", update)
-                return () => mq.removeEventListener("change", update)
-        }, [])
+	useEffect(() => {
+		const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+		const update = () => setReduced(mq.matches)
+		update()
+		mq.addEventListener("change", update)
+		return () => mq.removeEventListener("change", update)
+	}, [])
 
-        useEffect(() => {
-                const el = ref.current
-                if (!el) return
-                if (reduced) {
-                        setDisplay(format(value, decimals))
-                        return
-                }
-                const io = new IntersectionObserver(
-                        (entries) => {
-                                if (!entries[0]?.isIntersecting || started.current) return
-                                started.current = true
-                                const controls = animate(from, value, {
-                                        duration,
-                                        ease: [0.16, 1, 0.3, 1],
-                                        onUpdate: (v) => setDisplay(format(v, decimals)),
-                                })
-                                return () => controls.stop()
-                        },
-                        { threshold: 0.4 },
-                )
-                io.observe(el)
-                return () => io.disconnect()
-        }, [value, from, duration, decimals, reduced])
+	useEffect(() => {
+		const el = ref.current
+		if (!el) return
+		if (reduced) {
+			setDisplay(format(value, decimals))
+			return
+		}
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (!entries[0]?.isIntersecting || started.current) return
+				started.current = true
+				const controls = animate(from, value, {
+					duration,
+					ease: [0.16, 1, 0.3, 1],
+					onUpdate: (v) => setDisplay(format(v, decimals)),
+				})
+				return () => controls.stop()
+			},
+			{ threshold: 0.4 },
+		)
+		io.observe(el)
+		return () => io.disconnect()
+	}, [value, from, duration, decimals, reduced])
 
-        return (
-                <Tag
-                        ref={ref}
-                        className={className}
-                        style={{ fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', ...style }}
-                        data-testid={rest["data-testid"] ?? "orgami-counter-roll"}
-                >
-                        {prefix}
-                        {display}
-                        {suffix}
-                </Tag>
-        )
+	return (
+		<Tag
+			ref={ref}
+			className={className}
+			style={{ fontVariantNumeric: "tabular-nums", fontFeatureSettings: '"tnum"', ...style }}
+			data-testid={rest["data-testid"] ?? "orgami-counter-roll"}
+		>
+			{prefix}
+			{display}
+			{suffix}
+		</Tag>
+	)
 }
 
 function format(v: number, decimals: number): string {
-        if (decimals <= 0) return Math.round(v).toLocaleString("en-US")
-        return v.toFixed(decimals)
+	if (decimals <= 0) return Math.round(v).toLocaleString("en-US")
+	return v.toFixed(decimals)
 }

@@ -121,7 +121,21 @@ export function proItemKey(pathname: string): { style: "base" | "radix"; name: s
 	return null
 }
 
-function proItem(style: "base" | "radix", name: string): string | null {
+/**
+ * KV-first pro item resolution (Phase 3A).
+ *
+ * When the REGISTRY_KV binding exists (local wrangler.dev.jsonc, or prod once
+ * the founder provisions a KV-scoped token), items are served straight from
+ * KV keys `{style}/{name}.json` — seeded by tools/scripts/seed-local-kv.mts /
+ * kv-push-pro.sh. The bundle (dist/r-pro/pro-only imports) stays the fallback
+ * so a KV outage can never take the registry down, and CI bundle-mode keeps
+ * working with zero KV. Exported for the workerd test suite.
+ */
+export async function resolveProItem(style: "base" | "radix", name: string, kv?: KVNamespace): Promise<string | null> {
+	if (kv) {
+		const hit = await kv.get(`${style}/${name}.json`)
+		if (hit) return hit
+	}
 	const items = style === "radix" ? PRO_ITEMS_RADIX : PRO_ITEMS_BASE
 	const item = items[name]
 	return item ? JSON.stringify(item) : null
@@ -191,7 +205,7 @@ export default {
 			const check = await checkLicense(licenseKey, env)
 			if (!check.ok) return unauthorized(check.detail)
 
-			const item = proItem(key.style, key.name)
+			const item = await resolveProItem(key.style, key.name, env.REGISTRY_KV)
 			if (item === null) return json({ error: "not_found" }, 404)
 			return new Response(item, {
 				status: 200,
